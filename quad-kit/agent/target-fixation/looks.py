@@ -6,11 +6,22 @@ the tree, the wheel or the driver: all four are hand-drawn cards by design
 (sets.md Set 3, characters.md).
 
 Kit helpers used (all grep-verified present in the clean Viral clone):
-  kit2/flat_paint.py : normal_map (blurred-silhouette bump normal map),
-                       lacquer (low-contrast sheen panels, no white gloss)
+  kit2/flat_paint.py : normal_map (blurred-silhouette bump normal map)
+                       — imported LAZILY inside _normal_map only (see below)
   kit2/flatshade.py  : card_material (normal-map half-Lambert card light)
-  kit2/rick10.py     : Pen / eye / brow / noodle brush-ink drawing
-  cow3d/toon_cow.py  : add_ink (inverted-hull ink, #141018)
+
+LAZY flat_paint (fix round): flat_paint.py imports PIL and scipy at its
+module level, and Blender 5.3.1's bundled Python ships NEITHER (it bundles
+numpy only; Pillow is the manual's own example of a wheel to bundle). This
+module used to import flat_paint at the top, so the render driver died at
+its fail-fast import before rendering a frame. flat_paint is now imported
+inside _normal_map() only — the one place that needs it — so importing
+looks.py inside Blender is safe. The paint_* functions run in prep on
+system Python (which has numpy/Pillow/scipy); at render time the PNGs
+already exist, so paint_* never runs. Ink on cards is drawn here with PIL
+lines (ImageDraw); the inverted-hull ink (toon_cow.add_ink) is called by
+props.py, not here. No kit2/rick10.py or cow3d/toon_cow.add_ink import
+lives in this file.
 """
 import os, sys
 
@@ -35,7 +46,6 @@ def _kit_paths():
 
 _kit_paths()
 try:
-    import flat_paint as FP
     import flatshade
 except ImportError as e:  # Blender runtime: fail fast, name the helper
     raise RuntimeError("looks.py: kit paint helper missing (%s); "
@@ -51,8 +61,16 @@ CANOPY_DRY = "#8a7a3a"
 WHEEL_RIM = "#3a3230"
 
 
+def _hex_rgba(hexcol, alpha):
+    h = hexcol.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+
+
 def _normal_map(png_path, rad=0.05):
-    """Write the kit's blurred-silhouette normal map next to a painted PNG."""
+    """Write the kit's blurred-silhouette normal map next to a painted PNG.
+    Lazy flat_paint import: flat_paint needs PIL + scipy, which Blender's
+    bundled Python does not ship — this runs in prep (system Python) only."""
+    import flat_paint as FP
     import numpy as np
     from PIL import Image
     im = np.asarray(Image.open(png_path).convert("RGBA"), float)[..., 3] / 255.0
@@ -68,7 +86,11 @@ def _save(im, path):
 def paint_car_body(path, w=1200, h=420):
     """Red car, side view (~4.4 m long x 1.5 m tall card). PIL-painted:
     wonky hand-drawn outline, red body, darker lower band, lacquer sheen
-    panels (flat_paint.lacquer: lift, never a white gloss), ink outline.
+    panels (the body's own red lifted, never a white gloss), ink outline.
+    The sheen is painted here with PIL: a translucent band of CAR_RED_LIFT
+    over the upper body (the kit lacquer() fill function cannot work on a
+    PIL image — it returns a kit-Canvas fill — so the dead lacquer() call
+    was removed and the sheen is drawn directly).
     Windows are separate panes painted into the same card; the four wheels
     are separate layers built by props.build_car (spun by anim.apply_car)."""
     from PIL import Image, ImageDraw
@@ -83,8 +105,15 @@ def paint_car_body(path, w=1200, h=420):
     # cabin windows (two panes, pale glass, no ink fill)
     d.polygon([(360, 165), (430, 160), (540, 160), (540, 195), (360, 195)], fill="#c8d4d8")
     d.polygon([(570, 160), (680, 185), (680, 195), (570, 195)], fill="#b8c4c8")
-    # lacquer sheen: the body's own red lifted (flat_paint.lacquer)
-    sheen = FP.lacquer(CAR_RED, 80, 1120, 200, 260, lift=0.35, drop=0.30, seed=3)
+    # lacquer sheen (PIL): the body's own red lifted, translucent, over the
+    # upper body; a darker lifted band low down. Never a white gloss.
+    sheen = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sheen)
+    sd.polygon([(180, 200), (700, 192), (980, 202), (700, 218), (180, 214)],
+               fill=_hex_rgba(CAR_RED_LIFT, 70))
+    sd.polygon([(80, 300), (1140, 300), (1140, 318), (80, 318)],
+               fill=_hex_rgba(CAR_RED_DARK, 60))
+    im = Image.alpha_composite(im, sheen)
     _save(im, path)
     return path
 
@@ -187,9 +216,24 @@ def paint_backdrop_strip(path, w=2400, h=640):
     d.rectangle([0, 470, w, 500], fill="#8a7a5a")  # road band
     for x in range(0, w, 160):  # centreline dashes
         d.rectangle([x, 480, x + 90, 492], fill="#e8e0c8")
-    # distant tree shape (small; grows as the car closes — see anim.scroll_strip)
+    # distant tree shape (small; grows as the car closes — the strip scrolls
+    # via anim.apply_backdrop, which wraps terrain_hdri.scroll_strip)
     d.polygon([(1180, 470), (1195, 380), (1210, 470)], fill=TRUNK)
     d.ellipse([1160, 330, 1250, 400], fill=CANOPY)
+    _save(im, path)
+    return path
+
+
+def paint_ornament(path, w=120, h=180):
+    """Hanging mirror ornament: a small painted charm (gold diamond + red
+    bead) on a thread, hung below the rear-view mirror (props.py)."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line([(w // 2, 0), (w // 2, 60)], fill=INK, width=4)  # thread
+    d.polygon([(w // 2, 60), (w - 10, 110), (w // 2, 170), (10, 110)],
+              fill="#c8a03a", outline=INK)  # gold diamond charm
+    d.ellipse([w // 2 - 12, 98, w // 2 + 12, 122], fill=CAR_RED, outline=INK)
     _save(im, path)
     return path
 
@@ -213,5 +257,6 @@ def paint_all(cards_dir):
     out["tree_canopy.png"] = paint_tree_canopy(os.path.join(cards_dir, "tree_canopy.png"))
     out["wheel.png"] = paint_wheel(os.path.join(cards_dir, "wheel.png"))
     out["dial.png"] = paint_dial(os.path.join(cards_dir, "dial.png"))
+    out["ornament.png"] = paint_ornament(os.path.join(cards_dir, "ornament.png"))
     out["backdrop_strip.png"] = paint_backdrop_strip(os.path.join(cards_dir, "backdrop_strip.png"))
     return out
