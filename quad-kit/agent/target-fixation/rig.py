@@ -53,6 +53,12 @@ except ImportError as e:
 # in this film — the rig root stays here for every interior shot.
 SEATED_ROOT = (599.45, -0.15, 0.85)
 DRIVER_HEIGHT_M = 1.85
+# B2: the kit Toon rig measures from the FEET (toonrig.up(): rig y = 0 at
+# feet, u = h / 6.02), but SEATED_ROOT is the HIP point — passing it as the
+# root floated the driver ~0.9 m too high (no face in any interior frame).
+# build_driver() computes HIP_DROP from the drawer meta.json geom at build
+# time (no hardcoded number); seated_root_fn returns the FEET point.
+HIP_DROP = None
 
 
 class Eyes:
@@ -91,10 +97,15 @@ class Eyes:
 
 
 def seated_root_fn(f):
-    """Root function for Toon: the seated hip point, constant — the driver
-    is belted in; all acting is head/arms/lean, never a travelling root."""
+    """Root function for Toon: the FEET point under the seated hip,
+    constant — the driver is belted in; all acting is head/arms/lean,
+    never a travelling root. HIP_DROP is computed by build_driver() from
+    the drawer meta.json (feet-to-hips height in head units x
+    DRIVER_HEIGHT_M / 6.02)."""
     from mathutils import Vector
-    return Vector(SEATED_ROOT)
+    if HIP_DROP is None:
+        raise RuntimeError("rig.seated_root_fn: HIP_DROP not computed — build_driver() must run first")
+    return Vector((SEATED_ROOT[0], SEATED_ROOT[1], SEATED_ROOT[2] - HIP_DROP))
 
 
 def build_driver(cam=None, key=None, cards_dir=None):
@@ -114,6 +125,13 @@ def build_driver(cam=None, key=None, cards_dir=None):
                                "(run the drawer first: python quad-kit/agent/drawer/draw.py "
                                "parts characters/specs/br_guy.json --out %s)"
                                % (os.path.join(parts, need), cards_dir))
+    # B2: compute the hip drop from the drawer meta (geom in head units;
+    # toonrig: u = h / 6.02, up() measures from the feet). The root must be
+    # the FEET point, not the hip.
+    global HIP_DROP
+    _meta = json.load(open(os.path.join(parts, "meta.json")))
+    _g = _meta["geom"]
+    HIP_DROP = (_g["feet"] - _g["hips"][1]) * (DRIVER_HEIGHT_M / 6.02)
     if cam is None:
         cam = bpy.context.scene.camera
     if cam is None:
