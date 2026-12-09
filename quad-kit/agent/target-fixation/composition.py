@@ -69,13 +69,18 @@ def _rx(y):
 # Anchors (sets.md; world coords). Road: (loc, look, lens). Interior: local
 # coords already converted to world (+600 x). R6/R7 are the fix-round
 # pull-out/macro end stations (beats 9/12 end on R6, beat 2 ends on R7).
+# FIX ROUND 3: R1/R3/R4/R6 are chase stations BEHIND the car, looking +Y at
+# it — the old R1/R3/R4/R6 stations sat down-road of the car looking at the
+# tree, so the car was behind the camera in S01/S06/S09/S12. R4/R6 are
+# car-relative stations: the S09 instance is stored here, the S12 instance
+# (same station pattern, shifted with the car) is in sets.md.
 ANCHORS = {
-    "R1": {"loc": [_rx(-18), -18, 1.7], "look": [0, 0, 1.2], "lens": 35},
+    "R1": {"loc": [_rx(-30), -30, 1.7], "look": [-0.85, -20, 1.0], "lens": 35},
     "R2": {"loc": [_rx(30) + 6, 30, 2.2], "look": [5.0, 96, 2.0], "lens": 28},
-    "R3": {"loc": [_rx(60) - 5, 60, 6.0], "look": [4.0, 96, 1.5], "lens": 50},
-    "R4": {"loc": [_rx(96) + 2.5, 88, 1.6], "look": [5.0, 96, 1.8], "lens": 35},
+    "R3": {"loc": [0.35, 8.2, 1.7], "look": [1.27, 20.2, 1.0], "lens": 35},
+    "R4": {"loc": [-1.82, 32.17, 1.6], "look": [2.68, 42.17, 1.0], "lens": 35},
     "R5": {"loc": [_rx(130), 130, 1.7], "look": [_rx(40), 40, 1.2], "lens": 28},
-    "R6": {"loc": [5.0, 71, 4.0], "look": [3.0, 96, 1.5], "lens": 28},
+    "R6": {"loc": [-3.19, 29.14, 4.5], "look": [3.31, 53.14, 1.0], "lens": 28},
     "R7": {"loc": [6.2, 58, 2.4], "look": [5.0, 96, 2.2], "lens": 50},
     "I1": {"loc": [599.45, -0.9, 1.35], "look": [599.45, 0.82, 1.05], "lens": 35},
     "I2": {"loc": [600.45, 0.1, 1.30], "look": [599.45, 0.0, 1.35], "lens": 50},
