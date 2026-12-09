@@ -196,7 +196,11 @@ def build_car(cards_dir, key):
                             S.flat_mat("car_wheel", "#1a1410", rough=0.9),
                             loc=(dx, -20, 0.35))
         w.parent = body
-        w.location = (dx, dz, -0.55)
+        # B4: card_plane is an XY plane (normal +Z), so -0.55 belongs on
+        # local Y (0.55 m BELOW the body centre, world z 0.35), not on
+        # local Z (0.55 m BEHIND the card, where the wheels hid and only
+        # their tops poked above the roofline as black trapezoids).
+        w.location = (dx, -0.55, dz)
         wheels.append(w)
     twin = mesh.shadow_twin("car_shadow", 4.4, 1.5, (0, -20, 0.02))
     return {"body": body, "wheels": wheels, "twin": twin, "colour": CAR_RED}
