@@ -26,7 +26,7 @@
 | Eases ≥ 15 f | Every camera move eases in/out over 15–18 f (smootherstep, one continuous C1 spline per beat). |
 | Land on the word | Each move lands on its picturable noun/verb, 2–15 f before it, or carries the word: where the ≥15 f ease rule makes an 8–15 f early land impossible (beats 2, 3, 6, 7, 15), the move carries the word and lands on or just after it — see the Phase 5 corrections in `shots.md`. |
 | Eye level | 1.6–1.9 m for the driver card; road camera at car height, never low looking up. |
-| First 3 s | Frame 0 opens mid-action (red car already speeding, ground track + dolly push-in). 2 shots before t = 3.0 s: beat 1 (f2) and beat 2 (f61). Zero title card, zero intro. |
+| First 3 s | Frame 0 opens mid-action (red car already speeding, ground track + dolly push-in). 2 shots before t = 3.0 s: beat 1 (f2) and beat 2 (f61). Zero title card, zero intro. Verified fix round 3: at f1 the car is 10.0 m ahead of the camera, on-axis (0.0° off-axis). |
 | Last 10 s | See "Last 10 seconds" below. |
 
 ## Beat 1 — Road (exterior)
@@ -34,10 +34,10 @@
 - **Sentence (verbatim):** العربية طايرة على طريق فاضي
 - **Words:** 1–5 (5 words) · **Time:** 0.02–1.70 s · **Frames:** f2–f52 (51 f)
 - **Set:** road/exterior — empty desert road, red car speeding, dust trail.
-- **Camera:** wide establish → dolly push-in. Ground track alongside the car, push from wide shot (WS) to medium shot (MS) on the car. Ease-in 15 f, land ~f36 (just before «طريق», f37), drift-hold to f52. Design speed: push ~0.25 fw/s, hold drift ~0.03 fw/s.
+- **Camera:** wide establish → dolly push-in. Chase: camera 10 m behind the car on the centreline, looking +Y at the car, pushing in to 8 m (WS → MS on the car). Ease-in 15 f, land ~f36 (just before «طريق», f37), drift-hold to f52. Design speed: push ~0.25 fw/s, hold drift ~0.03 fw/s. (Fix round 3: the old keys sat down-road of the car looking at the tree, so the car was 2.0–7.7 m behind the camera for the whole shot.)
 - **Acting:** car steady and fast down the empty road, slight weave; driver silhouette visible through the windshield, hands on the wheel.
 - **Transition:** hard cut in the 0.29 s gap to beat 2 (f61).
-- **Caption collision:** captions at ~70% fall on the road surface ahead of the car, clear of the car body (car sits upper-centre in the wide, centre in the MS). Verify in Phase 5 stills.
+- **Caption collision:** captions at ~70% fall on the foreground road between camera and car, clear of the car body (car sits centre-frame, 38–68% height; verified — the car never crosses the 70% band). Verify in Phase 5 stills.
 
 ## Beat 2 — Road (exterior)
 
@@ -84,10 +84,10 @@
 - **Sentence (verbatim):** والعربية بتقرب أكتر وأكتر
 - **Words:** 29–32 (4 words) · **Time:** 10.53–12.31 s · **Frames:** f317–f370 (54 f)
 - **Set:** road/exterior — low ground track, red car closing on the tree.
-- **Camera:** ground track + fast dolly push-in (SWOOP, ~0.40 fw/s) toward the car/tree gap. Ease 16 f, land **f342** (25 f swoop; the swoop carries «بتقرب», f334–348). Hold, car and tree both growing in frame to f370. (Phase 5 correction: a 9 f segment to land at f326 breaks the ≥15 f ease rule.)
+- **Camera:** low ground track behind the car + fast dolly push-in (SWOOP, ~0.40 fw/s): camera chases 12 m behind the car, closing to 9 m, looking +Y at the car with the tree in the upper frame. Ease 16 f, land **f342** (25 f swoop; the swoop carries «بتقرب», f334–348). Hold, car and tree both growing in frame to f370. (Phase 5 correction: a 9 f segment to land at f326 breaks the ≥15 f ease rule. Fix round 3: the old keys sat 38–51 m down-road of the car looking at the tree, so the car was behind the camera for the whole shot; f317 is eye level now, not a 6 m crane.)
 - **Acting:** the car grows in frame and the tree grows with it — the closing distance is the shot. Dust kicks up behind the car.
 - **Transition:** hard cut in the 0.24 s gap to beat 7 (f377). Set change road → interior.
-- **Caption collision:** captions over the road surface between camera and car, clear of the car body and the tree. Car is centre-frame; captions sit low on the road ahead.
+- **Caption collision:** captions over the road surface between camera and car, clear of the car body and the tree. Car is centre-frame (38–68% height); captions sit on the road below the car. Verified — the car never crosses the 70% band.
 
 ## Beat 7 — Car interior
 
@@ -114,7 +114,7 @@
 - **Sentence (verbatim):** دي ظاهرة اسمها تثبيت النظر على الهدف
 - **Words:** 51–57 (7 words) · **Time:** 17.40–19.54 s · **Frames:** f523–f587 (65 f)
 - **Set:** road/exterior — wide shot (WS): car, tree, and empty road all in one frame (PULL-OUT, 64 f).
-- **Camera:** pull-out from MS on the car to WS revealing the whole scene, ~0.10 fw/s, ease 16 f. Land WS ~f543 (8 f before «تثبيت», f551). Hold WS to f587. The pull-out is the naming beat: the whole phenomenon visible at once.
+- **Camera:** pull-out from MS on the car to WS revealing the whole scene, ~0.10 fw/s, ease 16 f. The camera pulls back 11 → 26 m behind the car, 4.5–6.5 m left of it, rising 1.6 → 4.5 m, lens 35 → 28, looking +Y at the car; the tree stays screen-left of the car. Land WS ~f543 (8 f before «تثبيت», f551). Hold WS to f587. The pull-out is the naming beat: the whole phenomenon visible at once. (Fix round 3: the old keys sat beside the tree 15–45 m down-road of the car, so the car was behind the camera for the whole shot, and opened 5.1 m from the tree — the tree stood 46.6° tall against a 37.8° vertical FOV.)
 - **Acting:** the car continues toward the tree while the empty road stretches open beside it — the choice he is not making is visible in the same frame.
 - **Transition:** hard cut in the 0.18 s gap to beat 10 (f593). Set change road → interior.
 - **Caption collision:** WS framing — captions over the road surface in the lower third, clear of the car (centre) and the tree (upper-left). The phenomenon's name words («تثبيت النظر على الهدف») pop over empty road, not over the car.
@@ -144,7 +144,7 @@
 - **Sentence (verbatim):** طبعاً مش أي حد بيبص على حاجة بيخبط فيها
 - **Words:** 72–80 (9 words) · **Time:** 25.30–27.14 s · **Frames:** f760–f815 (56 f)
 - **Set:** road/exterior — wide shot (WS), car threading past a roadside object without touching it (PULL-OUT, 55 f).
-- **Camera:** pull-out from MS to WS, ~0.11 fw/s, ease 16 f, land WS ~f778 (**2 f before «بيبص»**, f780 — not 8 f; the old wording was wrong). Hold WS to f815.
+- **Camera:** pull-out from MS to WS, ~0.11 fw/s, ease 16 f, land WS ~f778 (**2 f before «بيبص»**, f780 — not 8 f; the old wording was wrong). The camera pulls back 11 → 26 m behind the car, 5–6.5 m left of it, rising 1.6 → 3.5 m, lens 35 → 28, looking +Y at the car; the tree stays screen-left of the car. Hold WS to f815. (Fix round 3: the old keys sat beside the tree with the car behind the camera until ~f807, and opened 5.1 m from the tree — 46.6° tall vs 37.8° VFOV.)
 - **Acting:** the red car swerves past a roadside marker/object with clear daylight between car and object — no contact, no hit. The swerve is smooth and controlled: the counter-example to fixation, shown not told.
 - **Transition:** hard cut in the 0.30 s gap to beat 13 (f824). Set change road → interior.
 - **Caption collision:** WS — captions over the empty road surface, clear of the car and the roadside object. Object sits frame-right; captions stay frame-left/centre on the road.
