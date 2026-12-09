@@ -100,7 +100,9 @@ def shadow_twin(name, w, h, loc, sun_az_deg=-50.0):
 
 def ground_patch(name, cx, cy, r, gz, bump=0.08, res=24):
     """A small fbm-displaced ground disc (root mound under the tree).
-    Height comes from sets.fbm (kit helper), so the patch matches the road."""
+    Height comes from sets.fbm (kit helper), so the patch matches the road.
+    The disc gets a real flat dirt material — without one it would render
+    as a pale grey untextured disc."""
     import math
     sys.path.insert(0, os.path.join(os.environ.get("KIT_ROOT", "/opt/cartoon-kit"),
                                     "rick-match", "stories", "01-salted-cows"))
@@ -119,6 +121,7 @@ def ground_patch(name, cx, cy, r, gz, bump=0.08, res=24):
             fs.append((a, a + 1, a + res + 2, a + res + 1))
     me = bpy.data.meshes.new(name)
     me.from_pydata(vs, [], fs)
+    me.materials.append(S.flat_mat("tree_mound", "#6a5a44", rough=0.9))
     o = bpy.data.objects.new(name, me)
     return link(o)
 
