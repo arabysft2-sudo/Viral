@@ -190,7 +190,10 @@ rep["caption_words_max"] = max((len(t.split()) for _, _, t in spans), default=0)
 
 # ------------------------------------------------------------------ 4. voice: one gain to -14 LUFS
 m = sh("ffmpeg -hide_banner -nostats -i '%s' -af ebur128 -f null -" % a.voice).stderr
-I_in = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", m)[-1])
+_m = re.findall(r"I:\s+(-?[\d.]+) LUFS", m)
+if not _m:
+    raise SystemExit("ebur128 produced no integrated loudness for the voice %s (ffmpeg stderr: %s)" % (a.voice, m[-500:]))
+I_in = float(_m[-1])
 gain = -14.0 - I_in
 rep["voice_in_lufs"] = I_in
 rep["voice_gain_db"] = round(gain, 2)
