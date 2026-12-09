@@ -41,7 +41,7 @@ Fallback spec: none named. The other specs read for this role do not plausibly f
 
 ## 2. Tree — hero hand-drawn card
 
-- One hero tree, ~4 m tall, drawn as a hand-drawn 2D card in the same loose hand-drawn style as the driver.
+- One hero tree, 4.4 m tall (2.6 m trunk + 1.8 m canopy above the pivot), drawn as a hand-drawn 2D card in the same loose hand-drawn style as the driver.
 - Two layers: trunk layer plus a separate canopy layer. The canopy shakes while the trunk stays planted — the shake is the tree's acting.
 - A shadow-only twin card (silhouette, no ink detail) for the tree's shadow on the road.
 - Jump key in beat 2: the tree jumps in front of the driver on the words «شجرة نطت» (f80–96 in `words.json`).
@@ -67,4 +67,9 @@ Fallback spec: none named. The other specs read for this role do not plausibly f
 
 - Car body is RED per the approved reference; no other body colour is set.
 - The seated driving pose is hand-keyed, not taken from any existing pose.
-- Hands-on-wheel IK is wheel-first: the wheel's pivot drives the hands, not the other way round.
+- Hands-on-wheel is wheel-first: the wheel's pivot rotates per frame from `wheel_deg`
+  (`render-driver.py`), and the hands follow the rim via `toon.grab` — `anim.install_wheel_grabs()`
+  installs per-hand grab targets on the rim (10 o'clock L, 2 o'clock R, rotating with
+  `wheel_deg`), blended by the `gL`/`gR` channels in `shots.json` (default 1.0; S16
+  gL 0.0 / gR 1.0 = one hand on the wheel). The pivot drives the hands, not the other
+  way round.
