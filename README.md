@@ -26,3 +26,12 @@ Assembly (final video, on Actions only)
   - `out_name` = name of the output artifact
 - It joins the slices losslessly in name order, sets the voice to -14 LUFS with one gain (nothing else), burns Cairo Black captions (white, thin outline, 70% height, 1-2 words, Arabic shaped right-to-left), runs the gates (motion_check, freezedetect, camera_measure + camera_gate, LUFS, duration) and uploads `<out_name>` = final.mp4 + gates.json + contact_sheet.jpg + caption_check.jpg. `gates.json` `verdict` is PASS or FIX; look at caption_check.jpg before calling it done.
 - Code: `quad-kit/agent/assemble/` (assemble.py, words.py, fonts/ = Cairo Black, OFL). Test: run "Assemble Test Render", then Assemble with that run id, `voice=quad-kit/agent/assemble/test/voice_test.mp3`, `words=quad-kit/agent/assemble/test/words_test.json`.
+
+## How agents work (no waiting for approval)
+
+- Work through every phase on your own: story, beat sheet, sets, characters, shots, gates, full render, assembly. Do not stop to ask for approval between phases.
+- The gates are the judge. If a gate fails, fix it and run again yourself.
+- Anything the owner already approved is final. Never ask about it again.
+- The owner's word beats any rule in this README. Example: if the owner approved a 40 s voice, 40 s is correct; set the timing gates to match.
+- Stop and message the owner only if the same gate fails twice in a row after your fixes, or you need something only the owner has (a voice recording, a topic).
+- When done, send one report: final video artifact, commit SHA, run ids, gates.json numbers, and any visible problems.
