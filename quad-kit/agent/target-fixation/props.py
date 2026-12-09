@@ -104,7 +104,10 @@ def build_wheel(cards_dir, key, origin=(600.0, 0.0, 0.0)):
 
 def build_dials_mirror(cards_dir, origin=(600.0, 0.0, 0.0)):
     """Dashboard dial faces (painted PNGs, image_mat, emission 0.15), mirror
-    + hanging ornament card on the windshield header."""
+    + hanging ornament card on the windshield header. The ornament is a
+    small painted charm on a thread, hung just below the mirror; it is a
+    static card (no swing channel is keyed — the car's motion carries the
+    beat)."""
     ox, oy, oz = origin
     png = os.path.join(cards_dir, "dial.png")
     if not os.path.exists(png):
@@ -118,7 +121,13 @@ def build_dials_mirror(cards_dir, origin=(600.0, 0.0, 0.0)):
     mirror = mesh.card_plane("mirror", 0.30, 0.10,
                              S.flat_mat("mirror", "#3a3230", rough=0.4, metal=0.0, coat=0.3),
                              loc=(ox, oy + 1.0, oz + 1.38))
-    return {"dials": dials, "mirror": mirror}
+    opng = os.path.join(cards_dir, "ornament.png")
+    if not os.path.exists(opng):
+        looks.paint_ornament(opng)
+    omat = S.image_mat("mirror_ornament", opng, rough=0.55, emit=0.0, alpha=True)
+    ornament = mesh.card_plane("mirror_ornament", 0.12, 0.18, omat,
+                               loc=(ox, oy + 1.0, oz + 1.22))
+    return {"dials": dials, "mirror": mirror, "ornament": ornament}
 
 
 def build_windshield(origin=(600.0, 0.0, 0.0)):
@@ -136,8 +145,10 @@ def build_windshield(origin=(600.0, 0.0, 0.0)):
 def build_tree_cards(cards_dir, key):
     """Hero tree (Set 3): trunk card 2.6 x 0.9 m + canopy as a separate pivoted
     card layer 2.4 x 1.8 m (pivot at the trunk top, so it shudders and sways
-    independently). ~4 m tall total. Ink #141018 via add_ink: 0.012 m trunk,
-    0.008 m canopy. Shadow-only twin on the ground at TREE_SPOT."""
+    independently). 4.4 m tall total (2.6 m trunk + 1.8 m canopy above the
+    pivot). Ink #141018 via add_ink: 0.012 m trunk, 0.008 m canopy.
+    Shadow-only twin on the ground at TREE_SPOT, sized 2.4 x 4.4 m so it
+    covers trunk + canopy, not the canopy alone."""
     x, y = terrain.TREE_SPOT
     z = S.road_gz(x, y)
     trunk_png = os.path.join(cards_dir, "tree_trunk.png")
@@ -157,8 +168,8 @@ def build_tree_cards(cards_dir, key):
     canopy = mesh.card_plane("tree_canopy", 2.4, 1.8, canopy_mat, loc=(0, 0, 0.9))
     add_ink(canopy, 0.008)
     canopy.parent = pivot
-    twin = mesh.shadow_twin("tree_shadow", 2.4, 1.8, (x, y, z + 0.02))
-    # parked below ground (scale 0, invisible) until beat 2, f61
+    twin = mesh.shadow_twin("tree_shadow", 2.4, 4.4, (x, y, z + 0.02))
+    # invisible (scale 0) until the f80 pop (beat 2 starts f61; pop f80-85)
     trunk.scale = (0.0, 0.0, 0.0)
     pivot.scale = (0.0, 0.0, 0.0)
     twin.scale = (0.0, 0.0, 0.0)
@@ -169,8 +180,8 @@ def build_tree_cards(cards_dir, key):
 def build_car(cards_dir, key):
     """Hero car: hand-drawn RED body card (~4.4 m long x 1.5 m tall, side
     view) + 4 spinning wheel layers (spun by anim.apply_car) + shadow-only
-    twin. Front/rear views are separate painted cards, swapped only on a hard
-    cut, never mid-beat. Ink #141018, 0.006-0.012 m on the card edges."""
+    twin. Side view only — no shot uses a front/rear view, so none is built.
+    Ink #141018, 0.006-0.012 m on the card edges."""
     png = os.path.join(cards_dir, "car_body.png")
     if not os.path.exists(png):
         looks.paint_car_body(png)
