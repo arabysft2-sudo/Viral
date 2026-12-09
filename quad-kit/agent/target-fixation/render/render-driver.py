@@ -25,7 +25,7 @@ and runs quad-kit/agent/drawer/draw.py faces. The eye-lock is verified by
 faces_sNN.json: frames f205-f219 must map to the SAME face PNG key.
 
 Cards parallel to camera (kit rule 9): the Toon rig does this itself in
-Toon.pose (frame_axes). The tree/car cards get it in the render pass:
+Toon.pose (frame_axes). The tree/car/backdrop cards get it in the render pass:
 rotation = camera-quaternion x lean/whip-quaternion, set per frame.
 """
 import os, sys, json, math, time, hashlib, subprocess
@@ -241,6 +241,12 @@ def render_shot(n):
         # turned. WHEEL_DEG is built once below from shots.json (pure python).
         WHEEL["pivot"].rotation_quaternion = q_cam @ Quaternion(
             (0, 0, 1), math.radians(WHEEL_DEG.get(f, 0.0)))
+        # backdrop strip: parallel to camera (kit rule 9), same as TREE/CAR/
+        # WHEEL. FIX ROUND 3: no rotation was ever set on the strip, so it
+        # sat in its build orientation and never faced the camera; and
+        # scroll_strip keeps it fixed 18 m ahead of the windshield with its
+        # scale keyed to the distance travelled (see terrain_hdri.py).
+        BACKDROP["strip"].rotation_quaternion = q_cam
         TOON.pose(f, face_png=face_map.get((TOON.name, f)))
         bpy.ops.render.render(write_still=True)
         per_frame_s.append(round(time.time() - ft0, 2))
