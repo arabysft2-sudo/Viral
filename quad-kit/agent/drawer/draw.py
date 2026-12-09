@@ -602,8 +602,8 @@ def body_geom(sp):
     y0 = 0.78; y1 = y0 + bh; bx = 0.0
     leg = float(sp["limbs"].get("legLen", 1.3))
     # the rig's leg bones are fixed (1.17 + 1.12 hu): hip-to-foot well under that reads as bent knees, so leg length only
-    # nudges the stance (2.0..2.22 below the torso); real height differences come from the Toon's height h
-    feet = y1 + max(2.0, min(2.22, 2.05 * (leg / 1.3) ** 0.3))
+    # nudges the stance (2.05..2.22 below the torso, the kit default is 2.05); real height differences come from the Toon's height h
+    feet = y1 + max(2.05, min(2.22, 2.05 * (leg / 1.3) ** 0.3))
     x0, x1 = bx - bw, bx + bw
     return dict(bw=bw, bh=bh, bx=bx, y0=y0, y1=y1, x0=x0, x1=x1, feet=feet, hips=(bx, y1 - 0.2), neck=(bx * 0.5, y0),
                 shL=(x0 + 0.15, y0 + 0.4), shR=(x1 - 0.15, y0 + 0.4), hipL=(bx - 0.28, y1 - 0.2), hipR=(bx + 0.3, y1 - 0.2), headk=1.0)
