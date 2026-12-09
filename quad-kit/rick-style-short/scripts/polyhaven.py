@@ -11,7 +11,7 @@ Folder layout (every material helper in kit/ depends on these exact names):
   hdris    -> ASSETS/dl_hdri/<id>_<res>.hdr                                    (puresky skies; 4k for hero skies, 2k otherwise)
 A ".done" marker in each folder makes re-runs skip it. Downloads need the user's yes first (list files + sizes with `size`/`kit`).
 """
-import os, sys, json, urllib.request
+import os, sys, json, time, urllib.request, urllib.error
 
 UA = {"User-Agent": "cartoon-short/1.0"}
 API = "https://api.polyhaven.com"
@@ -42,7 +42,26 @@ SALTED_COWS = {
 
 
 def _get(url, path=None):
-    data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
+    """Single GET with retry: Poly Haven's API/CDN 404/403s transiently
+    (run 48406169804 died on one transient 404 on the HDRI item).
+    Retry 5 attempts, backoff 5/10/20/40 s, on HTTP 403/404/429/5xx,
+    URLError and timeout; re-raise after the last attempt."""
+    last = None
+    for attempt in range(5):
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
+            break
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            last = e
+            code = getattr(e, "code", None)
+            if isinstance(e, urllib.error.HTTPError) and code not in (403, 404, 429, 500, 502, 503, 504):
+                raise
+            if attempt == 4:
+                raise
+            print("polyhaven: retry %d/5 after %s: %s" % (attempt + 1, url, e), flush=True)
+            time.sleep(5 * (2 ** attempt))
+    else:
+        raise last
     if path:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "wb").write(data)
