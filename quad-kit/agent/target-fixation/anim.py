@@ -253,8 +253,12 @@ def apply_car(car, wheel_deg, lean, dust, f):
 
 
 def apply_backdrop(backdrop, car_y, f):
-    """Scroll the interior backdrop strip in -Y at the car's speed.
-    Wraps terrain_hdri.scroll_strip (there is no anim.scroll_strip)."""
+    """Scroll the interior backdrop strip. Wraps terrain_hdri.scroll_strip
+    (there is no anim.scroll_strip). FIX ROUND 3: scroll_strip keeps the
+    strip fixed 18 m ahead of the windshield and keys its SCALE to the
+    distance travelled, so the scale must be keyframed per frame alongside
+    the location or the growth would never bake."""
     import terrain_hdri
     terrain_hdri.scroll_strip(backdrop, car_y)
     backdrop["strip"].keyframe_insert("location", frame=f)
+    backdrop["strip"].keyframe_insert("scale", frame=f)
