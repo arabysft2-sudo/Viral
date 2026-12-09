@@ -95,11 +95,12 @@ jobs:
       - name: Install Blender 5.3.1 + link kit
         run: |
           set -o pipefail
-          # Blender download is flaky (transient 403s on some runners); retry.
-          for i in 1 2 3; do
-            curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender5.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz" && break || sleep 30
+          # Blender download is flaky (transient 403s on some runners; run 3 saw
+          # 403 on all 3 attempts over 90s on one runner); retry longer.
+          for i in 1 2 3 4 5; do
+            curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender5.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz" && break || sleep 60
           done
-          test -s /tmp/blender.tar.xz || { echo "Blender download failed after 3 attempts"; exit 1; }
+          test -s /tmp/blender.tar.xz || { echo "Blender download failed after 5 attempts"; exit 1; }
           mkdir -p /tmp/blender && tar -xJf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
           echo "/tmp/blender" >> "$GITHUB_PATH"
           sudo ln -s "$PWD/quad-kit/rick-style-short/kit" /opt/cartoon-kit
@@ -108,19 +109,21 @@ jobs:
           # below need it (preview/final encode, freeze-detect, concat).
           if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           ffmpeg -version | head -1
-      # Pillow inside Blender's Python (best-effort, non-fatal): looks.py imports
-      # flat_paint lazily, and all paint_* calls run on-demand in prep (system
-      # Python 3.11, which has Pillow) — so the render never needs PIL inside
-      # Blender. This step is belt-and-braces only; scipy stays prep-only.
-      - name: Install Pillow into Blender's Python (best-effort)
+      # Pillow + scipy inside Blender's Python (REQUIRED, fatal on failure):
+      # looks.py imports flat_paint lazily, but the lazy import IS reached during
+      # the render — paint_backdrop_strip -> _save -> _normal_map (looks.py:73)
+      # runs inside Blender during composition.build_sets. flat_paint.py and
+      # paint2.py import numpy, PIL and scipy.ndimage at module level, so
+      # Blender's Python needs all three (scipy pulls numpy in). Test run 3
+      # (48409308125) proved this: 15/16 jobs died with
+      # "ModuleNotFoundError: No module named 'scipy'" at that exact import.
+      - name: Install Pillow + scipy into Blender's Python
         run: |
           BLENDER_PY=$(ls /tmp/blender/5.3/python/bin/python3.* 2>/dev/null | head -1)
-          if [ -n "$BLENDER_PY" ]; then
-            "$BLENDER_PY" -m ensurepip --default-pip 2>/dev/null || true
-            "$BLENDER_PY" -m pip install --quiet pillow 2>/dev/null               && echo "Pillow installed into Blender's Python"               || echo "WARNING: could not install Pillow into Blender's Python — render proceeds (flat_paint import is lazy)"
-          else
-            echo "WARNING: Blender's Python not found at /tmp/blender/5.3/python/bin — render proceeds (flat_paint import is lazy)"
-          fi
+          if [ -z "$BLENDER_PY" ]; then echo "ERROR: Blender's Python not found at /tmp/blender/5.3/python/bin"; exit 1; fi
+          "$BLENDER_PY" -m ensurepip --default-pip 2>/dev/null || true
+          "$BLENDER_PY" -m pip install --quiet pillow scipy
+          "$BLENDER_PY" -c "import PIL, numpy, scipy; print('Blender Python deps OK:', PIL.__version__, numpy.__version__, scipy.__version__)"
       - name: Fetch Poly Haven assets
         run: |
           set -o pipefail
