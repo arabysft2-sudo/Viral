@@ -12,7 +12,7 @@
 model:grass_medium_01
 model:grass_bermuda_01
 # Sky (S7 road noon — used by ALL day sets):
-hdri:kloofendal_48d_partly_cloudy_puresky_4k
+hdri:kloofendal_48d_partly_cloudy_puresky
 # Ground / road blend (build_road):
 tex:leafy_grass
 tex:gravel_road
