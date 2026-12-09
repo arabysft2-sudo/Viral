@@ -47,10 +47,10 @@ corners vs the 35/28 mm half-FOVs):
 
 | Shot | Car distance ahead (min–max) | Car off-axis (min–max) | Car H margin (worst, ±2.06 m) | Tree at open |
 |---|---|---|---|---|
-| S01 | 8.08–11.00 m | 0.1–1.3° | +3.07° at f53–54 (was +0.58° at f55) | 122.8 m ahead, 2.0° tall (distant speck) |
-| S06 | 8.17–12.63 m | 0.2–1.5° | +3.10° at f337 (was +0.78° at f338) | 84.8 m ahead, 3.0° tall vs 54.4° VFOV |
-| S09 | 10.99–25.96 m | 0.2–0.9° | +5.34° at f525 | 58.4 m ahead, 4.1° tall vs 54.4° VFOV, 17.3° left — out of frame at the open; centre in by f533, first reads f543 |
-| S12 | 11.20–25.97 m | 0.2–0.7° | +5.59° at f762 | 35.8 m ahead, 6.7° tall vs 54.4° VFOV, 16.5° left — centre out of frame at the open (right half of canopy in); centre in by f770, first reads f778 |
+| S01 | 8.91–11.07 m | 0.1–1.3° | +3.08° at f28 (window f53–57 +3.24°) | 126.0 m ahead, 2.0° tall (distant speck; tree not yet popped at f1) |
+| S06 | 8.99–12.63 m | 0.2–1.5° | +3.10° at f367 (window f337–339 +3.14°) | 84.8 m ahead, 3.0° tall vs 54.4° VFOV |
+| S09 | 10.99–25.96 m | 0.2–0.9° | +5.34° at f525 | 58.4 m ahead, 4.1° tall vs 54.4° VFOV, 17.3° left — out of frame at the open; centre in by f528, first reads f543 |
+| S12 | 11.20–25.97 m | 0.2–0.7° | +5.59° at f762 | 35.8 m ahead, 6.7° tall vs 54.4° VFOV, 16.5° left — centre out of frame at the open (right half of canopy in); centre in by f763, first reads f778 |
 
 Frame 0 (S01 f1): the car is 10.0 m ahead of the camera, on-axis — the red car
 speeding, as the opening requires. The car never crosses the 70% caption band
@@ -144,7 +144,7 @@ The following string acting was removed from `shots.json`; the facts live in the
 - **Car:** [-0.85, -20.0] at f1 → [-0.34, -8.0] at f60 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — on the road surface in the foreground between camera and car, clear of the car body (car 38–68% height; verified — never crosses the 70% band)
 - **Slice:** `final-s01` (final-s01.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** Frame 0 opens mid-action: red car already speeding, ground track + dolly push-in. 2 shots before t=3.0s (S01, S02). Zero title card. FIX ROUND 3: chase behind the car (10 → 8 m, looking +Y at the car) — the old keys sat down-road of the car looking at the tree, so the car was 2.0–7.7 m behind the camera for the whole shot. Verified: car 7.41–11.00 m ahead of the camera every frame, off-axis 0.1–1.3°; at f1 the car is 10.0 m ahead, on-axis. FIX ROUND 4: f60 key pulled back 1.65 m (loc y −16.00 → −17.65) for a ≥3° car margin — car now 8.08–11.00 m ahead, closest-approach margin +3.07° at f53–54 (was +0.58° at f55); a ~1 m pull-back gives only +2.20°. Chase now ends 9.65 m behind the car. Remaining dip f28 +1.83° (f36 key, not pulled — see Fix round 4).
+- **Notes:** Frame 0 opens mid-action: red car already speeding, ground track + dolly push-in. 2 shots before t=3.0s (S01, S02). Zero title card. FIX ROUND 3: chase behind the car (10 → 8 m, looking +Y at the car) — the old keys sat down-road of the car looking at the tree, so the car was 2.0–7.7 m behind the camera for the whole shot. Verified: car 7.41–11.00 m ahead of the camera every frame, off-axis 0.1–1.3°; at f1 the car is 10.0 m ahead, on-axis. FIX ROUND 4: f60 key pulled back 1.65 m (loc y −16.00 → −17.65) for a ≥3° car margin — car now 8.08–11.00 m ahead, closest-approach margin +3.07° at f53–54 (was +0.58° at f55); a ~1 m pull-back gives only +2.20°. Chase now ends 9.65 m behind the car. Follow-up: f36 key pulled back 0.90 m (loc y −21.88 → −22.78); whole-shot worst margin +3.08° at f28; car now 8.91–11.07 m ahead.
 
 ## Shot 02 — Beat 2 — `final-s02` — f61–f126 (66 f) — road
 
@@ -252,7 +252,7 @@ The following string acting was removed from `shots.json`; the facts live in the
 - **Car:** [1.26, 20.2] at f317 → [1.96, 32.0] at f376 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the road surface between camera and car, clear of car body and tree (car 38–68% height; verified — never crosses the 70% band)
 - **Slice:** `final-s06` (final-s06.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** PHASE 5 CORRECTION: beat sheet lands ~f326, 8 f before «بتقرب» (f334) — a 9 f segment breaks the >=15 f ease rule. 25 f swoop lands f342; the swoop carries the word. Ground track + fast dolly push-in. FIX ROUND 3: chase behind the car (12 → 9 m, looking +Y at the car; f317 eye level, not a 6 m crane) — the old keys sat 38–51 m down-road of the car looking at the tree. Verified: car 7.60–12.58 m ahead of the camera every frame, off-axis 0.2–1.5°; tree in the upper frame (27–44% height), canopy above the car roof. FIX ROUND 4: f342 key pulled back 1.45 m (loc y 17.20 → 15.75) for a ≥3° car margin — car now 8.17–12.63 m ahead, closest-approach margin +3.10° at f337 (was +0.78° at f338); a ~1 m pull-back gives only +2.47°. Remaining dip f368 +1.66° (f376 key, not pulled — see Fix round 4).
+- **Notes:** PHASE 5 CORRECTION: beat sheet lands ~f326, 8 f before «بتقرب» (f334) — a 9 f segment breaks the >=15 f ease rule. 25 f swoop lands f342; the swoop carries the word. Ground track + fast dolly push-in. FIX ROUND 3: chase behind the car (12 → 9 m, looking +Y at the car; f317 eye level, not a 6 m crane) — the old keys sat 38–51 m down-road of the car looking at the tree. Verified: car 7.60–12.58 m ahead of the camera every frame, off-axis 0.2–1.5°; tree in the upper frame (27–44% height), canopy above the car roof. FIX ROUND 4: f342 key pulled back 1.45 m (loc y 17.20 → 15.75) for a ≥3° car margin — car now 8.17–12.63 m ahead, closest-approach margin +3.10° at f337 (was +0.78° at f338); a ~1 m pull-back gives only +2.47°. Follow-up: f376 key pulled back 1.00 m (loc y 23.00 → 22.00); whole-shot worst margin +3.10° at f367; car now 8.99–12.63 m ahead; chase now ends 10 m behind the car.
 
 ## Shot 07 — Beat 7 — `final-s07` — f377–f418 (42 f) — interior
 
