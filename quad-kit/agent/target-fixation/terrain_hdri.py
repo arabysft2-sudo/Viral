@@ -70,7 +70,13 @@ def build_backdrop_strip(cards_dir, origin=(600.0, 0.0, 0.0)):
     png = os.path.join(cards_dir, "backdrop_strip.png")
     if not os.path.exists(png):
         looks.paint_backdrop_strip(png)
-    mat = S.image_mat("backdrop_strip", png, rough=0.55, emit=0.0, alpha=False)
+    # B7: the strip faces -Y (toward the interior cameras) while the sun sits
+    # in the +Y sky, so its camera-facing side got no direct sun and rendered
+    # dark through the glass (S11 flat grey-blue void). Make the painted
+    # backdrop self-lit, per the kit's backdrop convention (sets.scroll_mat
+    # uses emit for backdrops). Start emit 0.6; tune on the next test render
+    # against the S11 frame.
+    mat = S.image_mat("backdrop_strip", png, rough=0.55, emit=0.6, alpha=False)
     strip = mesh.card_plane("backdrop_strip", 30.0, 16.0, mat,
                             loc=(ox, oy + 19.0, oz + 4.0))
     strip.visible_shadow = False
