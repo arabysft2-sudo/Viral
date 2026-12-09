@@ -212,8 +212,8 @@
      "note": "wheel still straight at the cut"
     }
    ],
-   "caption": "70% — on the road surface ahead of the car, clear of the car body",
-   "notes": "Frame 0 opens mid-action: red car already speeding, ground track + dolly push-in. 2 shots before t=3.0s (S01, S02). Zero title card.",
+   "caption": "70% — on the road surface in the foreground between camera and car, clear of the car body",
+   "notes": "Frame 0 opens mid-action: red car already speeding, ground track + dolly push-in. 2 shots before t=3.0s (S01, S02). Zero title card. FIX ROUND 3: camera moved behind the car (chase 10->8 m, looking +Y at the car) — the old keys sat down-road of the car looking at the tree, so the car was 2.0–7.7 m behind the camera for the whole shot.",
    "frames": 60,
    "slice": "final-s01",
    "gates": [
@@ -231,42 +231,42 @@
      {
       "f": 1,
       "loc": [
-       -0.77,
-       -18,
+       -1.28,
+       -30,
        1.7
       ],
       "look": [
-       0,
-       0,
-       1.2
+       -0.85,
+       -20,
+       1.0
       ],
       "lens": 35
      },
      {
       "f": 36,
       "loc": [
-       0.9,
-       -2,
+       -0.93,
+       -21.88,
        1.7
       ],
       "look": [
-       0.3,
-       4,
-       1.2
+       -0.55,
+       -12.88,
+       1.0
       ],
       "lens": 35
      },
      {
       "f": 60,
       "loc": [
-       1.1,
-       0,
+       -0.68,
+       -16,
        1.7
       ],
       "look": [
-       0.5,
-       6,
-       1.2
+       -0.34,
+       -8,
+       1.0
       ],
       "lens": 35
      }
@@ -939,7 +939,7 @@
     }
    ],
    "caption": "70% — over the road surface between camera and car, clear of car body and tree",
-   "notes": "PHASE 5 CORRECTION: beat sheet lands ~f326, 8 f before «بتقرب» (f334) — a 9 f segment breaks the >=15 f ease rule. 25 f swoop lands f342; the swoop carries the word. Ground track + fast dolly push-in.",
+   "notes": "PHASE 5 CORRECTION: beat sheet lands ~f326, 8 f before «بتقرب» (f334) — a 9 f segment breaks the >=15 f ease rule. 25 f swoop lands f342; the swoop carries the word. Ground track + fast dolly push-in. FIX ROUND 3: camera moved behind the car (chase 12->9 m, looking +Y at the car; f317 lowered to eye level) — the old keys sat 38–51 m down-road of the car looking at the tree.",
    "frames": 60,
    "slice": "final-s06",
    "gates": [
@@ -957,42 +957,42 @@
      {
       "f": 317,
       "loc": [
-       -2.51,
-       60,
-       6.0
+       0.35,
+       8.2,
+       1.7
       ],
       "look": [
-       4.0,
-       96,
-       1.5
+       1.27,
+       20.2,
+       1.0
       ],
-      "lens": 50
+      "lens": 35
      },
      {
       "f": 342,
       "loc": [
-       2.0,
-       78,
+       0.74,
+       17.2,
        2.0
       ],
       "look": [
-       4.5,
-       93,
-       1.5
+       1.56,
+       25.2,
+       1.0
       ],
       "lens": 35
      },
      {
       "f": 376,
       "loc": [
-       2.2,
-       80,
+       0.98,
+       23,
        2.0
       ],
       "look": [
-       4.5,
-       93,
-       1.5
+       1.96,
+       32,
+       1.0
       ],
       "lens": 35
      }
@@ -1344,7 +1344,7 @@
     }
    ],
    "caption": "70% — over the road surface in the lower third, clear of the car (centre) and the tree (upper-left). The name words («تثبيت النظر على الهدف») pop over empty road, not over the car",
-   "notes": "Pull-out 64 f (f523-587): WS framing first reads at f543 (8 f before «تثبيت», f551) and keeps opening to full WS at f587. The pull-out is the naming beat: the whole phenomenon visible at once.",
+   "notes": "Pull-out 64 f (f523-587): WS framing first reads at f543 (8 f before «تثبيت», f551) and keeps opening to full WS at f587. The pull-out is the naming beat: the whole phenomenon visible at once. FIX ROUND 3: camera moved behind the car (pull-out chase 11->26 m behind, 4.5–6.5 m left, rising 1.6->4.5 m, looking +Y at the car) — the old keys sat beside the tree 15–45 m down-road of the car, and opened 5.1 m from the tree (46.6 deg tall vs 37.8 deg VFOV).",
    "frames": 70,
    "slice": "final-s09",
    "gates": [
@@ -1362,42 +1362,42 @@
      {
       "f": 523,
       "loc": [
-       6.3,
-       88,
+       -1.82,
+       32.17,
        1.6
       ],
       "look": [
-       5.0,
-       96,
-       1.8
+       2.68,
+       42.17,
+       1.0
       ],
       "lens": 35
      },
      {
       "f": 543,
       "loc": [
-       5.5,
-       70,
+       -2.62,
+       27.6,
        3.5
       ],
       "look": [
-       4.0,
-       96,
-       1.5
+       2.88,
+       45.6,
+       1.0
       ],
       "lens": 28
      },
      {
       "f": 587,
       "loc": [
-       5.0,
-       70,
+       -3.19,
+       29.14,
        4.5
       ],
       "look": [
-       3.0,
-       96,
-       1.5
+       3.31,
+       53.14,
+       1.0
       ],
       "lens": 28
      }
@@ -1809,7 +1809,7 @@
     }
    ],
    "caption": "70% — over the empty road surface, clear of the car and the roadside object (object frame-right; captions frame-left/centre on the road)",
-   "notes": "Pull-out 55 f (f760-815): WS first reads f778 (2 f before «بيبص», f780), full WS f815. The counter-example to fixation, shown not told.",
+   "notes": "Pull-out 55 f (f760-815): WS first reads f778 (2 f before «بيبص», f780), full WS f815. The counter-example to fixation, shown not told. FIX ROUND 3: same pull-out chase fix as S09 (11->26 m behind, 5–6.5 m left, rising 1.6->3.5 m) — the old keys sat beside the tree, car behind the camera until ~f807, and opened 5.1 m from the tree.",
    "frames": 64,
    "slice": "final-s12",
    "gates": [
@@ -1827,42 +1827,42 @@
      {
       "f": 760,
       "loc": [
-       6.3,
-       88,
+       -0.97,
+       56.13,
        1.6
       ],
       "look": [
-       5.0,
-       96,
-       1.8
+       4.03,
+       66.13,
+       1.0
       ],
       "lens": 35
      },
      {
       "f": 778,
       "loc": [
-       5.8,
-       80,
+       -1.35,
+       50.38,
        2.5
       ],
       "look": [
-       4.0,
-       96,
-       1.5
+       4.15,
+       68.38,
+       1.0
       ],
       "lens": 28
      },
      {
       "f": 815,
       "loc": [
-       5.0,
-       72,
+       -2.12,
+       49.0,
        3.5
       ],
       "look": [
-       3.0,
-       96,
-       1.5
+       4.38,
+       73.0,
+       1.0
       ],
       "lens": 28
      }
