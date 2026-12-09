@@ -67,13 +67,16 @@ def _rx(y):
 
 
 # Anchors (sets.md; world coords). Road: (loc, look, lens). Interior: local
-# coords already converted to world (+600 x).
+# coords already converted to world (+600 x). R6/R7 are the fix-round
+# pull-out/macro end stations (beats 9/12 end on R6, beat 2 ends on R7).
 ANCHORS = {
     "R1": {"loc": [_rx(-18), -18, 1.7], "look": [0, 0, 1.2], "lens": 35},
     "R2": {"loc": [_rx(30) + 6, 30, 2.2], "look": [5.0, 96, 2.0], "lens": 28},
     "R3": {"loc": [_rx(60) - 5, 60, 6.0], "look": [4.0, 96, 1.5], "lens": 50},
     "R4": {"loc": [_rx(96) + 2.5, 88, 1.6], "look": [5.0, 96, 1.8], "lens": 35},
     "R5": {"loc": [_rx(130), 130, 1.7], "look": [_rx(40), 40, 1.2], "lens": 28},
+    "R6": {"loc": [5.0, 71, 4.0], "look": [3.0, 96, 1.5], "lens": 28},
+    "R7": {"loc": [6.2, 58, 2.4], "look": [5.0, 96, 2.2], "lens": 50},
     "I1": {"loc": [599.45, -0.9, 1.35], "look": [599.45, 0.82, 1.05], "lens": 35},
     "I2": {"loc": [600.45, 0.1, 1.30], "look": [599.45, 0.0, 1.35], "lens": 50},
     "I3": {"loc": [599.45, 0.35, 1.15], "look": [599.45, 0.82, 1.05], "lens": 50},
@@ -91,7 +94,16 @@ def ease_cam(shot):
 
 def build_sets(nocache=False, cards_dir=None, assets_dir=None):
     """Build (or load from cache) both sets + hero props. Returns the dict
-    the render driver consumes. Set cache tag: road_day + interior_day."""
+    the render driver consumes. Set cache tag: road_day + interior_day.
+
+    Light rule (fix round): the road build runs the kit's one_shadow_check
+    (one hard sun at that point, passes); the interior build runs
+    lighting.direction_match_check() instead — the scene then holds TWO
+    hard suns (road 8.0 @ 2.5 deg, interior 35 @ 0.5 deg) that share
+    azimuth -50 / elevation 40 / colour #fff2dc, so every crisp shadow
+    points one way. A count-based check would fail the second sun and a
+    fresh build could never complete; the direction check still fails on
+    any third sun or any disagreement."""
     cards_dir = cards_dir or os.path.join(FILM_ROOT, "cards")
     assets_dir = assets_dir or os.path.abspath(os.path.join(
         FILM_ROOT, "..", "..", "rick-style-short", "kit", "rick-match", "assets"))
@@ -138,7 +150,8 @@ def build_sets(nocache=False, cards_dir=None, assets_dir=None):
         backdrop = {"strip": bpy.data.objects.get("backdrop_strip"), "y0": 19.0}
         wheel = {"pivot": bpy.data.objects.get("wheel_pivot"),
                  "card": bpy.data.objects.get("wheel")}
-        dials = {"dials": [], "mirror": bpy.data.objects.get("mirror")}
+        dials = {"dials": [], "mirror": bpy.data.objects.get("mirror"),
+                 "ornament": bpy.data.objects.get("mirror_ornament")}
         glass = {"glass": bpy.data.objects.get("windshield")}
         tree = {"trunk": bpy.data.objects.get("tree_trunk"),
                 "canopy_pivot": bpy.data.objects.get("canopy_pivot"),
