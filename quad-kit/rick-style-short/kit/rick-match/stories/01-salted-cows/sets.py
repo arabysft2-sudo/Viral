@@ -414,6 +414,8 @@ def kit(aid, height=None, keep=None):
     key = (aid, height)
     if key in _KITS: return _KITS[key]
     paths = glob.glob(os.path.join(A, aid, "*.gltf")) + glob.glob(os.path.join(A, aid, "*.glb"))
+    if not paths:
+        raise RuntimeError("sets.kit: no .gltf/.glb found for %s under %s (Poly Haven fetch incomplete?)" % (aid, A))
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=paths[0])
     new = [o for o in bpy.data.objects if o not in before]; bpy.context.view_layer.update()
     meshes = []
@@ -467,7 +469,10 @@ def grass_kit(tint_root="#3a4020", tint_mid="#7a7a3a", tint_tip="#d8c47a", glow=
     ce[0].position = 0.0; ce[0].color = lin(tint_root); ce[1].position = 1.0; ce[1].color = lin(tint_tip); e = ce.new(0.45); e.color = lin(tint_mid)
     Lk(sx.outputs["Z"], ramp.inputs["Fac"])
     gd = os.path.join(A, "grass_medium_01", "textures")
-    ti = N.new("ShaderNodeTexImage"); ti.image = _img(glob.glob(os.path.join(gd, "*diff*"))[0]); uv = N.new("ShaderNodeUVMap"); Lk(uv.outputs["UV"], ti.inputs["Vector"])
+    _diff = glob.glob(os.path.join(gd, "*diff*"))
+    if not _diff:
+        raise RuntimeError("sets.grass_kit: no *diff* texture under %s" % gd)
+    ti = N.new("ShaderNodeTexImage"); ti.image = _img(_diff[0]); uv = N.new("ShaderNodeUVMap"); Lk(uv.outputs["UV"], ti.inputs["Vector"])
     bw = N.new("ShaderNodeRGBToBW"); Lk(ti.outputs["Color"], bw.inputs[0])
     mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.05; mr.inputs["From Max"].default_value = 0.45
     mr.inputs["To Min"].default_value = 0.7; mr.inputs["To Max"].default_value = 1.2; Lk(bw.outputs[0], mr.inputs["Value"])
