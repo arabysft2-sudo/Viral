@@ -99,7 +99,7 @@ jobs:
           mkdir -p /tmp/blender && tar -xJf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
           echo "/tmp/blender" >> "$GITHUB_PATH"
           sudo ln -s "$PWD/quad-kit/rick-style-short/kit" /opt/cartoon-kit
-          blender --version
+          /tmp/blender/blender --version
           ffmpeg -version | head -1
       # Pillow inside Blender's Python (best-effort, non-fatal): looks.py imports
       # flat_paint lazily, and all paint_* calls run on-demand in prep (system
