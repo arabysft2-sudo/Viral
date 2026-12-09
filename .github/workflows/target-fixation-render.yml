@@ -100,6 +100,9 @@ jobs:
           echo "/tmp/blender" >> "$GITHUB_PATH"
           sudo ln -s "$PWD/quad-kit/rick-style-short/kit" /opt/cartoon-kit
           /tmp/blender/blender --version
+          # ffmpeg is not preinstalled on these runners; the render steps
+          # below need it (preview/final encode, freeze-detect, concat).
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           ffmpeg -version | head -1
       # Pillow inside Blender's Python (best-effort, non-fatal): looks.py imports
       # flat_paint lazily, and all paint_* calls run on-demand in prep (system
@@ -264,7 +267,11 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Python deps + ffmpeg
-        run: pip install numpy pillow scipy
+        run: |
+          pip install numpy pillow scipy
+          # ffmpeg is not preinstalled on these runners; Assemble needs it.
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
       - name: Download final slices
         uses: actions/download-artifact@v4
         with:
