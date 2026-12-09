@@ -58,7 +58,8 @@ NEED = {"terrain": ["verify_assets", "build_road_ground", "build_cabin_shell", "
         "mesh": ["card_plane", "shadow_twin"],
         "rig": ["build_driver", "Eyes"],
         "anim": ["apply_driver_pose", "apply_tree", "apply_car",
-                 "pose_for_frame", "car_track_fn"]}
+                 "pose_for_frame", "car_track_fn", "apply_backdrop",
+                 "install_wheel_grabs"]}
 _missing = []
 _mods = {}
 for _name, _attrs in NEED.items():
@@ -192,7 +193,8 @@ def render_shot(n):
         pose = anim.pose_for_frame(shot, f, DOC)
         anim.apply_driver_pose(TOON, pose, f)
         tr = pose["tree"]
-        anim.apply_tree(TREE, (tr["x"], tr["y"], tr["scale"]), (tr["canopy_deg"], 0.0), f)
+        anim.apply_tree(TREE, (tr["x"], tr["y"], tr["scale"]), (tr["canopy_deg"], 0.0), f,
+                        squash=tr["squash"])
         wheel = pose["wheel_deg"]
         lean = pose["toon"]["lean"]
         dust = 1.0 if shot["set"] == "road" else 0.3
@@ -232,6 +234,13 @@ def render_shot(n):
             (1, 0, 0), math.radians(TREE.get("canopy_deg", {}).get(f, 0.0)))
         CAR["body"].rotation_quaternion = q_cam @ Quaternion(
             (0, 1, 0), math.radians(CAR.get("lean_deg", {}).get(f, 0.0)))
+        # steering wheel: parallel to camera (kit rule 9) with the steering
+        # angle folded in as a local-Z spin, so the f131-151 yank and the
+        # f432-446 / f695-712 turns actually animate. Nothing keyed this
+        # pivot before the fix round — the wheel card sat edge-on and never
+        # turned. WHEEL_DEG is built once below from shots.json (pure python).
+        WHEEL["pivot"].rotation_quaternion = q_cam @ Quaternion(
+            (0, 0, 1), math.radians(WHEEL_DEG.get(f, 0.0)))
         TOON.pose(f, face_png=face_map.get((TOON.name, f)))
         bpy.ops.render.render(write_still=True)
         per_frame_s.append(round(time.time() - ft0, 2))
@@ -250,6 +259,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 SETS = composition.build_sets(nocache=NOCACHE, cards_dir=CARDS_DIR, assets_dir=ASSETS_DIR)
 TREE = SETS["tree"]
 CAR = SETS["car"]
+WHEEL = SETS["interior"]["wheel"]
 BACKDROP = SETS["backdrop"]
 CAR["track_fn"] = anim.car_track_fn(DOC["car_track"])
 CAR["dust_obj"] = SETS["dust"]["motes"]
@@ -290,6 +300,17 @@ cam.data.dof.aperture_fstop = 2.8
 
 TOON = rig.build_driver(cam=cam, key=SETS["key"], cards_dir=CARDS_DIR)
 log("driver built: br_guy, cards %s" % CARDS_DIR)
+# Wheel through-line (fix round): one steering angle per film frame, from
+# shots.json via pose_for_frame (pure python, no bpy). The render pass spins
+# the steering-wheel pivot from it, and the toon's hands track the rim
+# through the kit grab system (anim.install_wheel_grabs).
+WHEEL_DEG = {}
+for _s in DOC["shots"]:
+    for _f in range(_s["start"], _s["end"] + 1):
+        WHEEL_DEG[_f] = anim.pose_for_frame(_s, _f, DOC)["wheel_deg"]
+anim.install_wheel_grabs(TOON, WHEEL_DEG)
+log("wheel grabs installed: %d frames, deg range %s..%s" %
+    (len(WHEEL_DEG), min(WHEEL_DEG.values()), max(WHEEL_DEG.values())))
 log("rendering shots %s -> %s" % (WANT, OUT))
 for n in WANT:
     render_shot(n)
