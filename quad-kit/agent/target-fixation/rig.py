@@ -2,7 +2,7 @@
 
 The driver rig. Kit helpers used (grep-verified present):
   rig/toonrig.py : Toon (the one rig: 2-bone IK, Bezier tube limbs, snap_interp
-                   face changes over FACE_T frames, auto blinks every 58-120 f,
+                   face changes over FACE_T frames, auto blinks every 46-96 f,
                    breath/sway/overlap, shadow twins, paint_faces, render_mblur)
   rig/toonrig.py : DEF channels (lean, squash, hop, dx, turn, tilt, hdx, hdy,
                    look, eo, ew, arc, brow, brow_lift, mo_*, red, sweat, vein)
