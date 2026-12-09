@@ -95,7 +95,11 @@ jobs:
       - name: Install Blender 5.3.1 + link kit
         run: |
           set -o pipefail
-          curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender5.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          # Blender download is flaky (transient 403s on some runners); retry.
+          for i in 1 2 3; do
+            curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender5.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz" && break || sleep 30
+          done
+          test -s /tmp/blender.tar.xz || { echo "Blender download failed after 3 attempts"; exit 1; }
           mkdir -p /tmp/blender && tar -xJf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
           echo "/tmp/blender" >> "$GITHUB_PATH"
           sudo ln -s "$PWD/quad-kit/rick-style-short/kit" /opt/cartoon-kit
