@@ -1,0 +1,2442 @@
+{
+ "film": "target-fixation",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "total_frames": 1192,
+ "total_seconds": 39.73,
+ "words": 116,
+ "beats": 16,
+ "driver": "br_guy",
+ "car_body": "RED",
+ "sets": {
+  "road": {
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  "interior": {
+   "origin": [
+    600,
+    0,
+    0
+   ]
+  }
+ },
+ "tree_spot": [
+  5.0,
+  96,
+  0.0
+ ],
+ "tree_planted": [
+  5.6,
+  93,
+  0.0
+ ],
+ "shared_boundary_frame": 193,
+ "shared_boundary_note": "f193 is the CUT POINT between S03 and S04, not a duplicated frame: S03 ends f192, S04 starts f193. Word 16 ends f193, word 17 starts f193; f193 appears in exactly one slice. Total slice frames = 1192.",
+ "car_track": [
+  {
+   "f": 1,
+   "y": -20,
+   "x_off": 0.0,
+   "x": -0.85
+  },
+  {
+   "f": 60,
+   "y": -8,
+   "x_off": 0.0,
+   "x": -0.34
+  },
+  {
+   "f": 126,
+   "y": 2,
+   "x_off": 0.0,
+   "x": 0.09
+  },
+  {
+   "f": 192,
+   "y": 10,
+   "x_off": 0.2,
+   "x": 0.63
+  },
+  {
+   "f": 240,
+   "y": 14,
+   "x_off": 0.3,
+   "x": 0.9
+  },
+  {
+   "f": 316,
+   "y": 20,
+   "x_off": 0.4,
+   "x": 1.25
+  },
+  {
+   "f": 376,
+   "y": 32,
+   "x_off": 0.6,
+   "x": 1.96
+  },
+  {
+   "f": 418,
+   "y": 36,
+   "x_off": 0.7,
+   "x": 2.23
+  },
+  {
+   "f": 522,
+   "y": 42,
+   "x_off": 0.9,
+   "x": 2.67
+  },
+  {
+   "f": 592,
+   "y": 54,
+   "x_off": 1.1,
+   "x": 3.36
+  },
+  {
+   "f": 665,
+   "y": 58,
+   "x_off": 1.2,
+   "x": 3.62
+  },
+  {
+   "f": 759,
+   "y": 66,
+   "x_off": 1.3,
+   "x": 4.02
+  },
+  {
+   "f": 823,
+   "y": 74,
+   "x_off": 1.4,
+   "x": 4.43
+  },
+  {
+   "f": 941,
+   "y": 82,
+   "x_off": 1.2,
+   "x": 4.52
+  },
+  {
+   "f": 1014,
+   "y": 86,
+   "x_off": 0.6,
+   "x": 4.06
+  },
+  {
+   "f": 1079,
+   "y": 90,
+   "x_off": -0.5,
+   "x": 3.1
+  },
+  {
+   "f": 1192,
+   "y": 94,
+   "x_off": -1.0,
+   "x": 2.73
+  }
+ ],
+ "tree": {
+  "pop_frames": [
+   80,
+   85
+  ],
+  "lurch_frames": [
+   86,
+   96
+  ],
+  "lurch_offset": [
+   -3.0,
+   0.6
+  ],
+  "canopy_whip_deg": 12,
+  "shudder_frames": [
+   97,
+   119
+  ],
+  "shudder_deg": 2,
+  "shudder_period_f": 8,
+  "height_m": 4.4
+ },
+ "eye_lock": {
+  "frames": [
+   205,
+   219
+  ],
+  "word": "اتسمرت"
+ },
+ "camera_targets": {
+  "median_fw_s": 0.04,
+  "p90_fw_s": 0.35,
+  "pull_out_share": 0.175,
+  "fast_frames": 125,
+  "pull_out_frames": 209,
+  "note": "Recomputed from the planned EaseCam keys (fix round): one speed per frame-to-frame interval inside a shot (1176 intervals); a move segment f_a->f_b contributes (f_b - f_a) intervals at its listed speed; the 16 tail intervals after a shot's last camera key (S07 f415-418, S09 f587-592, S12 f815-823) are static holds at 0.00 fw/s. Median 0.04 fw/s (at the 0.04-0.08 gate floor), p90 0.35 fw/s (at the >=0.35 gate floor), pull-outs 209 f = 17.5% of 1192 film frames. Measured values come from camera_measure.py + gate.py on the real render."
+ },
+ "shots": [
+  {
+   "n": 1,
+   "beat": 1,
+   "start": 1,
+   "end": 60,
+   "set": "road",
+   "sentence": "العربية طايرة على طريق فاضي",
+   "acting": [
+    {
+     "f": 1,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "left hand on the wheel (toon.grab L at full blend) - hands on the wheel in every interior beat and in the S01 windshield silhouette"
+    },
+    {
+     "f": 1,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand on the wheel (toon.grab R at full blend)"
+    },
+    {
+     "f": 1,
+     "channel": "wheel_deg",
+     "value": 0,
+     "note": "wheel straight - car steady and fast down the empty road; speed is the car_track (y -20 -> -8 in 60 f), not an acting key"
+    },
+    {
+     "f": 60,
+     "channel": "wheel_deg",
+     "value": 0,
+     "note": "wheel still straight at the cut"
+    }
+   ],
+   "caption": "70% — on the road surface in the foreground between camera and car, clear of the car body",
+   "notes": "Frame 0 opens mid-action: red car already speeding, ground track + dolly push-in. 2 shots before t=3.0s (S01, S02). Zero title card. FIX ROUND 3: camera moved behind the car (chase 10->9.65 m, looking +Y at the car) — the old keys sat down-road of the car looking at the tree, so the car was 2.0–7.7 m behind the camera for the whole shot. FIX ROUND 4: f60 key pulled back 1.65 m (loc y -16 -> -17.65); closest-approach margin +3.07 deg.",
+   "frames": 60,
+   "slice": "final-s01",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 1,
+      "loc": [
+       -1.28,
+       -30,
+       1.7
+      ],
+      "look": [
+       -0.85,
+       -20,
+       1.0
+      ],
+      "lens": 35
+     },
+     {
+      "f": 36,
+      "loc": [
+       -0.93,
+       -21.88,
+       1.7
+      ],
+      "look": [
+       -0.55,
+       -12.88,
+       1.0
+      ],
+      "lens": 35
+     },
+     {
+      "f": 60,
+      "loc": [
+       -0.68,
+       -17.65,
+       1.7
+      ],
+      "look": [
+       -0.34,
+       -8,
+       1.0
+      ],
+      "lens": 35
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 1,
+      "to_f": 36,
+      "kind": "push",
+      "speed_fw_s": 0.25,
+      "ease_f": 15
+     },
+     {
+      "from_f": 36,
+      "to_f": 60,
+      "kind": "drift",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     -0.85,
+     -20.0
+    ],
+    "at_end": [
+     -0.34,
+     -8.0
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "beat": 2,
+   "start": 61,
+   "end": 126,
+   "set": "road",
+   "sentence": "وفجأة شجرة نطت في وش السواق",
+   "acting": [
+    {
+     "f": 61,
+     "channel": "wheel_deg",
+     "value": 0,
+     "note": "wheel straight while braking"
+    },
+    {
+     "f": 80,
+     "channel": "tree_scale",
+     "value": 0.0,
+     "note": "tree invisible (scale 0), f61-79 - pop starts f80"
+    },
+    {
+     "f": 85,
+     "channel": "tree_scale",
+     "value": 1.0,
+     "note": "POP reaches 1.0 at f85 (scale 0 -> 1.0 over f80-85, eased)"
+    },
+    {
+     "f": 85,
+     "channel": "tree_squash",
+     "value": 1.0,
+     "note": "no squash before the landing (interp holds the first key backwards, so the rest value is keyed explicitly)"
+    },
+    {
+     "f": 86,
+     "channel": "tree_squash",
+     "value": 0.966,
+     "note": "0.15 m landing squash at f86 (4.4 m tree -> scale-y 0.966)"
+    },
+    {
+     "f": 88,
+     "channel": "tree_squash",
+     "value": 1.0,
+     "note": "squash recovered by f88"
+    },
+    {
+     "f": 86,
+     "channel": "tree_lurch",
+     "value": [
+      -3.0,
+      0.6
+     ],
+     "note": "lurch f86-96: root slides -3.0 m Y (toward car) +0.6 m X (toward centreline), canopy whips 12 deg"
+    },
+    {
+     "f": 97,
+     "channel": "canopy_sway",
+     "value": 2.0,
+     "note": "shudder f97-119: 2 deg sway, 8 f period; trunk planted at TREE_SPOT + (-3.0 Y, +0.6 X)"
+    },
+    {
+     "f": 126,
+     "channel": "wheel_deg",
+     "value": 0,
+     "note": "wheel still straight at the cut"
+    }
+   ],
+   "caption": "70% — on the road surface below the tree canopy, clear of trunk and car",
+   "notes": "PHASE 5 CORRECTION: beat sheet lands the swoop ~f72, 8 f before «شجرة» (f80) — a >=15 f eased move cannot land at f72 from a f61 start, and the p90 design needs a 25 f swoop. Land f86: the swoop carries the word «شجرة» and the macro tree lands as the word ends.",
+   "frames": 66,
+   "slice": "final-s02",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 61,
+      "loc": [
+       7.28,
+       30,
+       2.2
+      ],
+      "look": [
+       5.0,
+       96,
+       2.0
+      ],
+      "lens": 28
+     },
+     {
+      "f": 86,
+      "loc": [
+       6.0,
+       55,
+       2.4
+      ],
+      "look": [
+       5.0,
+       96,
+       2.2
+      ],
+      "lens": 50
+     },
+     {
+      "f": 126,
+      "loc": [
+       6.2,
+       58,
+       2.4
+      ],
+      "look": [
+       5.0,
+       96,
+       2.2
+      ],
+      "lens": 50
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 61,
+      "to_f": 86,
+      "kind": "swoop",
+      "speed_fw_s": 0.45,
+      "ease_f": 15
+     },
+     {
+      "from_f": 86,
+      "to_f": 126,
+      "kind": "hold",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     -0.34,
+     -7.85
+    ],
+    "at_end": [
+     0.09,
+     2.0
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "beat": 3,
+   "start": 127,
+   "end": 192,
+   "set": "interior",
+   "sentence": "لف الدريكسيون بسرعة عشان يتفاداها",
+   "acting": [
+    {
+     "f": 127,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "left hand on the wheel (toon.grab L, full blend) - both hands grip and spin the wheel; they follow the rim via the grab targets, so the yank reads in the arms (no separate shoulder channel exists)"
+    },
+    {
+     "f": 127,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand on the wheel (toon.grab R, full blend)"
+    },
+    {
+     "f": 127,
+     "channel": "wheel_deg",
+     "value": 0,
+     "note": "wheel straight at the cut in"
+    },
+    {
+     "f": 131,
+     "channel": "wheel_deg",
+     "value": 0,
+     "note": "yank starts f131 (word 13 «الدريكسيون» runs f131-151)"
+    },
+    {
+     "f": 151,
+     "channel": "wheel_deg",
+     "value": -120,
+     "note": "fast spin f131-151: wheel hard left, -120 deg in 20 f"
+    },
+    {
+     "f": 192,
+     "channel": "wheel_deg",
+     "value": -120,
+     "note": "wheel held hard left to the cut (f193 belongs to S04)"
+    }
+   ],
+   "caption": "70% - REFRAMED for the fixed 70% burn (assemble.py CAP_Y 0.70, pos (540, 1344)): land look raised to the windshield line and lens widened to 35, so the wheel centre sits near 77% height and only the rim's side arcs cross the 70% band near the frame edges, clear of centred captions. Verify in Phase 5 stills.",
+   "notes": "PHASE 5 CORRECTION: beat sheet lands the push ~f123, 8 f before «الدريكسيون» (f131) — f123 predates this shot (starts f127). Land f142 (15 f eased push from the OTS open); the push carries the word. S03 ends f192: f193 belongs to S04 (shared boundary, no duplicate). FIX ROUND: camera reframed so the fixed 70% caption band is clear (assemble.py burns at 70%; no per-shot band exists).",
+   "frames": 66,
+   "slice": "final-s03",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 127,
+      "loc": [
+       599.45,
+       -0.9,
+       1.35
+      ],
+      "look": [
+       599.45,
+       0.82,
+       1.05
+      ],
+      "lens": 35
+     },
+     {
+      "f": 142,
+      "loc": [
+       599.45,
+       -0.55,
+       1.35
+      ],
+      "look": [
+       599.45,
+       0.82,
+       1.3
+      ],
+      "lens": 35
+     },
+     {
+      "f": 192,
+      "loc": [
+       599.45,
+       -0.55,
+       1.35
+      ],
+      "look": [
+       599.45,
+       0.82,
+       1.3
+      ],
+      "lens": 35
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 127,
+      "to_f": 142,
+      "kind": "push",
+      "speed_fw_s": 0.2,
+      "ease_f": 15
+     },
+     {
+      "from_f": 142,
+      "to_f": 192,
+      "kind": "hold",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     0.09,
+     2.12
+    ],
+    "at_end": [
+     0.63,
+     10.0
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "beat": 4,
+   "start": 193,
+   "end": 240,
+   "set": "interior",
+   "sentence": "بس عينه اتسمرت عليها",
+   "acting": [
+    {
+     "f": 193,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "left hand stays on the wheel through the eye-lock"
+    },
+    {
+     "f": 193,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand stays on the wheel through the eye-lock"
+    },
+    {
+     "f": 193,
+     "channel": "look",
+     "value": 0.0,
+     "note": "head held still: look 0, tilt 0 - the stillness is keyed, breath and sway continue via the rig's auto-life"
+    },
+    {
+     "f": 193,
+     "channel": "wheel_deg",
+     "value": -120,
+     "note": "wheel held hard left from the S03 yank (continuous across the cut)"
+    },
+    {
+     "f": 205,
+     "channel": "eye_lock",
+     "value": true,
+     "note": "EYE-LOCK f205-219 («اتسمرت»): eyes frozen wide, look frozen, NO blink - rig.eyes.lock(205, 219) re-asserts eo/look after Toon.solve(); breath and sway keep moving, only the gaze stops"
+    },
+    {
+     "f": 220,
+     "channel": "eye_lock",
+     "value": false,
+     "note": "blink suspension restored after f219"
+    },
+    {
+     "f": 240,
+     "channel": "look",
+     "value": 0.0,
+     "note": "head still held at the cut"
+    },
+    {
+     "f": 240,
+     "channel": "wheel_deg",
+     "value": -90,
+     "note": "wheel eases back toward straight as the lock ends (-120 -> -90 over the beat)"
+    }
+   ],
+   "caption": "70% — below the chin, clear of the face. NEVER over the eyes",
+   "notes": "PHASE 5 CORRECTION: beat sheet lands the push ~f190 — f190 predates this shot (starts f193). Slow drift push f193-208; the ECU is already on the face, so the word «عينه» (f197) lands on the push, not after it. First frame of the shot IS f193 (shared boundary with S03).",
+   "frames": 48,
+   "slice": "final-s04",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 193,
+      "loc": [
+       600.45,
+       0.1,
+       1.3
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 50
+     },
+     {
+      "f": 208,
+      "loc": [
+       600.2,
+       0.05,
+       1.32
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 50
+     },
+     {
+      "f": 240,
+      "loc": [
+       600.25,
+       0.05,
+       1.32
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 50
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 193,
+      "to_f": 208,
+      "kind": "push",
+      "speed_fw_s": 0.08,
+      "ease_f": 15
+     },
+     {
+      "from_f": 208,
+      "to_f": 240,
+      "kind": "hold",
+      "speed_fw_s": 0.02,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     0.63,
+     10.08
+    ],
+    "at_end": [
+     0.9,
+     14.0
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "beat": 5,
+   "start": 241,
+   "end": 316,
+   "set": "interior",
+   "sentence": "كل ما يحاول يبعد يرجع يبص لها تاني",
+   "acting": [
+    {
+     "f": 241,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "left hand on the wheel (toon.grab L, full blend)"
+    },
+    {
+     "f": 241,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand on the wheel (toon.grab R, full blend)"
+    },
+    {
+     "f": 241,
+     "channel": "look",
+     "value": 0.0,
+     "note": "eyes on the tree at the cut in; the look-away starts f252"
+    },
+    {
+     "f": 241,
+     "channel": "wheel_deg",
+     "value": -90,
+     "note": "wheel at the S04 end value (continuous across the cut)"
+    },
+    {
+     "f": 252,
+     "channel": "look",
+     "value": -0.5,
+     "note": "driver looks away from the tree (head turn left)"
+    },
+    {
+     "f": 273,
+     "channel": "look",
+     "value": 0.2,
+     "note": "SNAP BACK to the tree; wheel twitches toward the tree (wheel_deg -90 -> -30)"
+    },
+    {
+     "f": 273,
+     "channel": "wheel_deg",
+     "value": -30,
+     "note": "twitch toward the tree on the snap-back"
+    },
+    {
+     "f": 296,
+     "channel": "look",
+     "value": -0.4,
+     "note": "looks away again"
+    },
+    {
+     "f": 296,
+     "channel": "wheel_deg",
+     "value": -70,
+     "note": "wheel drifts back left as he looks away"
+    },
+    {
+     "f": 305,
+     "channel": "look",
+     "value": 0.0,
+     "note": "snaps back again - repeat glance is the visual proof of the fixation"
+    },
+    {
+     "f": 305,
+     "channel": "wheel_deg",
+     "value": -20,
+     "note": "twitch toward the tree on the second snap-back"
+    },
+    {
+     "f": 316,
+     "channel": "wheel_deg",
+     "value": -20,
+     "note": "wheel held at -20 to the cut"
+    }
+   ],
+   "caption": "70% — over the dashboard, below the driver's face, clear of the wheel top",
+   "notes": "One continuous camera path: drift left as he looks away, drift back as he snaps back. Head-turn timing is in the acting keys (f252/f273); camera turns span the full >=15 f segments.",
+   "frames": 76,
+   "slice": "final-s05",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 241,
+      "loc": [
+       600.45,
+       0.1,
+       1.3
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 50
+     },
+     {
+      "f": 268,
+      "loc": [
+       600.15,
+       0.1,
+       1.3
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 50
+     },
+     {
+      "f": 291,
+      "loc": [
+       600.45,
+       0.1,
+       1.3
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 50
+     },
+     {
+      "f": 316,
+      "loc": [
+       600.45,
+       0.1,
+       1.3
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 50
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 241,
+      "to_f": 268,
+      "kind": "travel",
+      "speed_fw_s": 0.06,
+      "ease_f": 15
+     },
+     {
+      "from_f": 268,
+      "to_f": 291,
+      "kind": "travel",
+      "speed_fw_s": 0.06,
+      "ease_f": 15
+     },
+     {
+      "from_f": 291,
+      "to_f": 316,
+      "kind": "settle",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     0.9,
+     14.08
+    ],
+    "at_end": [
+     1.25,
+     20.0
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "beat": 6,
+   "start": 317,
+   "end": 376,
+   "set": "road",
+   "sentence": "والعربية بتقرب أكتر وأكتر",
+   "acting": [
+    {
+     "f": 317,
+     "channel": "wheel_deg",
+     "value": -20,
+     "note": "wheel held at the S05 end value (continuous across the cut; the wheel is not visible in this road shot - the closing distance is the car_track plus the swoop, and dust is the driver's road-shot dust 1.0)"
+    },
+    {
+     "f": 376,
+     "channel": "wheel_deg",
+     "value": -20,
+     "note": "wheel still -20 at the cut"
+    }
+   ],
+   "caption": "70% — over the road surface between camera and car, clear of car body and tree",
+   "notes": "PHASE 5 CORRECTION: beat sheet lands ~f326, 8 f before «بتقرب» (f334) — a 9 f segment breaks the >=15 f ease rule. 25 f swoop lands f342; the swoop carries the word. Ground track + fast dolly push-in. FIX ROUND 3: camera moved behind the car (chase 12->9 m, looking +Y at the car; f317 lowered to eye level) — the old keys sat 38–51 m down-road of the car looking at the tree. FIX ROUND 4: f342 key pulled back 1.45 m (loc y 17.2 -> 15.75); closest-approach margin +3.10 deg.",
+   "frames": 60,
+   "slice": "final-s06",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 317,
+      "loc": [
+       0.35,
+       8.2,
+       1.7
+      ],
+      "look": [
+       1.27,
+       20.2,
+       1.0
+      ],
+      "lens": 35
+     },
+     {
+      "f": 342,
+      "loc": [
+       0.74,
+       15.75,
+       2.0
+      ],
+      "look": [
+       1.56,
+       25.2,
+       1.0
+      ],
+      "lens": 35
+     },
+     {
+      "f": 376,
+      "loc": [
+       0.98,
+       23,
+       2.0
+      ],
+      "look": [
+       1.96,
+       32,
+       1.0
+      ],
+      "lens": 35
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 317,
+      "to_f": 342,
+      "kind": "swoop",
+      "speed_fw_s": 0.4,
+      "ease_f": 16
+     },
+     {
+      "from_f": 342,
+      "to_f": 376,
+      "kind": "hold",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     1.26,
+     20.2
+    ],
+    "at_end": [
+     1.96,
+     32.0
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "beat": 7,
+   "start": 377,
+   "end": 418,
+   "set": "interior",
+   "sentence": "هنا هو مش بس شايف الشجرة",
+   "acting": [
+    {
+     "f": 377,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "hands stay still on the wheel - he is only looking, not steering, yet (toon.grab L/R at full blend, wheel held)"
+    },
+    {
+     "f": 377,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand still on the wheel"
+    },
+    {
+     "f": 377,
+     "channel": "look",
+     "value": 0.0,
+     "note": "eyes start forward"
+    },
+    {
+     "f": 377,
+     "channel": "brow",
+     "value": 0.0,
+     "note": "brow neutral at the cut in"
+    },
+    {
+     "f": 377,
+     "channel": "wheel_deg",
+     "value": -20,
+     "note": "wheel held at the S06 end value"
+    },
+    {
+     "f": 384,
+     "channel": "look",
+     "value": -0.6,
+     "note": "eyes dart to the road"
+    },
+    {
+     "f": 388,
+     "channel": "brow",
+     "value": 0.3,
+     "note": "brow furrows (+0.3: inner brow ends slant down, drawer draw.py) - held to the cut"
+    },
+    {
+     "f": 392,
+     "channel": "look",
+     "value": 0.5,
+     "note": "eyes dart back to the tree"
+    },
+    {
+     "f": 400,
+     "channel": "look",
+     "value": -0.5,
+     "note": "eyes dart to the road again"
+    },
+    {
+     "f": 412,
+     "channel": "look",
+     "value": 0.0,
+     "note": "eyes settle forward as the pull-out lands"
+    },
+    {
+     "f": 418,
+     "channel": "wheel_deg",
+     "value": -20,
+     "note": "wheel still -20 at the cut"
+    }
+   ],
+   "caption": "ECU phase: below the eyes (lower frame, below the chin line). As the camera pulls out, captions settle over the dashboard, clear of the face",
+   "notes": "Pull-out 38 f (f377-415; the shot runs to f418). The pull-out IS the reveal: it crosses «الشجرة» (f403) and lands MS f415 — the late land is intentional (beat sheet).",
+   "frames": 42,
+   "slice": "final-s07",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 377,
+      "loc": [
+       599.45,
+       0.35,
+       1.15
+      ],
+      "look": [
+       599.45,
+       0.82,
+       1.05
+      ],
+      "lens": 50
+     },
+     {
+      "f": 415,
+      "loc": [
+       600.45,
+       0.1,
+       1.3
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 35
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 377,
+      "to_f": 415,
+      "kind": "pull-out",
+      "speed_fw_s": 0.12,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     1.96,
+     32.1
+    ],
+    "at_end": [
+     2.23,
+     36.0
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "beat": 8,
+   "start": 419,
+   "end": 522,
+   "set": "interior",
+   "sentence": "ده تركيزه المرعب ده هو اللي بيوجه الدريكسيون من غير ما يحس",
+   "acting": [
+    {
+     "f": 419,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "hands on the wheel (toon.grab L/R, full blend) - the drift is the hands turning the wheel by themselves"
+    },
+    {
+     "f": 419,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand on the wheel"
+    },
+    {
+     "f": 419,
+     "channel": "wheel_deg",
+     "value": -20,
+     "note": "wheel at the S07 end value; slow involuntary drift toward the tree starts here"
+    },
+    {
+     "f": 419,
+     "channel": "mo_open",
+     "value": 0.15,
+     "note": "face unaware: mouth slightly open, eyes forward (edge of frame) - mo_open 0.15, eo 0.8 held for the beat"
+    },
+    {
+     "f": 419,
+     "channel": "eo",
+     "value": 0.8,
+     "note": "eyes forward, unaware"
+    },
+    {
+     "f": 432,
+     "channel": "wheel_deg",
+     "value": -10,
+     "note": "turn on «المرعب» (f432-446): wheel starts across toward the tree"
+    },
+    {
+     "f": 446,
+     "channel": "wheel_deg",
+     "value": 0,
+     "note": "turn completes f446 - wheel back to straight, still drifting right"
+    },
+    {
+     "f": 464,
+     "channel": "wheel_deg",
+     "value": 5,
+     "note": "drift deepens on «بيوجه» (f464); cause (gaze) -> effect (steering) shown in motion"
+    },
+    {
+     "f": 513,
+     "channel": "wheel_deg",
+     "value": 20,
+     "note": "drift reaches +20 by the end of the sentence"
+    },
+    {
+     "f": 522,
+     "channel": "wheel_deg",
+     "value": 20,
+     "note": "wheel held at +20 to the cut"
+    }
+   ],
+   "caption": "70% — over the lower windshield/dashboard, ABOVE the wheel rim and BELOW the tree line in the windshield (hands are centre-low)",
+   "notes": "Longest interior beat (95 f): the slow push keeps it alive. If motion_check flags it, split the camera path, not the beat.",
+   "frames": 104,
+   "slice": "final-s08",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 419,
+      "loc": [
+       599.45,
+       0.35,
+       1.15
+      ],
+      "look": [
+       599.45,
+       0.82,
+       1.05
+      ],
+      "lens": 50
+     },
+     {
+      "f": 456,
+      "loc": [
+       599.6,
+       0.5,
+       1.2
+      ],
+      "look": [
+       599.45,
+       0.82,
+       1.05
+      ],
+      "lens": 50
+     },
+     {
+      "f": 522,
+      "loc": [
+       599.65,
+       0.5,
+       1.2
+      ],
+      "look": [
+       599.45,
+       0.82,
+       1.05
+      ],
+      "lens": 50
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 419,
+      "to_f": 456,
+      "kind": "push",
+      "speed_fw_s": 0.06,
+      "ease_f": 18
+     },
+     {
+      "from_f": 456,
+      "to_f": 522,
+      "kind": "drift",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     2.23,
+     36.06
+    ],
+    "at_end": [
+     2.67,
+     42.0
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "beat": 9,
+   "start": 523,
+   "end": 592,
+   "set": "road",
+   "sentence": "دي ظاهرة اسمها تثبيت النظر على الهدف",
+   "acting": [
+    {
+     "f": 523,
+     "channel": "wheel_deg",
+     "value": 20,
+     "note": "wheel held at the S08 end value (continuous across the cut; the car continues toward the tree while the empty road stretches open beside it - the choice he is NOT making is visible in the same frame)"
+    },
+    {
+     "f": 592,
+     "channel": "wheel_deg",
+     "value": 20,
+     "note": "wheel still +20 at the cut"
+    }
+   ],
+   "caption": "70% — over the road surface in the lower third, clear of the car (centre) and the tree (upper-left). The name words («تثبيت النظر على الهدف») pop over empty road, not over the car",
+   "notes": "Pull-out 64 f (f523-587): WS framing first reads at f543 (8 f before «تثبيت», f551) and keeps opening to full WS at f587. The pull-out is the naming beat: the whole phenomenon visible at once. FIX ROUND 3: camera moved behind the car (pull-out chase 11->26 m behind, 4.5–6.5 m left, rising 1.6->4.5 m, looking +Y at the car) — the old keys sat beside the tree 15–45 m down-road of the car, and opened 5.1 m from the tree (46.6 deg tall vs 54.4 deg VFOV). FIX ROUND 4: tree out of frame at the open (canopy right edge H -16.25 deg vs 16.13 deg half-FOV); centre in by f533, first reads f543.",
+   "frames": 70,
+   "slice": "final-s09",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 523,
+      "loc": [
+       -1.82,
+       32.17,
+       1.6
+      ],
+      "look": [
+       2.68,
+       42.17,
+       1.0
+      ],
+      "lens": 35
+     },
+     {
+      "f": 543,
+      "loc": [
+       -2.62,
+       27.6,
+       3.5
+      ],
+      "look": [
+       2.88,
+       45.6,
+       1.0
+      ],
+      "lens": 28
+     },
+     {
+      "f": 587,
+      "loc": [
+       -3.19,
+       29.14,
+       4.5
+      ],
+      "look": [
+       3.31,
+       53.14,
+       1.0
+      ],
+      "lens": 28
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 523,
+      "to_f": 543,
+      "kind": "pull-out",
+      "speed_fw_s": 0.1,
+      "ease_f": 16
+     },
+     {
+      "from_f": 543,
+      "to_f": 587,
+      "kind": "pull-out",
+      "speed_fw_s": 0.1,
+      "ease_f": 16
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     2.68,
+     42.17
+    ],
+    "at_end": [
+     3.36,
+     54.0
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "beat": 10,
+   "start": 593,
+   "end": 665,
+   "set": "interior",
+   "sentence": "لما تركيزك كله يتخطف للحاجة اللي خايف منها",
+   "acting": [
+    {
+     "f": 593,
+     "channel": "gL",
+     "value": 0.85,
+     "note": "grip at 0.85 as the beat opens - it tightens to full blend on «خايف»"
+    },
+    {
+     "f": 593,
+     "channel": "gR",
+     "value": 0.85,
+     "note": "grip at 0.85 as the beat opens"
+    },
+    {
+     "f": 593,
+     "channel": "eo",
+     "value": 0.8,
+     "note": "eyes neutral at the cut in"
+    },
+    {
+     "f": 593,
+     "channel": "brow",
+     "value": 0.0,
+     "note": "brow neutral at the cut in"
+    },
+    {
+     "f": 593,
+     "channel": "wheel_deg",
+     "value": 20,
+     "note": "wheel held at the S09 end value"
+    },
+    {
+     "f": 614,
+     "channel": "eo",
+     "value": 0.9,
+     "note": "eyes widen into «يتخطف» (f614)"
+    },
+    {
+     "f": 645,
+     "channel": "eo",
+     "value": 1.0,
+     "note": "eyes widen on «خايف» (f645)"
+    },
+    {
+     "f": 645,
+     "channel": "brow",
+     "value": 0.3,
+     "note": "brow furrows with the fear widen (+0.3)"
+    },
+    {
+     "f": 645,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "hands tighten on the wheel in the same instant - grip reaches full grab blend; fear lands in eyes and grip together"
+    },
+    {
+     "f": 645,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand tightens with the left"
+    },
+    {
+     "f": 665,
+     "channel": "eo",
+     "value": 1.0,
+     "note": "eyes held wide to the cut"
+    },
+    {
+     "f": 665,
+     "channel": "brow",
+     "value": 0.3,
+     "note": "brow held furrowed to the cut"
+    },
+    {
+     "f": 665,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "grip held tight to the cut"
+    },
+    {
+     "f": 665,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "grip held tight to the cut"
+    },
+    {
+     "f": 665,
+     "channel": "wheel_deg",
+     "value": 20,
+     "note": "wheel still +20 at the cut"
+    }
+   ],
+   "caption": "ECU: below the chin, never over the eyes. After the micro-widen (f635), captions stay above the hands (dashboard band)",
+   "notes": "ECU eyes, then slight widen at f635 to bring the tightening hands into the lower frame.",
+   "frames": 73,
+   "slice": "final-s10",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 593,
+      "loc": [
+       600.0,
+       -0.6,
+       1.45
+      ],
+      "look": [
+       599.45,
+       0.4,
+       1.2
+      ],
+      "lens": 35
+     },
+     {
+      "f": 614,
+      "loc": [
+       600.3,
+       0.0,
+       1.32
+      ],
+      "look": [
+       599.45,
+       0.0,
+       1.35
+      ],
+      "lens": 50
+     },
+     {
+      "f": 635,
+      "loc": [
+       600.35,
+       -0.05,
+       1.3
+      ],
+      "look": [
+       599.45,
+       0.4,
+       1.2
+      ],
+      "lens": 50
+     },
+     {
+      "f": 665,
+      "loc": [
+       600.35,
+       -0.05,
+       1.3
+      ],
+      "look": [
+       599.45,
+       0.4,
+       1.2
+      ],
+      "lens": 50
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 593,
+      "to_f": 614,
+      "kind": "push",
+      "speed_fw_s": 0.09,
+      "ease_f": 15
+     },
+     {
+      "from_f": 614,
+      "to_f": 635,
+      "kind": "widen",
+      "speed_fw_s": 0.05,
+      "ease_f": 15
+     },
+     {
+      "from_f": 635,
+      "to_f": 665,
+      "kind": "hold",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     3.36,
+     54.05
+    ],
+    "at_end": [
+     3.62,
+     58.0
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "beat": 11,
+   "start": 666,
+   "end": 759,
+   "set": "interior",
+   "sentence": "فجسمك وإيدك بيوجهوك ليها غصب عنك",
+   "acting": [
+    {
+     "f": 666,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "hands on the wheel (toon.grab L/R, full blend) - arms follow the grab targets as the wheel turns; the pull reads in the hands plus the lean, no separate arm channel exists"
+    },
+    {
+     "f": 666,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand on the wheel"
+    },
+    {
+     "f": 666,
+     "channel": "lean",
+     "value": 0.0,
+     "note": "body upright at the cut in"
+    },
+    {
+     "f": 666,
+     "channel": "wheel_deg",
+     "value": 20,
+     "note": "wheel at the S10 end value"
+    },
+    {
+     "f": 695,
+     "channel": "lean",
+     "value": 8.0,
+     "note": "body leans into the turn against his will on «بيوجهوك» (f695) - show the lean, not just the hands"
+    },
+    {
+     "f": 695,
+     "channel": "wheel_deg",
+     "value": 45,
+     "note": "turn toward the tree starts f695"
+    },
+    {
+     "f": 712,
+     "channel": "wheel_deg",
+     "value": 70,
+     "note": "wheel turned toward the tree by f712 (turn f695-712)"
+    },
+    {
+     "f": 759,
+     "channel": "lean",
+     "value": 8.0,
+     "note": "lean held to the cut"
+    },
+    {
+     "f": 759,
+     "channel": "wheel_deg",
+     "value": 70,
+     "note": "wheel held at +70 to the cut"
+    }
+   ],
+   "caption": "70% - REFRAMED for the fixed 70% burn: camera pulled back (y 0.0) with look raised to the windshield line, lens 35 - hands ride the upper rim above the 70% band, wheel centre sits near the bottom edge, captions burn at 70% over the dashboard gap. Verify in Phase 5 stills.",
+   "notes": "Swoop lands f691, 4 f before «بيوجهوك» (f695). Longest silence in the film follows (0.52 s gap to S12). FIX ROUND: camera reframed so the fixed 70% caption band is clear (assemble.py burns at 70%; no per-shot band exists).",
+   "frames": 94,
+   "slice": "final-s11",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 666,
+      "loc": [
+       600.0,
+       -0.6,
+       1.45
+      ],
+      "look": [
+       599.45,
+       0.4,
+       1.2
+      ],
+      "lens": 35
+     },
+     {
+      "f": 691,
+      "loc": [
+       599.7,
+       0.0,
+       1.35
+      ],
+      "look": [
+       599.45,
+       0.6,
+       1.3
+      ],
+      "lens": 35
+     },
+     {
+      "f": 759,
+      "loc": [
+       599.7,
+       0.0,
+       1.35
+      ],
+      "look": [
+       599.45,
+       0.6,
+       1.3
+      ],
+      "lens": 35
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 666,
+      "to_f": 691,
+      "kind": "swoop",
+      "speed_fw_s": 0.35,
+      "ease_f": 15
+     },
+     {
+      "from_f": 691,
+      "to_f": 759,
+      "kind": "drift",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     3.62,
+     58.09
+    ],
+    "at_end": [
+     4.02,
+     66.0
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "beat": 12,
+   "start": 760,
+   "end": 823,
+   "set": "road",
+   "sentence": "طبعاً مش أي حد بيبص على حاجة بيخبط فيها",
+   "acting": [
+    {
+     "f": 760,
+     "channel": "wheel_deg",
+     "value": 70,
+     "note": "wheel held at the S11 end value (continuous across the cut; the red car swerves past a roadside marker with CLEAR DAYLIGHT between car and object - no contact, no hit; the swerve is the car_track, and the daylight gap is a per-frame gate, not an acting key)"
+    },
+    {
+     "f": 823,
+     "channel": "wheel_deg",
+     "value": 70,
+     "note": "wheel still +70 at the cut"
+    }
+   ],
+   "caption": "70% — over the empty road surface, clear of the car and the roadside object (object frame-right; captions frame-left/centre on the road)",
+   "notes": "Pull-out 55 f (f760-815): WS first reads f778 (2 f before «بيبص», f780), full WS f815. The counter-example to fixation, shown not told. FIX ROUND 3: same pull-out chase fix as S09 (11->26 m behind, 5–6.5 m left, rising 1.6->3.5 m) — the old keys sat beside the tree, car behind the camera until ~f807, and opened 5.1 m from the tree. FIX ROUND 4: tree centre out of frame at the open (H -16.53 deg vs 16.13 deg half-FOV); centre in by f770, first reads f778.",
+   "frames": 64,
+   "slice": "final-s12",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 760,
+      "loc": [
+       -0.97,
+       56.13,
+       1.6
+      ],
+      "look": [
+       4.03,
+       66.13,
+       1.0
+      ],
+      "lens": 35
+     },
+     {
+      "f": 778,
+      "loc": [
+       -1.35,
+       50.38,
+       2.5
+      ],
+      "look": [
+       4.15,
+       68.38,
+       1.0
+      ],
+      "lens": 28
+     },
+     {
+      "f": 815,
+      "loc": [
+       -2.12,
+       49.0,
+       3.5
+      ],
+      "look": [
+       4.38,
+       73.0,
+       1.0
+      ],
+      "lens": 28
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 760,
+      "to_f": 778,
+      "kind": "pull-out",
+      "speed_fw_s": 0.11,
+      "ease_f": 16
+     },
+     {
+      "from_f": 778,
+      "to_f": 815,
+      "kind": "pull-out",
+      "speed_fw_s": 0.11,
+      "ease_f": 16
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     4.03,
+     66.12
+    ],
+    "at_end": [
+     4.43,
+     74.0
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "beat": 13,
+   "start": 824,
+   "end": 941,
+   "set": "interior",
+   "sentence": "بس في لحظات الخطر والسرعة عينك وإيدك بيبقوا حتة واحدة",
+   "acting": [
+    {
+     "f": 824,
+     "channel": "gL",
+     "value": 1.0,
+     "note": "hands on the wheel (toon.grab L/R, full blend) - eyes and hands move as one unit"
+    },
+    {
+     "f": 824,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand on the wheel"
+    },
+    {
+     "f": 824,
+     "channel": "look",
+     "value": 0.0,
+     "note": "eyes start on the tree"
+    },
+    {
+     "f": 824,
+     "channel": "eo",
+     "value": 0.8,
+     "note": "eyes neutral at the cut in"
+    },
+    {
+     "f": 824,
+     "channel": "wheel_deg",
+     "value": 70,
+     "note": "wheel at the S12 end value"
+    },
+    {
+     "f": 856,
+     "channel": "look",
+     "value": -0.5,
+     "note": "eyes flick to the road on «الخطر» (f846-856); hands answer in the same frames (wheel_deg 70 -> 75)"
+    },
+    {
+     "f": 856,
+     "channel": "wheel_deg",
+     "value": 75,
+     "note": "hands answer the flick - wheel creeps toward the tree"
+    },
+    {
+     "f": 880,
+     "channel": "look",
+     "value": 0.3,
+     "note": "eyes flick back to the tree"
+    },
+    {
+     "f": 900,
+     "channel": "look",
+     "value": -0.3,
+     "note": "eyes flick to the road again"
+    },
+    {
+     "f": 913,
+     "channel": "look",
+     "value": 0.0,
+     "note": "on «حتة واحدة» (f913) both lock together - eyes fixed, hands fixed, one motion"
+    },
+    {
+     "f": 913,
+     "channel": "eo",
+     "value": 1.0,
+     "note": "eyes lock wide on «حتة واحدة»"
+    },
+    {
+     "f": 913,
+     "channel": "wheel_deg",
+     "value": 80,
+     "note": "wheel locks at +80 on «حتة واحدة»"
+    },
+    {
+     "f": 941,
+     "channel": "look",
+     "value": 0.0,
+     "note": "look held locked to the cut"
+    },
+    {
+     "f": 941,
+     "channel": "eo",
+     "value": 1.0,
+     "note": "eyes held wide to the cut"
+    },
+    {
+     "f": 941,
+     "channel": "wheel_deg",
+     "value": 80,
+     "note": "wheel held at +80 to the cut"
+    }
+   ],
+   "caption": "70% - REFRAMED for the fixed 70% burn: camera pulled back (y -0.1) with look raised, lens 35 - the 70% band falls in the gap between eyes (upper) and hands (upper rim), clear of both. Verify in Phase 5 stills.",
+   "notes": "Longest beat (118 f = 3.93 s; word span 3.54 s): swoop up front plus continuous drift keeps it moving. This cut opens the last-10-seconds section. FIX ROUND: camera reframed so the fixed 70% caption band is clear (assemble.py burns at 70%; no per-shot band exists).",
+   "frames": 118,
+   "slice": "final-s13",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 824,
+      "loc": [
+       599.8,
+       0.5,
+       1.25
+      ],
+      "look": [
+       599.45,
+       0.82,
+       1.05
+      ],
+      "lens": 50
+     },
+     {
+      "f": 849,
+      "loc": [
+       599.75,
+       -0.1,
+       1.35
+      ],
+      "look": [
+       599.45,
+       0.5,
+       1.3
+      ],
+      "lens": 35
+     },
+     {
+      "f": 941,
+      "loc": [
+       599.75,
+       -0.1,
+       1.35
+      ],
+      "look": [
+       599.45,
+       0.5,
+       1.3
+      ],
+      "lens": 35
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 824,
+      "to_f": 849,
+      "kind": "swoop",
+      "speed_fw_s": 0.45,
+      "ease_f": 15
+     },
+     {
+      "from_f": 849,
+      "to_f": 941,
+      "kind": "drift",
+      "speed_fw_s": 0.04,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     4.43,
+     74.07
+    ],
+    "at_end": [
+     4.52,
+     82.0
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "beat": 14,
+   "start": 942,
+   "end": 1014,
+   "set": "road",
+   "sentence": "الخلاصة شيل عينك من على اللي بتخاف منه",
+   "acting": [
+    {
+     "f": 942,
+     "channel": "wheel_deg",
+     "value": 80,
+     "note": "wheel at the S13 end value; fixation drift reverses - the wheel unwinds as the car's nose turns away from the tree onto the empty lane (car_track x_off +1.2 -> +0.6; the tree slides out of frame right as the open road takes the centre)"
+    },
+    {
+     "f": 1014,
+     "channel": "wheel_deg",
+     "value": 40,
+     "note": "wheel unwound to +40 by the cut"
+    }
+   ],
+   "caption": "70% — over the open road surface in the lower third, clear of the car (exiting centre toward the open lane)",
+   "notes": "PHASE 5 CORRECTION: beat sheet lands WS ~f954, 8 f before «شيل» (f962) — a 12 f segment breaks the >=15 f ease rule. WS first reads f957 (15 f segment), 5 f before the word. Pull-out 30 f (f942-972), then drift-hold WS. The pull-out is the lesson visualised.",
+   "frames": 73,
+   "slice": "final-s14",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 942,
+      "loc": [
+       4.8,
+       110,
+       1.7
+      ],
+      "look": [
+       3.0,
+       80,
+       1.2
+      ],
+      "lens": 35
+     },
+     {
+      "f": 957,
+      "loc": [
+       4.8,
+       120,
+       2.0
+      ],
+      "look": [
+       2.0,
+       60,
+       1.2
+      ],
+      "lens": 28
+     },
+     {
+      "f": 972,
+      "loc": [
+       4.8,
+       130,
+       2.2
+      ],
+      "look": [
+       1.69,
+       40,
+       1.2
+      ],
+      "lens": 28
+     },
+     {
+      "f": 1014,
+      "loc": [
+       4.8,
+       130,
+       2.3
+      ],
+      "look": [
+       1.69,
+       40,
+       1.2
+      ],
+      "lens": 28
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 942,
+      "to_f": 957,
+      "kind": "pull-out",
+      "speed_fw_s": 0.14,
+      "ease_f": 15
+     },
+     {
+      "from_f": 957,
+      "to_f": 972,
+      "kind": "pull-out",
+      "speed_fw_s": 0.14,
+      "ease_f": 15
+     },
+     {
+      "from_f": 972,
+      "to_f": 1014,
+      "kind": "drift",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     4.51,
+     82.05
+    ],
+    "at_end": [
+     4.06,
+     86.0
+    ]
+   }
+  },
+  {
+   "n": 15,
+   "beat": 15,
+   "start": 1015,
+   "end": 1079,
+   "set": "road",
+   "sentence": "وبص على الطريق الفاضي اللي عايز تعدي فيه",
+   "acting": [
+    {
+     "f": 1015,
+     "channel": "wheel_deg",
+     "value": 40,
+     "note": "wheel at the S14 end value; car cruises centred on the empty road, steady and calm - visual rhyme with beat 1"
+    },
+    {
+     "f": 1079,
+     "channel": "wheel_deg",
+     "value": 10,
+     "note": "wheel nearly straight by the cut"
+    }
+   ],
+   "caption": "70% — same as beat 1: on the road surface ahead of the car, clear of the car body. The callback framing is chosen so the caption band is identical to beat 1",
+   "notes": "VISUAL CALLBACK to the opening car-on-empty-road image. Crane-up + fast push-in (swoop 25 f). PHASE 5 CORRECTION: beat sheet lands ~f1018 — a 3 f segment breaks the ease rule. The 25 f swoop lands f1040; the swoop itself carries «وبص» (f1015).",
+   "frames": 65,
+   "slice": "final-s15",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 1015,
+      "loc": [
+       4.8,
+       130,
+       1.7
+      ],
+      "look": [
+       1.69,
+       40,
+       1.2
+      ],
+      "lens": 28
+     },
+     {
+      "f": 1040,
+      "loc": [
+       4.8,
+       130,
+       3.0
+      ],
+      "look": [
+       1.69,
+       40,
+       1.2
+      ],
+      "lens": 28
+     },
+     {
+      "f": 1079,
+      "loc": [
+       4.8,
+       130,
+       3.1
+      ],
+      "look": [
+       1.69,
+       40,
+       1.2
+      ],
+      "lens": 28
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 1015,
+      "to_f": 1040,
+      "kind": "swoop",
+      "speed_fw_s": 0.38,
+      "ease_f": 16
+     },
+     {
+      "from_f": 1040,
+      "to_f": 1079,
+      "kind": "hold",
+      "speed_fw_s": 0.03,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     4.04,
+     86.06
+    ],
+    "at_end": [
+     3.1,
+     90.0
+    ]
+   }
+  },
+  {
+   "n": 16,
+   "beat": 16,
+   "start": 1080,
+   "end": 1192,
+   "set": "road",
+   "sentence": "لأن ببساطة جسمك بيروح دايماً للمكان اللي عينك متعلقة بيه",
+   "acting": [
+    {
+     "f": 1080,
+     "channel": "gL",
+     "value": 0.0,
+     "note": "driver relaxed, ONE hand on the wheel - left hand off (grab blend 0, hand hangs at its rest target)"
+    },
+    {
+     "f": 1080,
+     "channel": "gR",
+     "value": 1.0,
+     "note": "right hand stays on the wheel"
+    },
+    {
+     "f": 1080,
+     "channel": "wheel_deg",
+     "value": 10,
+     "note": "wheel at the S15 end value; car steady on the open road, dust settling behind it (driver dust 0.2 from f1102)"
+    },
+    {
+     "f": 1192,
+     "channel": "wheel_deg",
+     "value": 0,
+     "note": "wheel straight at the tail frame; HELD FINAL f1102-1192 (91 f = 3.03 s) with only 0.02 fw/s drift. No outro, no CTA, no title"
+    }
+   ],
+   "caption": "70% — over the road surface in the lower third, clear of the car (small in the wide) and the horizon. Final caption words («متعلقة بيه») clear before the tail frame f1192",
+   "notes": "Slow pull-out 22 f, then HELD ~3.0 s. End of film: last word «بيه» ends f1191; f1192 is the tail frame.",
+   "frames": 113,
+   "slice": "final-s16",
+   "gates": [
+    "motion_check",
+    "freezedetect",
+    "shimmer",
+    "camera_gate",
+    "face_in_frame>=5%",
+    "gap_contact",
+    "one_shadow_check",
+    "contact_sheet"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "f": 1080,
+      "loc": [
+       4.8,
+       130,
+       1.7
+      ],
+      "look": [
+       1.69,
+       40,
+       1.2
+      ],
+      "lens": 28
+     },
+     {
+      "f": 1102,
+      "loc": [
+       4.8,
+       130,
+       2.5
+      ],
+      "look": [
+       1.69,
+       40,
+       1.2
+      ],
+      "lens": 28
+     },
+     {
+      "f": 1192,
+      "loc": [
+       4.8,
+       130,
+       2.6
+      ],
+      "look": [
+       1.69,
+       40,
+       1.2
+      ],
+      "lens": 28
+     }
+    ],
+    "moves": [
+     {
+      "from_f": 1080,
+      "to_f": 1102,
+      "kind": "pull-out",
+      "speed_fw_s": 0.1,
+      "ease_f": 15
+     },
+     {
+      "from_f": 1102,
+      "to_f": 1192,
+      "kind": "hold",
+      "speed_fw_s": 0.02,
+      "ease_f": 15
+     }
+    ]
+   },
+   "car": {
+    "at_start": [
+     3.1,
+     90.04
+    ],
+    "at_end": [
+     2.73,
+     94.0
+    ]
+   }
+  }
+ ]
+}

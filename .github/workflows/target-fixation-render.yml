@@ -1,0 +1,289 @@
+# Target Fixation Render (Phase 5)
+# Prepared locally. DO NOT push via the GitHub Contents API — the token has
+# no workflow scope and the push 403s. Upload via the GitHub web editor to
+# .github/workflows/target-fixation-render.yml on branch agent/roro.
+# Jobs: prep -> render -> stitch.
+name: Target Fixation Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = preview frames per shot (pct 50 / spp 8); final = full slices (pct 100 / spp 32)"
+        type: choice
+        options: [test, final]
+        default: test
+      shots:
+        description: "all | comma list (s01,s03) | range (s02-s05)"
+        default: "all"
+      pct:
+        description: "Render resolution percent (empty = mode default: 50 test / 100 final)"
+        default: ""
+      spp:
+        description: "Cycles samples (empty = mode default: 8 test / 32 final)"
+        default: ""
+      chunk_frames:
+        description: "Max frames per render chunk (final mode)"
+        type: number
+        default: 40
+      nocache:
+        description: "Pass --nocache to the render driver (rebuild sets)"
+        type: boolean
+        default: false
+      fail_on_gate:
+        description: "Fail the render job when a per-shot gate fails"
+        type: boolean
+        default: true
+
+env:
+  FILM: quad-kit/agent/target-fixation
+  BLENDER_VERSION: 5.3.1
+
+jobs:
+  prep:
+    name: prep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # The drawer MUST run on Actions before the file check: the driver
+      # cards are generated artifacts, not committed files.
+      - name: Install drawer requirements
+        run: pip install -r quad-kit/agent/drawer/requirements.txt
+      - name: Draw driver cards (br_guy)
+        run: |
+          python quad-kit/agent/drawer/draw.py parts characters/specs/br_guy.json \
+            --out quad-kit/agent/target-fixation/cards
+      - name: Verify driver cards
+        run: |
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/body.png || { echo "MISSING cards/parts/br_guy/body.png"; exit 1; }
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/body_n.png || { echo "MISSING cards/parts/br_guy/body_n.png"; exit 1; }
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/head.png || { echo "MISSING cards/parts/br_guy/head.png"; exit 1; }
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/head_n.png || { echo "MISSING cards/parts/br_guy/head_n.png"; exit 1; }
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/meta.json || { echo "MISSING cards/parts/br_guy/meta.json"; exit 1; }
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/faces/shock.png || { echo "MISSING cards/parts/br_guy/faces/shock.png"; exit 1; }
+          echo "driver cards OK"
+      # Fail-fast check that the film-root files exist.
+      - name: Fail-fast film-root check
+        run: |
+          for f in terrain.py terrain_hdri.py props.py lighting.py composition.py rig.py anim.py mesh.py looks.py shots.json render-driver.py assets.txt; do
+            test -f "quad-kit/agent/target-fixation/$f" || { echo "MISSING film-root file: $f"; exit 1; }
+          done
+          echo "film-root files OK"
+
+  render:
+    name: render s${{ matrix.shot }}
+    needs: prep
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16"]
+    env:
+      # Each runner regenerates the driver cards (never trusts a stale copy).
+      TF_RUN_DRAWER: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python deps
+        run: pip install numpy pillow scipy
+      - name: Install Blender 5.3.1 + link kit
+        run: |
+          set -o pipefail
+          curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender5.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          mkdir -p /tmp/blender && tar -xJf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          echo "/tmp/blender" >> "$GITHUB_PATH"
+          sudo ln -s "$PWD/quad-kit/rick-style-short/kit" /opt/cartoon-kit
+          blender --version
+          ffmpeg -version | head -1
+      # Pillow inside Blender's Python (best-effort, non-fatal): looks.py imports
+      # flat_paint lazily, and all paint_* calls run on-demand in prep (system
+      # Python 3.11, which has Pillow) — so the render never needs PIL inside
+      # Blender. This step is belt-and-braces only; scipy stays prep-only.
+      - name: Install Pillow into Blender's Python (best-effort)
+        run: |
+          BLENDER_PY=$(ls /tmp/blender/5.3/python/bin/python3.* 2>/dev/null | head -1)
+          if [ -n "$BLENDER_PY" ]; then
+            "$BLENDER_PY" -m ensurepip --default-pip 2>/dev/null || true
+            "$BLENDER_PY" -m pip install --quiet pillow 2>/dev/null               && echo "Pillow installed into Blender's Python"               || echo "WARNING: could not install Pillow into Blender's Python — render proceeds (flat_paint import is lazy)"
+          else
+            echo "WARNING: Blender's Python not found at /tmp/blender/5.3/python/bin — render proceeds (flat_paint import is lazy)"
+          fi
+      - name: Fetch Poly Haven assets
+        run: |
+          set -o pipefail
+          ASSETS=$(grep -v '^#' "$FILM/assets.txt" | grep -v '^$' | tr '\n' ' ')
+          python -I quad-kit/rick-style-short/scripts/polyhaven.py get $ASSETS \
+            --assets quad-kit/rick-style-short/kit/rick-match/assets
+      - name: Regenerate driver cards
+        if: env.TF_RUN_DRAWER == '1'
+        run: |
+          pip install -r quad-kit/agent/drawer/requirements.txt
+          python quad-kit/agent/drawer/draw.py parts characters/specs/br_guy.json \
+            --out quad-kit/agent/target-fixation/cards
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/body.png
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/body_n.png
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/head.png
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/head_n.png
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/meta.json
+          test -f quad-kit/agent/target-fixation/cards/parts/br_guy/faces/shock.png
+      - name: Decide if this shot is wanted
+        id: wanted
+        run: |
+          python3 -c "
+          import sys
+          spec = '''${{ inputs.shots }}'''.strip()
+          shot = '${{ matrix.shot }}'
+          n = int(shot)
+          if spec in ('', 'all'):
+              print('want=true')
+          else:
+              want = False
+              for part in spec.split(','):
+                  part = part.strip()
+                  if part.startswith('s') and '-' in part:
+                      lo, hi = part.split('-')
+                      want = want or (int(lo[1:]) <= n <= int(hi[1:]))
+                  elif part.startswith('s'):
+                      want = want or (int(part[1:]) == n)
+                  else:
+                      want = want or (int(part) == n)
+              print('want=%s' % ('true' if want else 'false'))
+          " | tee -a "$GITHUB_OUTPUT"
+      - name: Render shot
+        if: steps.wanted.outputs.want == 'true'
+        run: |
+          set -o pipefail
+          SHOT="s${{ matrix.shot }}"
+          MODE="${{ inputs.mode }}"
+          PCT="${{ inputs.pct }}"; SPP="${{ inputs.spp }}"
+          if [ "$MODE" = "final" ]; then
+            if [ -z "$PCT" ]; then PCT=100; fi
+            if [ -z "$SPP" ]; then SPP=32; fi
+          else
+            if [ -z "$PCT" ]; then PCT=50; fi
+            if [ -z "$SPP" ]; then SPP=8; fi
+          fi
+          echo "mode=$MODE shot=$SHOT pct=$PCT spp=$SPP chunk=${{ inputs.chunk_frames }}"
+          NOCACHE=""
+          if [ "${{ inputs.nocache }}" = "true" ]; then NOCACHE="--nocache"; fi
+          mkdir -p "work/$SHOT/frames"
+          if [ "$MODE" = "test" ]; then
+            # Preview frames per shot: first 4, middle 4, last 4 (12 frames).
+            FRAMES=$(python3 -c "
+          import json
+          d = json.load(open('$FILM/shots.json'))
+          s = [x for x in d['shots'] if x['slice'] == 'final-$SHOT'][0]
+          a, b = s['start'], s['end']
+          m = (a + b) // 2
+          print('%d-%d,%d-%d,%d-%d' % (a, a + 3, m - 1, m + 2, b - 3, b))
+          ")
+            echo "preview frames: $FRAMES"
+            blender -b -y --factory-startup -P "$FILM/render-driver.py" -- \
+              --shots-json "$FILM/shots.json" --shot "$SHOT" \
+              --out "work/$SHOT/frames" --samples "$SPP" --pct "$PCT" \
+              --frames "$FRAMES" $NOCACHE
+            mkdir -p "work/$SHOT/preview"
+            i=1
+            for png in work/$SHOT/frames/f_*.png; do cp "$png" "work/$SHOT/preview/$(printf 'f_%04d.png' "$i")"; i=$((i + 1)); done
+            ffmpeg -y -v error -framerate 30 -i "work/$SHOT/preview/f_%04d.png" \
+              -c:v libx264 -preset medium -crf 10 -pix_fmt yuv420p -g 30 \
+              "work/$SHOT/test-$SHOT.mp4"
+          else
+            # Final: full slice, chunked to <= chunk_frames frames per Blender run.
+            python3 -c "
+          import json
+          d = json.load(open('$FILM/shots.json'))
+          s = [x for x in d['shots'] if x['slice'] == 'final-$SHOT'][0]
+          a, b, n = s['start'], s['end'], int('${{ inputs.chunk_frames }}')
+          chunks = []
+          f = a
+          while f <= b:
+              chunks.append((f, min(f + n - 1, b)))
+              f += n
+          open('work/$SHOT/chunks.txt', 'w').write('\n'.join('%d-%d' % c for c in chunks))
+          print('chunks:', chunks)
+          "
+            i=0
+            while read -r CHUNK; do
+              i=$((i + 1))
+              mkdir -p "work/$SHOT/chunk$i"
+              blender -b -y --factory-startup -P "$FILM/render-driver.py" -- \
+                --shots-json "$FILM/shots.json" --shot "$SHOT" \
+                --out "work/$SHOT/chunk$i" --samples "$SPP" --pct "$PCT" \
+                --frames "$CHUNK" $NOCACHE
+              START="${CHUNK%%-*}"
+              ffmpeg -y -v error -framerate 30 -start_number "$START" \
+                -i "work/$SHOT/chunk$i/f_%04d.png" \
+                -c:v libx264 -preset medium -crf 10 -pix_fmt yuv420p -g 30 \
+                "work/$SHOT/chunk$i.mp4"
+              echo "file 'work/$SHOT/chunk$i.mp4'" >> "work/$SHOT/concat.txt"
+              cp work/$SHOT/chunk$i/f_*.png "work/$SHOT/frames/"
+            done < "work/$SHOT/chunks.txt"
+            # Per-shot gates BEFORE the slice is published: motion + freeze +
+            # shimmer on the frames, camera gate on the encoded slice.
+            python3 -I quad-kit/tools/motion_check.py "work/$SHOT/frames" --plot || GATE_FAIL=1
+            if ffmpeg -v info -i "work/$SHOT/chunk1.mp4" -vf "freezedetect=n=0.001:d=0.2" -f null - 2>&1 | grep -q "freeze_start"; then GATE_FAIL=1; fi
+            python3 quad-kit/tools/shimmer.py "work/$SHOT/frames" || GATE_FAIL=1
+            ffmpeg -y -v error -f concat -safe 0 -i "work/$SHOT/concat.txt" -c copy "work/$SHOT/final-$SHOT.mp4"
+            python3 -I quad-kit/tools/camera_measure.py "work/$SHOT/final-$SHOT.mp4" "work/$SHOT/camera.json" || GATE_FAIL=1
+            python3 -I quad-kit/tools/camera_gate.py "work/$SHOT/camera.json" || GATE_FAIL=1
+            if [ "${GATE_FAIL:-0}" = "1" ] && [ "${{ inputs.fail_on_gate }}" = "true" ]; then
+              echo "GATE FAILED for $SHOT (fail_on_gate=true)"; exit 1
+            fi
+            if [ "${GATE_FAIL:-0}" = "1" ]; then echo "WARNING: gates failed for $SHOT but fail_on_gate=false — continuing"; fi
+          fi
+      - name: Upload test preview
+        if: inputs.mode == 'test' && steps.wanted.outputs.want == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-s${{ matrix.shot }}
+          path: work/s${{ matrix.shot }}/test-s${{ matrix.shot }}.mp4
+          if-no-files-found: error
+      - name: Upload final slice
+        if: inputs.mode == 'final' && steps.wanted.outputs.want == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-s${{ matrix.shot }}
+          path: work/s${{ matrix.shot }}/final-s${{ matrix.shot }}.mp4
+          if-no-files-found: error
+
+  stitch:
+    name: stitch
+    needs: render
+    if: inputs.mode == 'final'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python deps + ffmpeg
+        run: pip install numpy pillow scipy
+      - name: Download final slices
+        uses: actions/download-artifact@v4
+        with:
+          pattern: final-s*
+          path: slices
+          merge-multiple: false
+      - name: Assemble final (lossless concat, voice untouched, Cairo captions)
+        run: |
+          set -o pipefail
+          ls slices/
+          python3 -I quad-kit/agent/assemble/assemble.py \
+            --slices slices \
+            --voice "$FILM/hady-raie-b28o4shpw.wav" \
+            --words "$FILM/words.json" \
+            --out final
+          ls -la final/
+      - name: Upload final short
+        uses: actions/upload-artifact@v4
+        with:
+          name: target-fixation-final
+          path: final/final.mp4
+          if-no-files-found: error

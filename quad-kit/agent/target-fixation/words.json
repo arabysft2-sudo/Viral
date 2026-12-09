@@ -1,0 +1,814 @@
+[
+  {
+    "word": "العربية",
+    "start": 0.02,
+    "end": 0.4,
+    "start_frame": 2,
+    "end_frame": 13
+  },
+  {
+    "word": "طايرة",
+    "start": 0.4,
+    "end": 0.84,
+    "start_frame": 13,
+    "end_frame": 26
+  },
+  {
+    "word": "على",
+    "start": 0.84,
+    "end": 1.19,
+    "start_frame": 26,
+    "end_frame": 37
+  },
+  {
+    "word": "طريق",
+    "start": 1.19,
+    "end": 1.44,
+    "start_frame": 37,
+    "end_frame": 44
+  },
+  {
+    "word": "فاضي",
+    "start": 1.44,
+    "end": 1.7,
+    "start_frame": 44,
+    "end_frame": 52
+  },
+  {
+    "word": "وفجأة",
+    "start": 1.99,
+    "end": 2.39,
+    "start_frame": 61,
+    "end_frame": 73
+  },
+  {
+    "word": "شجرة",
+    "start": 2.62,
+    "end": 2.83,
+    "start_frame": 80,
+    "end_frame": 86
+  },
+  {
+    "word": "نطت",
+    "start": 2.83,
+    "end": 3.18,
+    "start_frame": 86,
+    "end_frame": 96
+  },
+  {
+    "word": "في",
+    "start": 3.18,
+    "end": 3.33,
+    "start_frame": 96,
+    "end_frame": 101
+  },
+  {
+    "word": "وش",
+    "start": 3.33,
+    "end": 3.53,
+    "start_frame": 101,
+    "end_frame": 107
+  },
+  {
+    "word": "السواق",
+    "start": 3.53,
+    "end": 3.93,
+    "start_frame": 107,
+    "end_frame": 119
+  },
+  {
+    "word": "لف",
+    "start": 4.19,
+    "end": 4.32,
+    "start_frame": 127,
+    "end_frame": 131
+  },
+  {
+    "word": "الدريكسيون",
+    "start": 4.32,
+    "end": 5.01,
+    "start_frame": 131,
+    "end_frame": 151
+  },
+  {
+    "word": "بسرعة",
+    "start": 5.01,
+    "end": 5.58,
+    "start_frame": 151,
+    "end_frame": 168
+  },
+  {
+    "word": "عشان",
+    "start": 5.58,
+    "end": 5.76,
+    "start_frame": 168,
+    "end_frame": 174
+  },
+  {
+    "word": "يتفاداها",
+    "start": 5.76,
+    "end": 6.39,
+    "start_frame": 174,
+    "end_frame": 193
+  },
+  {
+    "word": "بس",
+    "start": 6.39,
+    "end": 6.55,
+    "start_frame": 193,
+    "end_frame": 197
+  },
+  {
+    "word": "عينه",
+    "start": 6.55,
+    "end": 6.8,
+    "start_frame": 197,
+    "end_frame": 205
+  },
+  {
+    "word": "اتسمرت",
+    "start": 6.8,
+    "end": 7.25,
+    "start_frame": 205,
+    "end_frame": 219
+  },
+  {
+    "word": "عليها",
+    "start": 7.25,
+    "end": 7.67,
+    "start_frame": 219,
+    "end_frame": 231
+  },
+  {
+    "word": "كل",
+    "start": 7.99,
+    "end": 8.21,
+    "start_frame": 241,
+    "end_frame": 247
+  },
+  {
+    "word": "ما",
+    "start": 8.21,
+    "end": 8.37,
+    "start_frame": 247,
+    "end_frame": 252
+  },
+  {
+    "word": "يحاول",
+    "start": 8.37,
+    "end": 8.71,
+    "start_frame": 252,
+    "end_frame": 262
+  },
+  {
+    "word": "يبعد",
+    "start": 8.71,
+    "end": 8.9,
+    "start_frame": 262,
+    "end_frame": 268
+  },
+  {
+    "word": "يرجع",
+    "start": 9.06,
+    "end": 9.36,
+    "start_frame": 273,
+    "end_frame": 282
+  },
+  {
+    "word": "يبص",
+    "start": 9.36,
+    "end": 9.68,
+    "start_frame": 282,
+    "end_frame": 291
+  },
+  {
+    "word": "لها",
+    "start": 9.68,
+    "end": 9.93,
+    "start_frame": 291,
+    "end_frame": 299
+  },
+  {
+    "word": "تاني",
+    "start": 9.93,
+    "end": 10.2,
+    "start_frame": 299,
+    "end_frame": 307
+  },
+  {
+    "word": "والعربية",
+    "start": 10.53,
+    "end": 11.09,
+    "start_frame": 317,
+    "end_frame": 334
+  },
+  {
+    "word": "بتقرب",
+    "start": 11.09,
+    "end": 11.57,
+    "start_frame": 334,
+    "end_frame": 348
+  },
+  {
+    "word": "أكتر",
+    "start": 11.57,
+    "end": 11.96,
+    "start_frame": 348,
+    "end_frame": 360
+  },
+  {
+    "word": "وأكتر",
+    "start": 11.96,
+    "end": 12.31,
+    "start_frame": 360,
+    "end_frame": 370
+  },
+  {
+    "word": "هنا",
+    "start": 12.55,
+    "end": 12.73,
+    "start_frame": 377,
+    "end_frame": 383
+  },
+  {
+    "word": "هو",
+    "start": 12.73,
+    "end": 12.91,
+    "start_frame": 383,
+    "end_frame": 388
+  },
+  {
+    "word": "مش",
+    "start": 12.91,
+    "end": 13.06,
+    "start_frame": 388,
+    "end_frame": 393
+  },
+  {
+    "word": "بس",
+    "start": 13.06,
+    "end": 13.22,
+    "start_frame": 393,
+    "end_frame": 398
+  },
+  {
+    "word": "شايف",
+    "start": 13.22,
+    "end": 13.39,
+    "start_frame": 398,
+    "end_frame": 403
+  },
+  {
+    "word": "الشجرة",
+    "start": 13.39,
+    "end": 13.79,
+    "start_frame": 403,
+    "end_frame": 415
+  },
+  {
+    "word": "ده",
+    "start": 13.93,
+    "end": 14.06,
+    "start_frame": 419,
+    "end_frame": 423
+  },
+  {
+    "word": "تركيزه",
+    "start": 14.06,
+    "end": 14.36,
+    "start_frame": 423,
+    "end_frame": 432
+  },
+  {
+    "word": "المرعب",
+    "start": 14.36,
+    "end": 14.82,
+    "start_frame": 432,
+    "end_frame": 446
+  },
+  {
+    "word": "ده",
+    "start": 14.82,
+    "end": 15.03,
+    "start_frame": 446,
+    "end_frame": 452
+  },
+  {
+    "word": "هو",
+    "start": 15.03,
+    "end": 15.25,
+    "start_frame": 452,
+    "end_frame": 459
+  },
+  {
+    "word": "اللي",
+    "start": 15.25,
+    "end": 15.43,
+    "start_frame": 459,
+    "end_frame": 464
+  },
+  {
+    "word": "بيوجه",
+    "start": 15.43,
+    "end": 15.74,
+    "start_frame": 464,
+    "end_frame": 473
+  },
+  {
+    "word": "الدريكسيون",
+    "start": 15.74,
+    "end": 16.27,
+    "start_frame": 473,
+    "end_frame": 489
+  },
+  {
+    "word": "من",
+    "start": 16.27,
+    "end": 16.57,
+    "start_frame": 489,
+    "end_frame": 498
+  },
+  {
+    "word": "غير",
+    "start": 16.57,
+    "end": 16.8,
+    "start_frame": 498,
+    "end_frame": 505
+  },
+  {
+    "word": "ما",
+    "start": 16.8,
+    "end": 16.86,
+    "start_frame": 505,
+    "end_frame": 507
+  },
+  {
+    "word": "يحس",
+    "start": 16.86,
+    "end": 17.07,
+    "start_frame": 507,
+    "end_frame": 513
+  },
+  {
+    "word": "دي",
+    "start": 17.4,
+    "end": 17.55,
+    "start_frame": 523,
+    "end_frame": 527
+  },
+  {
+    "word": "ظاهرة",
+    "start": 17.55,
+    "end": 17.89,
+    "start_frame": 527,
+    "end_frame": 538
+  },
+  {
+    "word": "اسمها",
+    "start": 17.89,
+    "end": 18.07,
+    "start_frame": 538,
+    "end_frame": 543
+  },
+  {
+    "word": "تثبيت",
+    "start": 18.32,
+    "end": 18.68,
+    "start_frame": 551,
+    "end_frame": 561
+  },
+  {
+    "word": "النظر",
+    "start": 18.68,
+    "end": 18.95,
+    "start_frame": 561,
+    "end_frame": 569
+  },
+  {
+    "word": "على",
+    "start": 18.95,
+    "end": 19.19,
+    "start_frame": 569,
+    "end_frame": 577
+  },
+  {
+    "word": "الهدف",
+    "start": 19.19,
+    "end": 19.54,
+    "start_frame": 577,
+    "end_frame": 587
+  },
+  {
+    "word": "لما",
+    "start": 19.72,
+    "end": 19.84,
+    "start_frame": 593,
+    "end_frame": 596
+  },
+  {
+    "word": "تركيزك",
+    "start": 19.84,
+    "end": 20.22,
+    "start_frame": 596,
+    "end_frame": 608
+  },
+  {
+    "word": "كله",
+    "start": 20.22,
+    "end": 20.43,
+    "start_frame": 608,
+    "end_frame": 614
+  },
+  {
+    "word": "يتخطف",
+    "start": 20.43,
+    "end": 20.7,
+    "start_frame": 614,
+    "end_frame": 622
+  },
+  {
+    "word": "للحاجة",
+    "start": 20.7,
+    "end": 21.14,
+    "start_frame": 622,
+    "end_frame": 635
+  },
+  {
+    "word": "اللي",
+    "start": 21.14,
+    "end": 21.47,
+    "start_frame": 635,
+    "end_frame": 645
+  },
+  {
+    "word": "خايف",
+    "start": 21.47,
+    "end": 21.62,
+    "start_frame": 645,
+    "end_frame": 650
+  },
+  {
+    "word": "منها",
+    "start": 21.62,
+    "end": 21.89,
+    "start_frame": 650,
+    "end_frame": 658
+  },
+  {
+    "word": "فجسمك",
+    "start": 22.16,
+    "end": 22.62,
+    "start_frame": 666,
+    "end_frame": 680
+  },
+  {
+    "word": "وإيدك",
+    "start": 22.62,
+    "end": 23.14,
+    "start_frame": 680,
+    "end_frame": 695
+  },
+  {
+    "word": "بيوجهوك",
+    "start": 23.14,
+    "end": 23.7,
+    "start_frame": 695,
+    "end_frame": 712
+  },
+  {
+    "word": "ليها",
+    "start": 23.7,
+    "end": 24.11,
+    "start_frame": 712,
+    "end_frame": 724
+  },
+  {
+    "word": "غصب",
+    "start": 24.11,
+    "end": 24.39,
+    "start_frame": 724,
+    "end_frame": 733
+  },
+  {
+    "word": "عنك",
+    "start": 24.39,
+    "end": 24.78,
+    "start_frame": 733,
+    "end_frame": 744
+  },
+  {
+    "word": "طبعاً",
+    "start": 25.3,
+    "end": 25.53,
+    "start_frame": 760,
+    "end_frame": 767
+  },
+  {
+    "word": "مش",
+    "start": 25.53,
+    "end": 25.69,
+    "start_frame": 767,
+    "end_frame": 772
+  },
+  {
+    "word": "أي",
+    "start": 25.69,
+    "end": 25.88,
+    "start_frame": 772,
+    "end_frame": 777
+  },
+  {
+    "word": "حد",
+    "start": 25.88,
+    "end": 25.98,
+    "start_frame": 777,
+    "end_frame": 780
+  },
+  {
+    "word": "بيبص",
+    "start": 25.98,
+    "end": 26.18,
+    "start_frame": 780,
+    "end_frame": 786
+  },
+  {
+    "word": "على",
+    "start": 26.18,
+    "end": 26.27,
+    "start_frame": 786,
+    "end_frame": 789
+  },
+  {
+    "word": "حاجة",
+    "start": 26.27,
+    "end": 26.64,
+    "start_frame": 789,
+    "end_frame": 800
+  },
+  {
+    "word": "بيخبط",
+    "start": 26.64,
+    "end": 26.89,
+    "start_frame": 800,
+    "end_frame": 808
+  },
+  {
+    "word": "فيها",
+    "start": 26.89,
+    "end": 27.14,
+    "start_frame": 808,
+    "end_frame": 815
+  },
+  {
+    "word": "بس",
+    "start": 27.44,
+    "end": 27.59,
+    "start_frame": 824,
+    "end_frame": 829
+  },
+  {
+    "word": "في",
+    "start": 27.59,
+    "end": 27.77,
+    "start_frame": 829,
+    "end_frame": 834
+  },
+  {
+    "word": "لحظات",
+    "start": 27.77,
+    "end": 28.16,
+    "start_frame": 834,
+    "end_frame": 846
+  },
+  {
+    "word": "الخطر",
+    "start": 28.16,
+    "end": 28.51,
+    "start_frame": 846,
+    "end_frame": 856
+  },
+  {
+    "word": "والسرعة",
+    "start": 28.51,
+    "end": 29.12,
+    "start_frame": 856,
+    "end_frame": 875
+  },
+  {
+    "word": "عينك",
+    "start": 29.38,
+    "end": 29.69,
+    "start_frame": 882,
+    "end_frame": 892
+  },
+  {
+    "word": "وإيدك",
+    "start": 29.69,
+    "end": 30.07,
+    "start_frame": 892,
+    "end_frame": 903
+  },
+  {
+    "word": "بيبقوا",
+    "start": 30.07,
+    "end": 30.39,
+    "start_frame": 903,
+    "end_frame": 913
+  },
+  {
+    "word": "حتة",
+    "start": 30.39,
+    "end": 30.62,
+    "start_frame": 913,
+    "end_frame": 920
+  },
+  {
+    "word": "واحدة",
+    "start": 30.62,
+    "end": 30.98,
+    "start_frame": 920,
+    "end_frame": 930
+  },
+  {
+    "word": "الخلاصة",
+    "start": 31.38,
+    "end": 31.84,
+    "start_frame": 942,
+    "end_frame": 956
+  },
+  {
+    "word": "شيل",
+    "start": 32.05,
+    "end": 32.18,
+    "start_frame": 962,
+    "end_frame": 966
+  },
+  {
+    "word": "عينك",
+    "start": 32.18,
+    "end": 32.48,
+    "start_frame": 966,
+    "end_frame": 975
+  },
+  {
+    "word": "من",
+    "start": 32.48,
+    "end": 32.76,
+    "start_frame": 975,
+    "end_frame": 984
+  },
+  {
+    "word": "على",
+    "start": 32.76,
+    "end": 32.92,
+    "start_frame": 984,
+    "end_frame": 989
+  },
+  {
+    "word": "اللي",
+    "start": 32.92,
+    "end": 33.16,
+    "start_frame": 989,
+    "end_frame": 996
+  },
+  {
+    "word": "بتخاف",
+    "start": 33.16,
+    "end": 33.36,
+    "start_frame": 996,
+    "end_frame": 1002
+  },
+  {
+    "word": "منه",
+    "start": 33.36,
+    "end": 33.62,
+    "start_frame": 1002,
+    "end_frame": 1010
+  },
+  {
+    "word": "وبص",
+    "start": 33.8,
+    "end": 33.89,
+    "start_frame": 1015,
+    "end_frame": 1018
+  },
+  {
+    "word": "على",
+    "start": 33.89,
+    "end": 34.16,
+    "start_frame": 1018,
+    "end_frame": 1026
+  },
+  {
+    "word": "الطريق",
+    "start": 34.16,
+    "end": 34.56,
+    "start_frame": 1026,
+    "end_frame": 1038
+  },
+  {
+    "word": "الفاضي",
+    "start": 34.56,
+    "end": 34.75,
+    "start_frame": 1038,
+    "end_frame": 1043
+  },
+  {
+    "word": "اللي",
+    "start": 34.75,
+    "end": 35.06,
+    "start_frame": 1043,
+    "end_frame": 1053
+  },
+  {
+    "word": "عايز",
+    "start": 35.06,
+    "end": 35.23,
+    "start_frame": 1053,
+    "end_frame": 1058
+  },
+  {
+    "word": "تعدي",
+    "start": 35.23,
+    "end": 35.55,
+    "start_frame": 1058,
+    "end_frame": 1067
+  },
+  {
+    "word": "فيه",
+    "start": 35.55,
+    "end": 35.72,
+    "start_frame": 1067,
+    "end_frame": 1073
+  },
+  {
+    "word": "لأن",
+    "start": 35.96,
+    "end": 36.23,
+    "start_frame": 1080,
+    "end_frame": 1088
+  },
+  {
+    "word": "ببساطة",
+    "start": 36.23,
+    "end": 36.73,
+    "start_frame": 1088,
+    "end_frame": 1103
+  },
+  {
+    "word": "جسمك",
+    "start": 36.98,
+    "end": 37.34,
+    "start_frame": 1110,
+    "end_frame": 1121
+  },
+  {
+    "word": "بيروح",
+    "start": 37.34,
+    "end": 37.66,
+    "start_frame": 1121,
+    "end_frame": 1131
+  },
+  {
+    "word": "دايماً",
+    "start": 37.66,
+    "end": 38.07,
+    "start_frame": 1131,
+    "end_frame": 1143
+  },
+  {
+    "word": "للمكان",
+    "start": 38.07,
+    "end": 38.49,
+    "start_frame": 1143,
+    "end_frame": 1156
+  },
+  {
+    "word": "اللي",
+    "start": 38.64,
+    "end": 38.88,
+    "start_frame": 1160,
+    "end_frame": 1167
+  },
+  {
+    "word": "عينك",
+    "start": 38.88,
+    "end": 39.09,
+    "start_frame": 1167,
+    "end_frame": 1174
+  },
+  {
+    "word": "متعلقة",
+    "start": 39.09,
+    "end": 39.58,
+    "start_frame": 1174,
+    "end_frame": 1188
+  },
+  {
+    "word": "بيه",
+    "start": 39.58,
+    "end": 39.66,
+    "start_frame": 1188,
+    "end_frame": 1191
+  }
+]

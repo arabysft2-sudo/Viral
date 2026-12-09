@@ -1,0 +1,27 @@
+# Target Fixation — Poly Haven fetch list (Phase 5)
+# Format: <kind>:<id>  (kind = tex | model | hdri — the kinds
+# scripts/polyhaven.py `get` accepts).
+# Fetch: python -I quad-kit/rick-style-short/scripts/polyhaven.py get \
+#          $(grep -v '^#' render/assets.txt | tr '\n' ' ') --assets <dir>
+# Every ID below is verified in the kit (references/world.md + the Salted
+# Cows sets in stories/01-salted-cows/sets.py) or in sets.md §Verification.
+# No ID here is guessed. The hero tree, car, wheel and driver are hand-drawn
+# cards, not Poly Haven models, by design — no asset ID applies to them.
+#
+# REQUIRED by terrain.verify_assets (both grass models, tall + low layer):
+model:grass_medium_01
+model:grass_bermuda_01
+# Sky (S7 road noon — used by ALL day sets):
+hdri:kloofendal_48d_partly_cloudy_puresky_4k
+# Ground / road blend (build_road):
+tex:leafy_grass
+tex:gravel_road
+tex:rocky_trail
+tex:forest_ground_04
+# Cabin shell (props_lib tex_mat):
+tex:brown_mud_dry
+tex:rough_wood
+tex:weathered_planks
+tex:hessian_230
+# Fence / dressing:
+tex:pine_bark
