@@ -59,7 +59,11 @@ def build_backdrop_strip(cards_dir, origin=(600.0, 0.0, 0.0)):
     """Scrolling backdrop strip (Set 2): 30 m wide x 8 m tall, centred on the
     car's forward axis, 18 m ahead of the windshield (y = +19 local), showing
     the flat-shaded painted strip of Set 1 (looks.paint_backdrop_strip).
-    Lit only by the Set 1 sun recipe; casts no shadow, receives none."""
+    Lit only by the Set 1 sun recipe; casts no shadow, receives none.
+    The strip NEVER translates in -Y (see scroll_strip): it stays fixed at
+    y0 = +19 and the distance the car has travelled drives its SCALE, so it
+    is always in front of the interior cameras. The render driver rotates it
+    to face the camera every frame (kit rule 9)."""
     import looks
     import mesh
     ox, oy, oz = origin
@@ -70,13 +74,27 @@ def build_backdrop_strip(cards_dir, origin=(600.0, 0.0, 0.0)):
     strip = mesh.card_plane("backdrop_strip", 30.0, 8.0, mat,
                             loc=(ox, oy + 19.0, oz + 4.0))
     strip.visible_shadow = False
-    return {"strip": strip, "png": png, "y0": oy + 19.0}
+    return {"strip": strip, "png": png, "y0": oy + 19.0, "z0": oz + 4.0,
+            "width": 30.0, "height": 8.0}
 
 
 def scroll_strip(strip_info, car_y, car_y0=-20.0):
-    """Scroll the strip in -Y at the car's speed so the road appears to move
-    under the car. The tree painted into the strip grows as the car closes in
-    (beats 6/9/12) because the strip's scale is keyed to car_y, not repainted."""
+    """Keep the strip fixed 18 m ahead of the windshield and grow it as the
+    car closes in. FIX ROUND 3: the old formula translated the plane in -Y
+    by the distance travelled (strip.location.y = y0 - (car_y - car_y0)),
+    which drove it straight through the cabin and behind the interior
+    cameras — in S03 it sat at y = -3.1..-11.0 while the cameras sit at
+    y = -0.9..-0.55, so it was never visible through the windshield. A
+    backdrop plane 18 m ahead cannot scroll 114 m in -Y and stay in front
+    of the camera; the travelled distance is therefore spent on SCALE
+    (the painted tree/road grows as the car closes in) instead of on
+    translation: s = 1 + travelled/80 (~1.25% per metre), capped at 2x so
+    the painted hills/road never overflow the frame. The render driver
+    rotates the strip to face the camera every frame (kit rule 9).
+    Returns (strip_y, scale)."""
     strip = strip_info["strip"]
-    strip.location.y = strip_info["y0"] - (car_y - car_y0)
-    return strip.location.y
+    travelled = car_y - car_y0
+    strip.location.y = strip_info["y0"]
+    scale = min(2.0, 1.0 + travelled / 80.0)
+    strip.scale = (scale, scale, scale)
+    return strip.location.y, scale
