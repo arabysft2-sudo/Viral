@@ -199,7 +199,7 @@ rep["voice_duration_s"] = round(vodur, 3)
 if vodur > vdur + 0.05:
     problem("voice (%.2f s) is longer than the picture (%.2f s); the end would be cut" % (vodur, vdur))
 VN = os.path.join(OUT, "voice_m14.wav")
-sh("ffmpeg -v error -y -i '%s' -af volume=%.3fdB,aresample=48000,apad -t %.3f -c:a pcm_s24le '%s'"
+sh("ffmpeg -v error -y -i '%s' -af volume=%.3fdB,aresample=48000,apad -t %.3f -c:a pcm_f32le '%s'"
    % (a.voice, gain, vdur, VN), check=True)
 
 # ------------------------------------------------------------------ 5. final encode (captions burnt)
@@ -227,7 +227,8 @@ rep["true_peak_dbfs"] = float(mT[-1]) if mT else None
 if rep["lufs_I"] is None or abs(rep["lufs_I"] + 14) > 0.5:
     problem("final loudness %s LUFS, need -14 +-0.5" % rep["lufs_I"])
 if rep["true_peak_dbfs"] is not None and rep["true_peak_dbfs"] > -1.0:
-    rep["true_peak_note"] = "true peak above -1 dBFS after the plain gain (no limiter by rule); check the voice for clipping"
+    rep.setdefault("warnings", []).append("true peak %.1f dBFS after the plain gain (no limiter by rule): loud peaks may clip on playback; "
+                                          "a voice recorded with less peak-to-loudness range fixes it" % rep["true_peak_dbfs"])
 
 fz = sh("ffmpeg -hide_banner -nostats -i '%s' -map 0:v -vf freezedetect=n=0.001:d=0.2 -f null -" % FINAL).stderr
 fr = re.findall(r"freeze_start: ([\d.]+)", fz)
