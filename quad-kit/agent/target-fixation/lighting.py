@@ -101,7 +101,10 @@ def build_road_light():
     s = S.sun(S.sky_sun_az(SUN_AZ), SUN_EL, 8.0, SUN_COLOR, angle=S.KEY_ANGLE)
     key = S.key_from_sun(s)
     S.bounce_fill(s, 0.4, "#fff4e4")
-    S.haze((0, 400, 20), (900, 1300, 40), 0.0009, "#fff2e0", 0.5)
+    # B6: raised box (top z=240, was 40) — the old top edge sat at 2-5.5 deg
+    # elevation in +Y road views = the hard sky seam. Density 0.0009 -> 0.00015
+    # (box 6x thicker, density 1/6, same aerial depth). Verify visually.
+    S.haze((0, 400, 120), (900, 1300, 240), 0.00015, "#fff2e0", 0.5)
     S.motes((0, 15, 2.5), (20, 40, 5), 900, "#fff4dc", seed=6, emit=0.35)
     ok = S.one_shadow_check()
     if not ok:
@@ -121,7 +124,11 @@ def build_interior_light():
     key = S.key_from_sun(s)
     S.bounce_fill(s, 0.4, "#fff4e4")
     S.haze((600, 0, 1), (4, 4, 2), 0.012, "#fff2e0", 0.8)
-    S.motes((600, 0, 1), (2, 2, 1), 300, "#fff4dc", seed=6, emit=0.4)
+    # B5: 300 motes in a 2x2x1 m box around the cameras/driver was 75/m3
+    # (333x the road density) — giant white bokeh blobs in every interior.
+    # 60 motes spread over the cabin volume (~2.5/m3), none near a camera.
+    # Verify visually on the next test render.
+    S.motes((600, 0, 1), (4, 3, 2), 60, "#fff4dc", seed=6, emit=0.4)
     ok = direction_match_check()
     if not ok:
         raise RuntimeError("lighting.build_interior_light: LIGHT RULE BROKEN "
