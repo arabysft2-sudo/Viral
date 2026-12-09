@@ -218,7 +218,6 @@ def render_shot(n):
 
     # --- render pass ---
     sc = bpy.context.scene
-    sc.render.filepath = os.path.join(OUT, "f_####.png")
     per_frame_s = []
     for f in frames:
         ft0 = time.time()
@@ -248,6 +247,12 @@ def render_shot(n):
         # scale keyed to the distance travelled (see terrain_hdri.py).
         BACKDROP["strip"].rotation_quaternion = q_cam
         TOON.pose(f, face_png=face_map.get((TOON.name, f)))
+        # B1: write_still does NOT expand the #### placeholder, so a single
+        # filepath set once made all 12 renders overwrite one file (run
+        # 48410860011 test previews held 1 frame, not 12). Set the filepath
+        # per frame with the global frame number, matching the workflow's
+        # copy loop and ffmpeg -start_number.
+        sc.render.filepath = os.path.join(OUT, "f_%04d.png" % f)
         bpy.ops.render.render(write_still=True)
         per_frame_s.append(round(time.time() - ft0, 2))
     faces_out = {str(f): face_map.get((TOON.name, f)) for f in frames}
