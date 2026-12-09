@@ -68,7 +68,7 @@ jobs:
       # Fail-fast check that the film-root files exist.
       - name: Fail-fast film-root check
         run: |
-          for f in terrain.py terrain_hdri.py props.py lighting.py composition.py rig.py anim.py mesh.py looks.py shots.json render-driver.py assets.txt; do
+          for f in terrain.py terrain_hdri.py props.py lighting.py composition.py rig.py anim.py mesh.py looks.py shots.json render-driver.py assets.txt words.json hady-raie-b28o4shpw.wav; do
             test -f "quad-kit/agent/target-fixation/$f" || { echo "MISSING film-root file: $f"; exit 1; }
           done
           echo "film-root files OK"
@@ -91,23 +91,37 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Python deps
-        run: pip install numpy pillow scipy
+        run: pip install numpy pillow scipy opencv-python-headless
       - name: Install Blender 5.3.1 + link kit
         run: |
           set -o pipefail
-          # Blender download is flaky (transient 403s on some runners; run 3 saw
-          # 403 on all 3 attempts over 90s on one runner); retry longer.
-          for i in 1 2 3 4 5; do
-            curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender5.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz" && break || sleep 60
+          # download.blender.org 403s whole runners for 5+ minutes (run 48410860011
+          # s14: 403 on all 5 attempts over 5 min). Retry alone cannot fix a
+          # sustained per-runner block: fall back to the RWTH Aachen mirror
+          # (verified live 2026-12-09: blender-5.3.1-linux-x64.tar.xz, 387M,
+          # present at https://ftp.halifax.rwth-aachen.de/blender/release/Blender5.3/)
+          # and verify the tarball by sha256 before extracting.
+          BLENDER_SHA256="32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe"
+          download_ok=""
+          for url in \
+            "https://download.blender.org/release/Blender5.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz" \
+            "https://ftp.halifax.rwth-aachen.de/blender/release/Blender5.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz"; do
+            for i in 1 2 3; do
+              if curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36" -o /tmp/blender.tar.xz "$url"; then
+                download_ok=1; break 2
+              fi
+              sleep 30
+            done
           done
-          test -s /tmp/blender.tar.xz || { echo "Blender download failed after 5 attempts"; exit 1; }
+          [ -n "$download_ok" ] || { echo "Blender download failed from all mirrors"; exit 1; }
+          echo "$BLENDER_SHA256  /tmp/blender.tar.xz" | sha256sum -c - || { echo "Blender tarball sha256 mismatch"; exit 1; }
           mkdir -p /tmp/blender && tar -xJf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
           echo "/tmp/blender" >> "$GITHUB_PATH"
           sudo ln -s "$PWD/quad-kit/rick-style-short/kit" /opt/cartoon-kit
           /tmp/blender/blender --version
           # ffmpeg is not preinstalled on these runners; the render steps
           # below need it (preview/final encode, freeze-detect, concat).
-          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          if ! command -v ffmpeg >/dev/null 2>&1; then for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break || sleep 30; done; fi
           ffmpeg -version | head -1
       # Pillow + scipy inside Blender's Python (REQUIRED, fatal on failure):
       # looks.py imports flat_paint lazily, but the lazy import IS reached during
@@ -119,10 +133,10 @@ jobs:
       # "ModuleNotFoundError: No module named 'scipy'" at that exact import.
       - name: Install Pillow + scipy into Blender's Python
         run: |
-          BLENDER_PY=$(ls /tmp/blender/5.3/python/bin/python3.* 2>/dev/null | head -1)
+          BLENDER_PY=$(ls /tmp/blender/5.3/python/bin/python3.[0-9]* 2>/dev/null | grep -v config | head -1)
           if [ -z "$BLENDER_PY" ]; then echo "ERROR: Blender's Python not found at /tmp/blender/5.3/python/bin"; exit 1; fi
           "$BLENDER_PY" -m ensurepip --default-pip 2>/dev/null || true
-          "$BLENDER_PY" -m pip install --quiet pillow scipy
+          "$BLENDER_PY" -m pip install --quiet "pillow>=10" "scipy>=1.10"
           "$BLENDER_PY" -c "import PIL, numpy, scipy; print('Blender Python deps OK:', PIL.__version__, numpy.__version__, scipy.__version__)"
       - name: Fetch Poly Haven assets
         run: |
@@ -201,6 +215,8 @@ jobs:
             mkdir -p "work/$SHOT/preview"
             i=1
             for png in work/$SHOT/frames/f_*.png; do cp "$png" "work/$SHOT/preview/$(printf 'f_%04d.png' "$i")"; i=$((i + 1)); done
+            n_png=$(ls work/$SHOT/preview/f_*.png | wc -l)
+            [ "$n_png" = "12" ] || { echo "expected 12 preview frames, found $n_png"; exit 1; }
             ffmpeg -y -v error -framerate 30 -i "work/$SHOT/preview/f_%04d.png" \
               -c:v libx264 -preset medium -crf 10 -pix_fmt yuv420p -g 30 \
               "work/$SHOT/test-$SHOT.mp4"
@@ -275,9 +291,9 @@ jobs:
           python-version: "3.11"
       - name: Install Python deps + ffmpeg
         run: |
-          pip install numpy pillow scipy
+          pip install numpy pillow scipy opencv-python-headless
           # ffmpeg is not preinstalled on these runners; Assemble needs it.
-          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          if ! command -v ffmpeg >/dev/null 2>&1; then for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break || sleep 30; done; fi
           ffmpeg -version | head -1
       - name: Download final slices
         uses: actions/download-artifact@v4
