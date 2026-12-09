@@ -306,7 +306,7 @@ Beat → anchor map (opens / closes; close key = last Phase 5 camera key):
 | 3 | I1 | I1 | (599.45, −0.55, 1.35), look (599.45, 0.82, 1.30), 35 — reframed for the 70% caption band |
 | 4 | I2 | I2 | (600.25, 0.05, 1.32), look (599.45, 0.00, 1.35), 50 |
 | 5 | I2 | I2 | (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 50 — I2 exact |
-| 6 | R3 | R3 | (0.98, 23.00, 2.00), look (1.96, 32.00, 1.00), 35 — R3 framing (lens 35, look at the car, 9 m behind, tracked forward from R3) |
+| 6 | R3 | R3 | (0.98, 22.00, 2.00), look (1.96, 32.00, 1.00), 35 — R3 framing (lens 35, look at the car, 10 m behind, tracked forward from R3) |
 | 7 | I3 | I2 | (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 35 — I2 station (loc + look exact; lens 35 — the pull-out widened it from I2's 50) |
 | 8 | I3 | I5 | (599.65, 0.50, 1.20), look (599.45, 0.82, 1.05), 50 — I5 framing (lens + look exact) |
 | 9 | R4 | R6 | (−3.19, 29.14, 4.50), look (3.31, 53.14, 1.00), 28 — R6 (S09 instance exact) |
