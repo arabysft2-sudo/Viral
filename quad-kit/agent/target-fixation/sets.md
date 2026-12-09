@@ -171,10 +171,22 @@ agree on road, hills and light.
 - A curved backdrop strip 30 m wide × 8 m tall, centred on the car's forward axis,
   placed 18 m ahead of the windshield (y ≈ +19), showing a flat-shaded render of
   Set 1 (road + centreline + hills + sky gradient) as one wide painted PNG via
-  `sets.image_mat` (alpha=False). The strip scrolls in −Y at the car's speed so the
-  road appears to move under the car; the tree (Set 3) is painted into the strip as a
-  small distant shape that grows as the car closes in beats 6/9/12 — the strip and
-  the real Set 3 tree are never visible in the same shot, so they can never disagree.
+  `sets.image_mat` (alpha=False). The strip is FIXED at y ≈ +19 — it never
+  translates in −Y: the old scroll (y0 − (car_y − car_y0)) drove it through the
+  cabin and behind the interior cameras (S03: y = −3.1..−11.0 while the cameras
+  sit at y = −0.9..−0.55), so it was never visible through the windshield. The
+  distance the car has travelled drives the strip's SCALE instead
+  (s = min(2.0, 1 + (car_y + 20)/80), ~1.25% per metre, capped at 2×), so the
+  painted tree/road grows as the car closes in — the tree (Set 3) is painted
+  into the strip as a small distant shape that grows as the car closes in
+  beats 6/9/12; the strip and the real Set 3 tree are never visible in the
+  same shot, so they can never disagree. The render driver rotates the strip
+  to face the camera every frame (rotation_quaternion = q_cam, kit rule 9);
+  it was never rotated before. Verified S03: strip y = 19.0, 19.9 m ahead of
+  the f127 camera (19.55 m at f192), centre 1.6° H / 17.5° V off-axis at f127
+  (9.8° V at f192) inside the 35 mm half-FOVs, scale 1.28→1.38; the
+  windshield-centre ray hits the strip at z = −0.69 (f127) / −1.09 (f192),
+  inside the scaled strip (z −1.11..9.11 / −1.50..9.50).
 - The strip is lit only by the Set 1 sun recipe (same azimuth/elevation); it casts no
   shadow and receives none.
 
@@ -249,10 +261,10 @@ there, but no beat may open or close off-anchor.
 ### Road anchors (Set 1, world coords; road runs along +Y, centreline x = road_x(y))
 | Anchor | Location | Look at | Lens | Use |
 |---|---|---|---|---|
-| R1 | (road_x(−18), −18, 1.7) low, on the centreline behind the car | car, y = 0 | 35 | Beat 1 open — car flying at camera, road vanishing ahead |
+| R1 | (road_x(−30), −30, 1.7) low, on the centreline 10 m behind the car | car at f1 (−0.85, −20, 1.0) | 35 | Beat 1 open — chase behind the car, car speeding ahead, road vanishing ahead |
 | R2 | (road_x(30) + 6, 30, 2.2) right verge, 3/4 front | car + tree spot, y = 96 | 28 | Beat 2 — tree jump reads against the car |
-| R3 | (road_x(60) − 5, 60, 6.0) high left, crane | car closing on tree, y = 96 | 50 | Beat 6 — distance closing, tree growing |
-| R4 | (road_x(96) + 2.5, 88, 1.6) beside the tree, eye level | tree trunk + car approaching | 35 | Beats 9, 12 — the phenomenon named; not everyone crashes |
+| R3 | (0.35, 8.2, 1.7) eye level, on the centreline 12 m behind the car | car at f317 (1.27, 20.2, 1.0) | 35 | Beat 6 open — low ground track behind the car, tree in the upper frame |
+| R4 | eye level, 10 m behind the car and 4.5–5 m left of it — S09 (−1.82, 32.17, 1.6), S12 (−0.97, 56.13, 1.6) | car at the open (S09 (2.68, 42.17, 1.0); S12 (4.03, 66.13, 1.0)) | 35 | Beats 9, 12 open — the phenomenon named; not everyone crashes |
 | R5 | (road_x(130), 130, 1.7) on the centreline ahead, looking back down the road | empty road stretching away, car small | 28 | Beats 14, 15, 16 — takeaway + final held shot on the empty road |
 
 ### Interior anchors (Set 2, cabin-local coords; driver at x = −0.55, facing +Y)
@@ -267,7 +279,7 @@ there, but no beat may open or close off-anchor.
 Two more road anchors, added in the fix round for the Phase 5 end framings:
 | Anchor | Location | Look at | Lens | Use |
 |---|---|---|---|---|
-| R6 | (5.0, 71, 4.0) high wide | tree, y = 96 | 28 | Beats 9, 12 ends — pull-out WS high station (S09 ends (5.0, 70, 4.5), S12 ends (5.0, 72, 3.5), both 28 mm on the tree) |
+| R6 | high wide pull-out station, 24–26 m behind the car and ~6.5 m left of it — S09 (−3.19, 29.14, 4.5), S12 (−2.12, 49.0, 3.5) | car at the close (S09 (3.31, 53.14, 1.0); S12 (4.38, 73.0, 1.0)) | 28 | Beats 9, 12 ends — pull-out WS high station, car + tree + empty road in one frame |
 | R7 | (6.2, 58, 2.4) low right verge | tree, y = 96 | 50 | Beat 2 end — macro tree station (S02 lands here exactly) |
 
 An anchor is a framing station: a beat opens/closes ON an anchor when its first/last
@@ -276,24 +288,27 @@ band ±0.5 m, station within ~0.7 m) — or, for tracking/pull-out/crane beats, 
 key has travelled along the shot's path from the anchor's station while keeping its
 lens and look target (beat 1 ends on R1 after tracking forward from it; beats 14–16
 end on R5 after the pull-out/crane rise; beat 7 closes on I2's station after the
-pull-out widened the lens 50 → 35). The map below names the anchor AND the exact
+pull-out widened the lens 50 → 35). R1/R3/R4/R6 for the chase shots are
+car-relative stations (defined by distance behind/left of the car, lens and look
+target), so the same anchor names different absolute stations in different beats —
+the table gives each beat's instance. The map below names the anchor AND the exact
 final key, so the check is auditable — no beat may open or close off-anchor.
 
 Beat → anchor map (opens / closes; close key = last Phase 5 camera key):
 | Beat | Opens | Closes | Close key (loc, look, lens) |
 |---|---|---|---|
-| 1 | R1 | R1 | (1.10, 0.00, 1.70), look (0.50, 6.00, 1.20), 35 — tracked forward from R1 |
+| 1 | R1 | R1 | (−0.68, −16.00, 1.70), look (−0.34, −8.00, 1.00), 35 — tracked forward from R1, 8 m behind the car |
 | 2 | R2 | R7 | (6.20, 58.00, 2.40), look (5.00, 96.00, 2.20), 50 — R7 exact |
 | 3 | I1 | I1 | (599.45, −0.55, 1.35), look (599.45, 0.82, 1.30), 35 — reframed for the 70% caption band |
 | 4 | I2 | I2 | (600.25, 0.05, 1.32), look (599.45, 0.00, 1.35), 50 |
 | 5 | I2 | I2 | (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 50 — I2 exact |
-| 6 | R3 | R4 | (2.20, 80.00, 2.00), look (4.50, 93.00, 1.50), 35 — R4 framing (lens + tree look) |
+| 6 | R3 | R4 | (0.98, 23.00, 2.00), look (1.96, 32.00, 1.00), 35 — R4 framing (lens 35, look at the car, 9 m behind) |
 | 7 | I3 | I2 | (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 35 — I2 station (loc + look exact; lens 35 — the pull-out widened it from I2's 50) |
 | 8 | I3 | I5 | (599.65, 0.50, 1.20), look (599.45, 0.82, 1.05), 50 — I5 framing (lens + look exact) |
-| 9 | R4 | R6 | (5.00, 70.00, 4.50), look (3.00, 96.00, 1.50), 28 — R6 (z +0.5) |
+| 9 | R4 | R6 | (−3.19, 29.14, 4.50), look (3.31, 53.14, 1.00), 28 — R6 (S09 instance exact) |
 | 10 | I4 | I2 | (600.35, −0.05, 1.30), look (599.45, 0.40, 1.20), 50 — I2 framing (lens + loc) |
 | 11 | I4 | I4 | (599.70, 0.00, 1.35), look (599.45, 0.60, 1.30), 35 — I4 framing (lens + look), reframed for the 70% caption band |
-| 12 | R4 | R6 | (5.00, 72.00, 3.50), look (3.00, 96.00, 1.50), 28 — R6 (z −0.5) |
+| 12 | R4 | R6 | (−2.12, 49.00, 3.50), look (4.38, 73.00, 1.00), 28 — R6 (S12 instance exact) |
 | 13 | I5 | I4 | (599.75, −0.10, 1.35), look (599.45, 0.50, 1.30), 35 — I4 framing (lens + look), reframed for the 70% caption band |
 | 14 | R5 | R5 | (4.80, 130.00, 2.30), look (1.69, 40.00, 1.20), 28 — R5 (z +0.6, pull-out rise) |
 | 15 | R5 | R5 | (4.80, 130.00, 3.10), look (1.69, 40.00, 1.20), 28 — R5 (z +1.4, crane rise) |
@@ -312,7 +327,7 @@ contain only this film's numbers.
 | File | Builds |
 |---|---|
 | `terrain.py` | Set 1: `road_gz` heightfield via `sets.ground` (240×1400, 160×700 quads, centre (0,640)); `road_detail_ground` ruts/prints; `hill_ring` (260–1700, hmax 110); `ground_mat` road + hills blends with `g1`/`g2` attrs. Set 3: TREE_SPOT ground patch (5 m clear radius, no grass/pebbles/fence); root mound (small `fbm` bump, 0.08 m) under the trunk |
-| `terrain_hdri.py` | Set 1: `sets.sky` kloofendal HDRI (sky_only, sun_az −50, sat 1.35); camera-branch cloud drift 1.4°/s; horizon haze mix (`_haze_mix`, `#d4d8dc`). Set 2: scrolling backdrop strip (30×8 m at y ≈ +19, Set 1 painted PNG, `image_mat`); strip scroll driver keyed to car speed; distant tree shape in the strip. Set 3: nothing sky-side (tree uses Set 1's sky); records the tree's HDRI/sun azimuth so the painted shading matches Set 1 |
+| `terrain_hdri.py` | Set 1: `sets.sky` kloofendal HDRI (sky_only, sun_az −50, sat 1.35); camera-branch cloud drift 1.4°/s; horizon haze mix (`_haze_mix`, `#d4d8dc`). Set 2: scrolling backdrop strip (30×8 m at y ≈ +19, Set 1 painted PNG, `image_mat`); strip FIXED at y ≈ +19, scale keyed to distance travelled (1 + (car_y+20)/80, cap 2×), rotated to face the camera by the driver (fix round 3 — the old −Y scroll put it behind the camera); distant tree shape in the strip. Set 3: nothing sky-side (tree uses Set 1's sky); records the tree's HDRI/sun azimuth so the painted shading matches Set 1 |
 | `props.py` | Set 1: fences both sides (±4.6 m, `M_post`/`M_rail`); `telegraph_line` right side; `ground_litter` pale pebbles; `grass_scatter` 1200; TREE_SPOT exclusion zone (5 m clear). Set 2: steering wheel as separate pivoted card layer (pivot at (−0.55, 0.82, 1.05)); dial faces (painted PNGs, `image_mat`); mirror + hanging ornament card; seatbelt strip; windshield plane (`flat_mat` glass, `visible_shadow=False`). Set 3: trunk card (2.6×0.9 m, `rick10` paint, `flatshade.card_material`); canopy as separate pivoted card layer (2.4×1.8 m, pivot at trunk top); `add_ink` 0.012/0.008 m; shadow-only twin on the ground |
 | `lighting.py` | Set 1: sun (az sky_sun_az(−50), el 40, 8.0, `#fff2dc`, KEY_ANGLE 2.5°); `key_from_sun`; `bounce_fill` 0.4 `#fff4e4`; `haze` box + `motes`; `one_shadow_check()`. Set 2: same sun (az sky_sun_az(−50), el 40, **35**, `#fff2dc`, 0.5° through windshield); `bounce_fill` 0.4; interior `haze` 0.012 `#fff2e0` + shaft `motes`; `direction_match_check()` (two hard suns, one shared direction — see the fix round). Set 3: no new lights (tree takes Set 1's sun); verifies the twin's shadow direction matches `key_from_sun` |
 | `composition.py` | Car track along `road_x(y)` (y −20 → 94, drift +1.4 m max at f823, turning away to −1.0 m by beat 16); camera anchors R1–R7, I1–I5; beat→anchor map (§ Camera anchors); Set 3 jump/lurch keyframes (f61–119: pop f80–85, lurch −3.0 Y / +0.6 X f86–96, canopy whip 12°, shudder f97–119); set cache tags `road_day` / `interior_day` via `r4lib.set_cache_path` |
