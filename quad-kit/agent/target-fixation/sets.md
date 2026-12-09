@@ -168,7 +168,7 @@ agree on road, hills and light.
 - No blue anywhere in the cabin (seat, dash, wheel, trim — all warm greys/browns).
 
 ### Scrolling backdrop strip (the road set outside the windshield)
-- A curved backdrop strip 30 m wide × 8 m tall, centred on the car's forward axis,
+- A curved backdrop strip 30 m wide × 16 m tall, centred on the car's forward axis,
   placed 18 m ahead of the windshield (y ≈ +19), showing a flat-shaded render of
   Set 1 (road + centreline + hills + sky gradient) as one wide painted PNG via
   `sets.image_mat` (alpha=False). The strip is FIXED at y ≈ +19 — it never
@@ -182,11 +182,15 @@ agree on road, hills and light.
   beats 6/9/12; the strip and the real Set 3 tree are never visible in the
   same shot, so they can never disagree. The render driver rotates the strip
   to face the camera every frame (rotation_quaternion = q_cam, kit rule 9);
-  it was never rotated before. Verified S03: strip y = 19.0, 19.9 m ahead of
-  the f127 camera (19.55 m at f192), centre 1.6° H / 17.5° V off-axis at f127
+  it was never rotated before. Verified S03: strip y = 19.0, 19.9 m Y-gap to
+  the f127 camera (19.55 m at f192) — 19.15 m / 19.44 m forward distance to
+  the strip plane — centre 1.6° H / 17.5° V off-axis at f127
   (9.8° V at f192) inside the 35 mm half-FOVs, scale 1.28→1.38; the
-  windshield-centre ray hits the strip at z = −0.69 (f127) / −1.09 (f192),
-  inside the scaled strip (z −1.11..9.11 / −1.50..9.50).
+  windshield-centre ray hits the strip at z = −0.61 (f127) / −1.07 (f192),
+  inside the scaled strip (z −6.06..14.06 / −6.99..14.99). Fix round 4: height
+  8 → 16 m (the strip was too short — the lower windshield showed HDRI);
+  ray-sampled windshield coverage is 100% in every interior shot
+  (S03/S07/S08/S10/S11/S13) at 16 m.
 - The strip is lit only by the Set 1 sun recipe (same azimuth/elevation); it casts no
   shadow and receives none.
 
@@ -297,12 +301,12 @@ final key, so the check is auditable — no beat may open or close off-anchor.
 Beat → anchor map (opens / closes; close key = last Phase 5 camera key):
 | Beat | Opens | Closes | Close key (loc, look, lens) |
 |---|---|---|---|
-| 1 | R1 | R1 | (−0.68, −16.00, 1.70), look (−0.34, −8.00, 1.00), 35 — tracked forward from R1, 8 m behind the car |
+| 1 | R1 | R1 | (−0.68, −17.65, 1.70), look (−0.34, −8.00, 1.00), 35 — tracked forward from R1, 9.65 m behind the car |
 | 2 | R2 | R7 | (6.20, 58.00, 2.40), look (5.00, 96.00, 2.20), 50 — R7 exact |
 | 3 | I1 | I1 | (599.45, −0.55, 1.35), look (599.45, 0.82, 1.30), 35 — reframed for the 70% caption band |
 | 4 | I2 | I2 | (600.25, 0.05, 1.32), look (599.45, 0.00, 1.35), 50 |
 | 5 | I2 | I2 | (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 50 — I2 exact |
-| 6 | R3 | R4 | (0.98, 23.00, 2.00), look (1.96, 32.00, 1.00), 35 — R4 framing (lens 35, look at the car, 9 m behind) |
+| 6 | R3 | R3 | (0.98, 23.00, 2.00), look (1.96, 32.00, 1.00), 35 — R3 framing (lens 35, look at the car, 9 m behind, tracked forward from R3) |
 | 7 | I3 | I2 | (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 35 — I2 station (loc + look exact; lens 35 — the pull-out widened it from I2's 50) |
 | 8 | I3 | I5 | (599.65, 0.50, 1.20), look (599.45, 0.82, 1.05), 50 — I5 framing (lens + look exact) |
 | 9 | R4 | R6 | (−3.19, 29.14, 4.50), look (3.31, 53.14, 1.00), 28 — R6 (S09 instance exact) |
@@ -327,7 +331,7 @@ contain only this film's numbers.
 | File | Builds |
 |---|---|
 | `terrain.py` | Set 1: `road_gz` heightfield via `sets.ground` (240×1400, 160×700 quads, centre (0,640)); `road_detail_ground` ruts/prints; `hill_ring` (260–1700, hmax 110); `ground_mat` road + hills blends with `g1`/`g2` attrs. Set 3: TREE_SPOT ground patch (5 m clear radius, no grass/pebbles/fence); root mound (small `fbm` bump, 0.08 m) under the trunk |
-| `terrain_hdri.py` | Set 1: `sets.sky` kloofendal HDRI (sky_only, sun_az −50, sat 1.35); camera-branch cloud drift 1.4°/s; horizon haze mix (`_haze_mix`, `#d4d8dc`). Set 2: scrolling backdrop strip (30×8 m at y ≈ +19, Set 1 painted PNG, `image_mat`); strip FIXED at y ≈ +19, scale keyed to distance travelled (1 + (car_y+20)/80, cap 2×), rotated to face the camera by the driver (fix round 3 — the old −Y scroll put it behind the camera); distant tree shape in the strip. Set 3: nothing sky-side (tree uses Set 1's sky); records the tree's HDRI/sun azimuth so the painted shading matches Set 1 |
+| `terrain_hdri.py` | Set 1: `sets.sky` kloofendal HDRI (sky_only, sun_az −50, sat 1.35); camera-branch cloud drift 1.4°/s; horizon haze mix (`_haze_mix`, `#d4d8dc`). Set 2: scrolling backdrop strip (30×16 m at y ≈ +19, Set 1 painted PNG, `image_mat`); strip FIXED at y ≈ +19, scale keyed to distance travelled (1 + (car_y+20)/80, cap 2×), rotated to face the camera by the driver (fix round 3 — the old −Y scroll put it behind the camera); distant tree shape in the strip. Set 3: nothing sky-side (tree uses Set 1's sky); records the tree's HDRI/sun azimuth so the painted shading matches Set 1 |
 | `props.py` | Set 1: fences both sides (±4.6 m, `M_post`/`M_rail`); `telegraph_line` right side; `ground_litter` pale pebbles; `grass_scatter` 1200; TREE_SPOT exclusion zone (5 m clear). Set 2: steering wheel as separate pivoted card layer (pivot at (−0.55, 0.82, 1.05)); dial faces (painted PNGs, `image_mat`); mirror + hanging ornament card; seatbelt strip; windshield plane (`flat_mat` glass, `visible_shadow=False`). Set 3: trunk card (2.6×0.9 m, `rick10` paint, `flatshade.card_material`); canopy as separate pivoted card layer (2.4×1.8 m, pivot at trunk top); `add_ink` 0.012/0.008 m; shadow-only twin on the ground |
 | `lighting.py` | Set 1: sun (az sky_sun_az(−50), el 40, 8.0, `#fff2dc`, KEY_ANGLE 2.5°); `key_from_sun`; `bounce_fill` 0.4 `#fff4e4`; `haze` box + `motes`; `one_shadow_check()`. Set 2: same sun (az sky_sun_az(−50), el 40, **35**, `#fff2dc`, 0.5° through windshield); `bounce_fill` 0.4; interior `haze` 0.012 `#fff2e0` + shaft `motes`; `direction_match_check()` (two hard suns, one shared direction — see the fix round). Set 3: no new lights (tree takes Set 1's sun); verifies the twin's shadow direction matches `key_from_sun` |
 | `composition.py` | Car track along `road_x(y)` (y −20 → 94, drift +1.4 m max at f823, turning away to −1.0 m by beat 16); camera anchors R1–R7, I1–I5; beat→anchor map (§ Camera anchors); Set 3 jump/lurch keyframes (f61–119: pop f80–85, lurch −3.0 Y / +0.6 X f86–96, canopy whip 12°, shudder f97–119); set cache tags `road_day` / `interior_day` via `r4lib.set_cache_path` |
