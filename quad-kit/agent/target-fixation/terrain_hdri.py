@@ -56,7 +56,7 @@ def cloud_drift_deg(frame, fps=30):
 
 
 def build_backdrop_strip(cards_dir, origin=(600.0, 0.0, 0.0)):
-    """Scrolling backdrop strip (Set 2): 30 m wide x 8 m tall, centred on the
+    """Scrolling backdrop strip (Set 2): 30 m wide x 16 m tall, centred on the
     car's forward axis, 18 m ahead of the windshield (y = +19 local), showing
     the flat-shaded painted strip of Set 1 (looks.paint_backdrop_strip).
     Lit only by the Set 1 sun recipe; casts no shadow, receives none.
@@ -71,11 +71,11 @@ def build_backdrop_strip(cards_dir, origin=(600.0, 0.0, 0.0)):
     if not os.path.exists(png):
         looks.paint_backdrop_strip(png)
     mat = S.image_mat("backdrop_strip", png, rough=0.55, emit=0.0, alpha=False)
-    strip = mesh.card_plane("backdrop_strip", 30.0, 8.0, mat,
+    strip = mesh.card_plane("backdrop_strip", 30.0, 16.0, mat,
                             loc=(ox, oy + 19.0, oz + 4.0))
     strip.visible_shadow = False
     return {"strip": strip, "png": png, "y0": oy + 19.0, "z0": oz + 4.0,
-            "width": 30.0, "height": 8.0}
+            "width": 30.0, "height": 16.0}
 
 
 def scroll_strip(strip_info, car_y, car_y0=-20.0):
