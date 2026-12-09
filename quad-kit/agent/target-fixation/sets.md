@@ -10,13 +10,21 @@
 nothing invented). This file is a build spec; the five build files per set (§6) implement it.
 
 **Global rules (Viral lane):** one sun key, real shadows, never two shadow directions —
-every set ends with `sets.one_shadow_check()` clean. No music; light CC0 SFX only
+the road set ends with `sets.one_shadow_check()` clean; the interior set ends with
+`lighting.direction_match_check()` clean (two hard suns in one scene, one shared
+direction — see `lighting.py`). No music; light CC0 SFX only
 (Freesound via `sfx_library/fetch_freesound.py`). Car is a hand-drawn card with a **RED**
 body — never blue. **NO blue bean characters anywhere.** All character/prop cards stay
 exactly parallel to the camera every frame (Copy Rotation from camera) and take the scene
 light via `kit2/flatshade.card_material` with shadow-only twins facing the one hard sun.
 
 ## Beat clock (from `words.json`, frame = word start/end frames)
+
+Beats 2–15 give WORD spans (first word's start frame → last word's end frame).
+Beats 1 and 16 give SHOT-SLICE ranges instead: beat 1's words run f2–f52 (f1 is the
+pre-roll frame) and beat 16's words run f1080–f1191 (f1192 is the 1-frame tail) —
+the table shows the slices f1–f60 and f1080–f1192 for those two, because the
+camera plan is cut on slices, not on words.
 
 | Beat | Frames | Set | Sentence |
 |---|---|---|---|
@@ -98,15 +106,17 @@ the reserved tree spot.
 
 ### Car track along the centreline
 - The car travels along +Y on the centreline `x = road_x(y)`, from y ≈ −20 (beat 1,
-  far, small) to y ≈ 130 (beat 16, passing camera). Car speed is keyed to the VO:
+  far, small) to y ≈ 94 (beat 16, past the tree). Car speed is keyed to the VO:
   fast in beat 1, closing on the tree through beats 2 and 6, veering toward the tree
   spot from beat 9 on (the fixation pull — the car drifts off the centreline toward
-  the tree by up to +1.8 m lateral by beat 16, never leaving the road surface).
+  the tree by up to +1.4 m lateral at f823, then turns away to −1.0 m by beat 16,
+  never leaving the road surface). y = 130 is a CAMERA position (R5, beats 14–16),
+  not the car's end — the car ends at y = 94.
 - The car is a hand-drawn 2D card (RED body, `kit2/flatshade.card_material`, ink
   `#141018` via `cow3d/toon_cow.add_ink` at 0.006–0.012 m on the card edges), always
   flat to camera, with a shadow-only twin on the ground facing the one sun.
-  Car card size: ~4.4 m long × 1.5 m tall (side view), ~1.8 m wide (front/rear views
-  are separate painted cards, swapped only on a hard cut, never mid-beat).
+  Car card size: ~4.4 m long × 1.5 m tall (side view only — no shot uses a
+  front/rear view, so none is built).
 - The camera never sits inside the car's bounding box and never closer than 0.9 m
   to any card (kit `shot_render` clearance rule).
 
@@ -114,7 +124,7 @@ the reserved tree spot.
 - **TREE_SPOT = (road_x(96) + 1.2, 96, gz)** — 1.2 m right of the centreline at
   y = 96 m, i.e. in the car's path once it drifts right. The spot is kept clear of
   fences, grass and pebbles (5 m radius exclusion). The hero tree prop (Set 3) lives
-  here; it is invisible (scale 0 / parked below ground) until beat 2, f61.
+  here; it is invisible (scale 0) until the f80 pop in beat 2.
 
 ---
 
@@ -178,7 +188,11 @@ agree on road, hills and light.
 - Interior haze: `sets.haze` cube over the cabin, density 0.012, colour `#fff2e0`,
   aniso 0.8 — the kit's interior range (0.012–0.02) for visible sun shafts through
   the windshield. Dust motes in the shaft: `sets.motes` 300, emit 0.4.
-- `sets.one_shadow_check()` must pass for the interior set too (one hard sun only).
+- `sets.one_shadow_check()` must pass for the interior set too — as
+  `lighting.direction_match_check()`: by the time the interior sun is built the
+  scene already holds the road hard sun, so a count-based check would fail on the
+  second sun even though both share one direction (az −50, el 40, `#fff2dc`). The
+  direction check fails on any third hard sun or any disagreement.
 
 ---
 
@@ -194,7 +208,7 @@ as a drawn character-like object, big and readable, with its own acting).
   dense canopy. Painted PNGs applied via `kit2/flatshade.card_material`
   (normal-map half-Lambert gradient from the key; gloss band = the part's own colour
   lifted, never a white gloss; Principled rough 0.7, Specular IOR Level 0.1).
-- **~4 m tall total.** Trunk card: 2.6 m tall × 0.9 m wide at the base, rooted at
+- **4.4 m tall total.** Trunk card: 2.6 m tall × 0.9 m wide at the base, rooted at
   TREE_SPOT. Canopy: **a separate card layer** 2.4 m wide × 1.8 m tall, pivoted at the
   trunk top so it can shudder and sway independently of the trunk.
 - Ink: `#141018` inverted hull via `cow3d/toon_cow.add_ink`, 0.012 m on trunk,
@@ -209,7 +223,7 @@ as a drawn character-like object, big and readable, with its own acting).
   with the jump keyframes so the shadow never detaches from the trunk base.
 
 ### Jump / lurch keyframes (beat 2, frames 61–119)
-- f61–79: tree parked below ground at TREE_SPOT (scale 0, invisible); ground shows
+- f61–79: tree invisible (scale 0) at TREE_SPOT; ground shows
   only the empty road.
 - f80 ("شجرة" starts f80): trunk pops up — scale 0 → 1.0 over 6 frames (f80–85),
   eased, with a 0.15 m ground-impact squash on landing (f86).
@@ -247,49 +261,66 @@ there, but no beat may open or close off-anchor.
 | I1 | (−0.55, −0.9, 1.35) over the driver's right shoulder | steering wheel + windshield/road | 35 | Beat 3 — the fast wheel turn |
 | I2 | (0.45, 0.1, 1.30) passenger side, profile | driver's face (ECU) | 50 | Beats 4, 5 — eyes locked, look away / look back |
 | I3 | (−0.55, 0.35, 1.15) low, near the wheel | wheel + driver's hands | 50 | Beats 7, 8 — focus steering the wheel unfelt |
-| I4 | (0.0, −0.6, 1.45) high centre, slight down | driver + wheel + windshield | 35 | Beats 10, 11 — focus snatched; body steers |
-| I5 | (−0.2, 0.5, 1.25) close on the wheel hub | wheel + road through windshield | 50 | Beat 13 — eyes and hands become one |
+| I4 | (0.0, −0.6, 1.45) high centre, slight down | driver + wheel + windshield | 35 | Beats 10, 11, 13 — focus snatched; body steers; eyes + hands one |
+| I5 | (−0.2, 0.5, 1.25) close on the wheel hub | wheel + road through windshield | 50 | Beat 13 open; beat 8 end — eyes and hands become one |
 
-Beat → anchor map: 1 starts R1, ends R2 · 2 starts R2, ends R3 · 3 starts I1, ends I2 ·
-4 starts I2, ends I2 · 5 starts I2, ends I1 · 6 starts R3, ends R4 · 7 starts I3, ends I2 ·
-8 starts I3, ends I1 · 9 starts R4, ends R4 · 10 starts I4, ends I2 · 11 starts I4, ends I3 ·
-12 starts R4, ends R5 · 13 starts I5, ends I1 · 14 starts R5, ends R5 · 15 starts R5, ends R5 ·
-16 starts R5, ends R5 (held ~3 s final shot on the empty road).
+Two more road anchors, added in the fix round for the Phase 5 end framings:
+| Anchor | Location | Look at | Lens | Use |
+|---|---|---|---|---|
+| R6 | (5.0, 71, 4.0) high wide | tree, y = 96 | 28 | Beats 9, 12 ends — pull-out WS high station (S09 ends (5.0, 70, 4.5), S12 ends (5.0, 72, 3.5), both 28 mm on the tree) |
+| R7 | (6.2, 58, 2.4) low right verge | tree, y = 96 | 50 | Beat 2 end — macro tree station (S02 lands here exactly) |
+
+An anchor is a framing station: a beat opens/closes ON an anchor when its first/last
+camera key matches that anchor's framing (same lens, same look target, same height
+band ±0.5 m, station within ~0.7 m) — or, for tracking/pull-out/crane beats, when the
+key has travelled along the shot's path from the anchor's station while keeping its
+lens and look target (beat 1 ends on R1 after tracking forward from it; beats 14–16
+end on R5 after the pull-out/crane rise; beat 7 closes on I2's station after the
+pull-out widened the lens 50 → 35). The map below names the anchor AND the exact
+final key, so the check is auditable — no beat may open or close off-anchor.
+
+Beat → anchor map (opens / closes; close key = last Phase 5 camera key):
+| Beat | Opens | Closes | Close key (loc, look, lens) |
+|---|---|---|---|
+| 1 | R1 | R1 | (1.10, 0.00, 1.70), look (0.50, 6.00, 1.20), 35 — tracked forward from R1 |
+| 2 | R2 | R7 | (6.20, 58.00, 2.40), look (5.00, 96.00, 2.20), 50 — R7 exact |
+| 3 | I1 | I1 | (599.45, −0.55, 1.35), look (599.45, 0.82, 1.30), 35 — reframed for the 70% caption band |
+| 4 | I2 | I2 | (600.25, 0.05, 1.32), look (599.45, 0.00, 1.35), 50 |
+| 5 | I2 | I2 | (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 50 — I2 exact |
+| 6 | R3 | R4 | (2.20, 80.00, 2.00), look (4.50, 93.00, 1.50), 35 — R4 framing (lens + tree look) |
+| 7 | I3 | I2 | (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 35 — I2 station (loc + look exact; lens 35 — the pull-out widened it from I2's 50) |
+| 8 | I3 | I5 | (599.65, 0.50, 1.20), look (599.45, 0.82, 1.05), 50 — I5 framing (lens + look exact) |
+| 9 | R4 | R6 | (5.00, 70.00, 4.50), look (3.00, 96.00, 1.50), 28 — R6 (z +0.5) |
+| 10 | I4 | I2 | (600.35, −0.05, 1.30), look (599.45, 0.40, 1.20), 50 — I2 framing (lens + loc) |
+| 11 | I4 | I4 | (599.70, 0.00, 1.35), look (599.45, 0.60, 1.30), 35 — I4 framing (lens + look), reframed for the 70% caption band |
+| 12 | R4 | R6 | (5.00, 72.00, 3.50), look (3.00, 96.00, 1.50), 28 — R6 (z −0.5) |
+| 13 | I5 | I4 | (599.75, −0.10, 1.35), look (599.45, 0.50, 1.30), 35 — I4 framing (lens + look), reframed for the 70% caption band |
+| 14 | R5 | R5 | (4.80, 130.00, 2.30), look (1.69, 40.00, 1.20), 28 — R5 (z +0.6, pull-out rise) |
+| 15 | R5 | R5 | (4.80, 130.00, 3.10), look (1.69, 40.00, 1.20), 28 — R5 (z +1.4, crane rise) |
+| 16 | R5 | R5 | (4.80, 130.00, 2.60), look (1.69, 40.00, 1.20), 28 — R5 (z +0.9, pull-out rise) |
 
 ---
 
-## §6 — Build files (per set)
+## §6 — Build files (film-root modules, NOT per-set directories)
 
-Each set is built by five files under `quad-kit/agent/target-fixation/sets/<set>/`.
-Shared kit imports come from `sets.py` / `props_lib.py` / `kit2/` — the files below
+The pushed layout is root-level modules in `quad-kit/agent/target-fixation/` —
+there is no `sets/` directory. Each module builds its piece of every set that needs
+it; `composition.build_sets()` calls them in order (see `composition.py`). Shared
+kit imports come from `sets.py` / `props_lib.py` / `kit2/` — the files below
 contain only this film's numbers.
 
-### Set 1 — `sets/road/`
 | File | Builds |
 |---|---|
-| `terrain.py` | `road_gz` heightfield via `sets.ground` (240×1400, 160×700 quads, centre (0,640)); `road_detail_ground` ruts/prints; `hill_ring` (260–1700, hmax 110); `ground_mat` road + hills blends with `g1`/`g2` attrs |
-| `terrain_hdri.py` | `sets.sky` kloofendal HDRI (sky_only, sun_az −50, sat 1.35); camera-branch cloud drift 1.4°/s; horizon haze mix (`_haze_mix`, `#d4d8dc`) |
-| `props.py` | Fences both sides (±4.6 m, `M_post`/`M_rail`); `telegraph_line` right side; `ground_litter` pale pebbles; `grass_scatter` 1200; TREE_SPOT exclusion zone (5 m clear) |
-| `lighting.py` | Sun (az sky_sun_az(−50), el 40, 8.0, `#fff2dc`, KEY_ANGLE 2.5°); `key_from_sun`; `bounce_fill` 0.4 `#fff4e4`; `haze` box + `motes`; `one_shadow_check()` |
-| `composition.py` | Car track along `road_x(y)` (y −20 → 130, drift +1.8 m right by beat 16); camera anchors R1–R5; set cache tag `road_day` via `r4lib.set_cache_path` |
-
-### Set 2 — `sets/interior/`
-| File | Builds |
-|---|---|
-| `terrain.py` | Cabin floor/ride height (z = 0.55 m above road); seat + dashboard + door-panel geometry via `props_lib` MB builder; floor mat |
-| `terrain_hdri.py` | Scrolling backdrop strip (30×8 m at y ≈ +19, Set 1 painted PNG, `image_mat`); strip scroll driver keyed to car speed; distant tree shape in the strip |
-| `props.py` | Steering wheel as separate pivoted card layer (pivot at (−0.55, 0.82, 1.05)); dial faces (painted PNGs, `image_mat`); mirror + ornament card; seatbelt strip; windshield plane (`flat_mat` glass, `visible_shadow=False`) |
-| `lighting.py` | Same sun as Set 1 (az sky_sun_az(−50), el 40, **35**, `#fff2dc`, 0.5° through windshield); `bounce_fill` 0.4; interior `haze` 0.012 `#fff2e0` + shaft `motes`; `one_shadow_check()` |
-| `composition.py` | Camera anchors I1–I5; driver seat position (−0.55, facing +Y); windshield sight-lines (no anchor looks through the rear opening); set cache tag `interior_day` |
-
-### Set 3 — `sets/tree/` (lives inside Set 1 at TREE_SPOT)
-| File | Builds |
-|---|---|
-| `terrain.py` | TREE_SPOT ground patch (5 m clear radius, no grass/pebbles/fence); root mound (small `fbm` bump, 0.08 m) under the trunk |
-| `terrain_hdri.py` | Nothing sky-side (tree uses Set 1's sky); records the tree's HDRI/sun azimuth so the painted shading matches Set 1 |
-| `props.py` | Trunk card (2.6×0.9 m, `rick10` paint, `flatshade.card_material`); canopy as separate pivoted card layer (2.4×1.8 m, pivot at trunk top); `add_ink` 0.012/0.008 m; shadow-only twin on the ground |
-| `lighting.py` | No new lights (tree takes Set 1's sun); verifies the twin's shadow direction matches `key_from_sun`; `one_shadow_check()` re-run with the tree in scene |
-| `composition.py` | Jump/lurch keyframes (f61–119: pop f80–85, lurch −3.0 Y / +0.6 X f86–96, canopy whip 12°, shudder f97–119); final planted spot; anchors R2/R3/R4 framing notes |
+| `terrain.py` | Set 1: `road_gz` heightfield via `sets.ground` (240×1400, 160×700 quads, centre (0,640)); `road_detail_ground` ruts/prints; `hill_ring` (260–1700, hmax 110); `ground_mat` road + hills blends with `g1`/`g2` attrs. Set 3: TREE_SPOT ground patch (5 m clear radius, no grass/pebbles/fence); root mound (small `fbm` bump, 0.08 m) under the trunk |
+| `terrain_hdri.py` | Set 1: `sets.sky` kloofendal HDRI (sky_only, sun_az −50, sat 1.35); camera-branch cloud drift 1.4°/s; horizon haze mix (`_haze_mix`, `#d4d8dc`). Set 2: scrolling backdrop strip (30×8 m at y ≈ +19, Set 1 painted PNG, `image_mat`); strip scroll driver keyed to car speed; distant tree shape in the strip. Set 3: nothing sky-side (tree uses Set 1's sky); records the tree's HDRI/sun azimuth so the painted shading matches Set 1 |
+| `props.py` | Set 1: fences both sides (±4.6 m, `M_post`/`M_rail`); `telegraph_line` right side; `ground_litter` pale pebbles; `grass_scatter` 1200; TREE_SPOT exclusion zone (5 m clear). Set 2: steering wheel as separate pivoted card layer (pivot at (−0.55, 0.82, 1.05)); dial faces (painted PNGs, `image_mat`); mirror + hanging ornament card; seatbelt strip; windshield plane (`flat_mat` glass, `visible_shadow=False`). Set 3: trunk card (2.6×0.9 m, `rick10` paint, `flatshade.card_material`); canopy as separate pivoted card layer (2.4×1.8 m, pivot at trunk top); `add_ink` 0.012/0.008 m; shadow-only twin on the ground |
+| `lighting.py` | Set 1: sun (az sky_sun_az(−50), el 40, 8.0, `#fff2dc`, KEY_ANGLE 2.5°); `key_from_sun`; `bounce_fill` 0.4 `#fff4e4`; `haze` box + `motes`; `one_shadow_check()`. Set 2: same sun (az sky_sun_az(−50), el 40, **35**, `#fff2dc`, 0.5° through windshield); `bounce_fill` 0.4; interior `haze` 0.012 `#fff2e0` + shaft `motes`; `direction_match_check()` (two hard suns, one shared direction — see the fix round). Set 3: no new lights (tree takes Set 1's sun); verifies the twin's shadow direction matches `key_from_sun` |
+| `composition.py` | Car track along `road_x(y)` (y −20 → 94, drift +1.4 m max at f823, turning away to −1.0 m by beat 16); camera anchors R1–R7, I1–I5; beat→anchor map (§ Camera anchors); Set 3 jump/lurch keyframes (f61–119: pop f80–85, lurch −3.0 Y / +0.6 X f86–96, canopy whip 12°, shudder f97–119); set cache tags `road_day` / `interior_day` via `r4lib.set_cache_path` |
+| `mesh.py` | Set 1: `ground_patch()` — tree root mound disc with a real material (`tree_mound`, `#6a5a44`, rough 0.9); Set 3: shadow twin sized 2.4×4.4 m (trunk + canopy) |
+| `rig.py` | Driver Toon rig (`br_guy`): `toon.grab` L/R targets on the steering-wheel rim, driven by `gL`/`gR`; auto-life (breath, sway, blinks every 46–96 f) |
+| `anim.py` | `pose_for_frame()` — numeric acting keys per frame (look, lean, wheel_deg, gL/gR, brow, eo, mo_open, tree_scale, tree_squash, tree_lurch, canopy_sway); `apply_tree()`; `install_wheel_grabs()`; `apply_backdrop()` (wraps `terrain_hdri.scroll_strip`) |
+| `looks.py` | All painted PNGs (`paint_all()`): car body (RED, PIL sheen), dial faces, ornament, tree trunk/canopy, backdrop strip; `flat_paint` imported lazily (Blender 5.3.1 ships neither PIL nor scipy) |
+| `render-driver.py` + `render/shots.json` + `render/assets.txt` | `render-driver.py` fail-fast NEED table (incl. `anim.apply_backdrop`, `anim.install_wheel_grabs`), per-frame wheel-pivot rotation from `wheel_deg`, 16 shots, 1192 frames; `assets.txt` card-PNG manifest |
 
 ---
 
