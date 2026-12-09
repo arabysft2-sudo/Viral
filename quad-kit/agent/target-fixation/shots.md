@@ -4,15 +4,15 @@
 - **Format:** 1080x1920 vertical, 30 fps, ACES 1.3 only. No music; light CC0 SFX only. Voice untouched at -14 LUFS.
 - **Source:** `words.json` (116 words), `beat-sheet.md` (Phase 2), `sets.md` (Phase 3), `characters.md` (Phase 4).
 - **Machine plan:** `render/shots.json` (same numbers — if they ever disagree, `shots.json` wins for the render and this file wins for the human; report the mismatch, do not silently fix one side).
-- **Driver:** `br_guy`. **Car body: RED.** Tree ~4 m hand-drawn card. No blue bean characters.
+- **Driver:** `br_guy`. **Car body: RED.** Tree 4.4 m hand-drawn card. No blue bean characters.
 - **Total:** 16 shots, f1–f1192 = **1192 frames = 39.73 s**. Last word «بيه» ends f1191; f1192 is the tail frame.
 - **Cuts:** one hard cut per shot boundary, landing in the silence gap between sentences — except the S03/S04 boundary (see below). No dissolves, no whip-pans, no crossfades. A pull-out is never interrupted by a cut.
 - **f193 rule:** f193 is the CUT POINT between S03 and S04, not a duplicated frame. S03 = f127–**f192**, S04 = **f193**–f240. Word 16 («يتفاداها») ends f193, word 17 («بس») starts f193; f193 appears in exactly one slice. Do not drop it, do not duplicate it.
-- **Camera targets (design, from the planned EaseCam keys; `camera_measure.py` + `gate.py` verify on the real render):** median ~0.065 fw/s, p90 ≥ 0.35 fw/s (5 swoops × 25 f = 125 fast frames = 10.5%), pull-outs 214 f = 18.0%, every move eased ≥ 15 f (smootherstep, one continuous C1 spline per shot), eye level 1.6–1.9 m, never low looking up.
+- **Camera targets (recomputed from the planned EaseCam keys, fix round; `camera_measure.py` + `gate.py` verify on the real render):** median **0.04 fw/s** (one speed per frame-to-frame interval inside a shot, 1176 intervals; a move segment f_a→f_b contributes (f_b − f_a) intervals; the 16 tail intervals after a shot's last camera key are static holds at 0.00 fw/s — median sits on the 0.04–0.08 gate floor), p90 **0.35 fw/s** (5 swoops × 25 f = 125 fast frames = 10.5%, at the ≥0.35 gate floor), pull-outs **209 f = 17.5%** of 1192, every move eased ≥ 15 f (smootherstep, one continuous C1 spline per shot), eye level 1.6–1.9 m, never low looking up.
 - **First 3 s:** frame 0 opens mid-action (red car already speeding, ground track + dolly push-in). 2 shots before t = 3.0 s (S01, S02). Zero title card, zero intro.
 - **Last 10 s (f893–f1192):** fast montage — beat-13 tail (eyes + hands locked as one) → S14 pull-out to WS, car turns onto the empty lane → S15 visual callback to the opening car-on-empty-road image → S16 slow pull-out to final WS, then HELD ~3.0 s (f1102–f1192) on the red car driving down the empty road. No outro, no CTA.
-- **Sets:** road beats 1, 2, 6, 9, 12, 14, 15, 16 (origin (0,0)); interior beats 3, 4, 5, 7, 8, 10, 11, 13 (origin (600,0)). Car track: y −20 → 94 along `road_x(y) = 6·sin(y/140)`, lateral drift +1.2 m toward the tree by f941, then turning away to −1.0 m (empty left lane) by f1192. The car ends 2 m short of the tree line (y = 96) — it never reaches the tree.
-- **Tree:** TREE_SPOT (5.0, 96). Parked invisible (scale 0) until f80; pop f80–85 (scale 0 → 1.0, 0.15 m squash on landing f86); lurch f86–96 (−3.0 m Y toward the car, +0.6 m X toward the centreline, canopy whips 12°); shudder f97–119 (2°, 8 f period); planted at (5.6, 93) for the rest of the film.
+- **Sets:** road beats 1, 2, 6, 9, 12, 14, 15, 16 (origin (0,0)); interior beats 3, 4, 5, 7, 8, 10, 11, 13 (origin (600,0)). Car track: y −20 → 94 along `road_x(y) = 6·sin(y/140)`, lateral drift +1.4 m max (f823) toward the tree, then turning away to −1.0 m (empty left lane) by f1192. The car passes the planted tree (5.6, 93) at x ≈ 2.8 — ~2.9 m of lateral gap at the car's end position (x 2.73 at f1192 vs tree x 5.6), no collision — and ends at y = 94, past the tree's y = 93.
+- **Tree:** TREE_SPOT (5.0, 96). Invisible (scale 0) until f80; pop f80–85 (scale 0 → 1.0, 0.15 m squash on landing f86, recovered by f88); lurch f86–96 (−3.0 m Y toward the car, +0.6 m X toward the centreline, canopy whips 12°); shudder f97–119 (2°, 8 f period — it ENDS at f119, it does not sway for the rest of the film); planted at (5.6, 93) for the rest of the film. Tree height 4.4 m (2.6 m trunk + 1.8 m canopy above the pivot).
 - **Eye-line continuity:** in every interior beat the driver looks screen-left toward the tree; in every road beat the tree sits screen-left of the car.
 
 ## Phase 5 corrections to the beat sheet (land frames moved so every EaseCam segment stays ≥ 15 f)
@@ -25,6 +25,25 @@
 | S06 | land ~f326 (8 f before «بتقرب») | land **f342** (25 f swoop) | A 9 f segment breaks the ≥15 f ease rule. The swoop carries the word. |
 | S14 | land WS ~f954 (8 f before «شيل») | WS first reads **f957** | A 12 f segment breaks the ≥15 f ease rule. 15 f segment; 5 f before the word. |
 | S15 | land ~f1018 (on «وبص») | land **f1040** (25 f swoop) | A 3 f segment breaks the ease rule. The swoop itself carries the word. |
+| S07 | land ~f407 (8 f before «الشجرة») | land **f415** | f407 is 4 f AFTER f403, not 8 f before. The pull-out crosses «الشجرة» (f403–415) and lands on its last frame — intentional reveal. |
+| S11 | land ~f687 (8 f before «بيوجهوك») | land **f691** (25 f swoop) | 4 f before «بيوجهوك» (f695), not 8 f. |
+| S13 | land ~f848 (8 f before «الخطر») | land **f849** | 3 f into «الخطر» (f846–856); the old count used the word's END frame f856. |
+| S03 | UPPER-DASHBOARD caption band (not 70%) | **70% by reframe** (land look → windshield line, lens 35) | `assemble.py` burns every caption at 70% and takes no per-shot band; the framing clears the band instead. |
+| S11 | UPPER-DASHBOARD caption band (highest) | **70% by reframe** (camera back to y 0.0, look up, lens 35) | Same: hands ride the upper rim above 70%, wheel centre near the bottom edge. |
+| S13 | MID-FRAME caption band (this beat only) | **70% by reframe** (camera back to y −0.1, look up, lens 35) | Same: 70% falls in the gap between eyes and hands. |
+
+## Removed acting (fix round — no rig channel drives it)
+
+The following string acting was removed from `shots.json`; the facts live in the shot Notes or in the single source of truth named, not as acting keys. Where no key exists, the rig's auto-life (breath, sway, blinks every 46–96 f) is the intended acting — nothing is described-but-undriven any more.
+- S01 `car_speed` = fast → the car_track drives speed (y −20 → −8 in 60 f).
+- S02 `car_nose` = dip → no rig channel drives car pitch; removed.
+- S06 `car_tree` = closing → car_track + swoop; `dust` = kick_up → the driver sets dust 1.0 on road shots.
+- S09 `car` = continues → car_track drives it.
+- S12 `car` = swerve_past → car_track drives it; `gap` = clear → a per-frame gate, not acting.
+- S14 `car_note`/`car_nose` = turn_away → car_track drives it; `tree` = exits_right → the camera pull-out drives it.
+- S15 `car` = cruise_centred → car_track drives it.
+- S16 `car` = steady_open_road / held_final → car_track + the camera hold (f1102–1192) drive it.
+- S02 duplicate f80 `tree_scale` keys (0.0 and 1.0 on the same frame) → f80 = 0.0, f85 = 1.0 (the pop reaches 1.0 at f85, per `pose_for_frame`).
 
 ## Shots
 
@@ -37,8 +56,10 @@
   - f60: loc (1.10, 0.00, 1.70), look (0.50, 6.00, 1.20), 35 mm
 - **Camera moves:** push f1–f36, 0.25 fw/s, ease 15 f; drift f36–f60, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f1 `car_speed` = fast — car steady and fast down the empty road, slight weave
-  - f1 `driver` = hands_on_wheel — driver silhouette visible through windshield, hands on wheel
+  - f1 `gL` = 1.0 — left hand on the wheel (toon.grab L at full blend) - hands on the wheel in every interior beat and in the S01 windshield silhouette
+  - f1 `gR` = 1.0 — right hand on the wheel (toon.grab R at full blend)
+  - f1 `wheel_deg` = 0 — wheel straight - car steady and fast down the empty road; speed is the car_track (y -20 -> -8 in 60 f), not an acting key
+  - f60 `wheel_deg` = 0 — wheel still straight at the cut
 - **Car:** [-0.85, -20.0] at f1 → [-0.34, -8.0] at f60 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — on the road surface ahead of the car, clear of the car body
 - **Slice:** `final-s01` (final-s01.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
@@ -53,11 +74,15 @@
   - f126: loc (6.20, 58.00, 2.40), look (5.00, 96.00, 2.20), 50 mm
 - **Camera moves:** swoop f61–f86, 0.45 fw/s, ease 15 f; hold f86–f126, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f80 `tree_scale` = 0.0 — tree parked below ground, invisible, f61-79
-  - f80 `tree_scale` = 1.0 — POP f80-85: scale 0 -> 1.0 over 6 f, eased, 0.15 m squash on landing f86
-  - f80 `car_nose` = dip — red car nose dips as it brakes
+  - f61 `wheel_deg` = 0 — wheel straight while braking
+  - f80 `tree_scale` = 0.0 — tree invisible (scale 0), f61-79 - pop starts f80
+  - f85 `tree_scale` = 1.0 — POP reaches 1.0 at f85 (scale 0 -> 1.0 over f80-85, eased)
+  - f85 `tree_squash` = 1.0 — no squash before the landing (interp holds the first key backwards, so the rest value is keyed explicitly)
+  - f86 `tree_squash` = 0.97 — 0.15 m landing squash at f86 (4.4 m tree -> scale-y 0.966)
+  - f88 `tree_squash` = 1.0 — squash recovered by f88
   - f86 `tree_lurch` = [-3.0, 0.6] — lurch f86-96: root slides -3.0 m Y (toward car) +0.6 m X (toward centreline), canopy whips 12 deg
   - f97 `canopy_sway` = 2.0 — shudder f97-119: 2 deg sway, 8 f period; trunk planted at TREE_SPOT + (-3.0 Y, +0.6 X)
+  - f126 `wheel_deg` = 0 — wheel still straight at the cut
 - **Car:** [-0.34, -7.85] at f61 → [0.09, 2.0] at f126 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — on the road surface below the tree canopy, clear of trunk and car
 - **Slice:** `final-s02` (final-s02.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
@@ -68,14 +93,18 @@
 - **Sentence (verbatim):** لف الدريكسيون بسرعة عشان يتفاداها
 - **Set + anchors:** interior (origin (600,0)). Camera keys (frame, loc, look, lens mm):
   - f127: loc (599.45, -0.90, 1.35), look (599.45, 0.82, 1.05), 35 mm
-  - f142: loc (599.45, 0.35, 1.15), look (599.45, 0.82, 1.05), 50 mm
-  - f192: loc (599.45, 0.35, 1.15), look (599.45, 0.82, 1.05), 50 mm
+  - f142: loc (599.45, -0.55, 1.35), look (599.45, 0.82, 1.30), 35 mm
+  - f192: loc (599.45, -0.55, 1.35), look (599.45, 0.82, 1.30), 35 mm
 - **Camera moves:** push f127–f142, 0.20 fw/s, ease 15 f; hold f142–f192, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f131 `wheel_deg` = -120 — driver yanks the wheel hard left, fast readable single motion, f131-151
-  - f131 `hands` = grip_spin — both hands grip and spin the wheel; shoulders twist with the yank
+  - f127 `gL` = 1.0 — left hand on the wheel (toon.grab L, full blend) - both hands grip and spin the wheel; they follow the rim via the grab targets, so the yank reads in the arms (no separate shoulder channel exists)
+  - f127 `gR` = 1.0 — right hand on the wheel (toon.grab R, full blend)
+  - f127 `wheel_deg` = 0 — wheel straight at the cut in
+  - f131 `wheel_deg` = 0 — yank starts f131 (word 13 «الدريكسيون» runs f131-151)
+  - f151 `wheel_deg` = -120 — fast spin f131-151: wheel hard left, -120 deg in 20 f
+  - f192 `wheel_deg` = -120 — wheel held hard left to the cut (f193 belongs to S04)
 - **Car:** [0.09, 2.12] at f127 → [0.63, 10.0] at f192 (world x,y; y along the road, x = road_x(y) + offset).
-- **Caption collision:** UPPER-DASHBOARD band (not 70%): wheel is lower-centre, 70% would sit on the wheel rim — captions ride above the spokes, below the chin
+- **Caption collision:** 70% - REFRAMED for the fixed 70% burn (assemble.py CAP_Y 0.70, pos (540, 1344)): land look raised to the windshield line and lens widened to 35, so the wheel centre sits near 77% height and only the rim's side arcs cross the 70% band near the frame edges, clear of centred captions. Verify in Phase 5 stills.
 - **Slice:** `final-s03` (final-s03.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
 - **Notes:** PHASE 5 CORRECTION: beat sheet lands the push ~f123, 8 f before «الدريكسيون» (f131) — f123 predates this shot (starts f127). Land f142 (15 f eased push from the OTS open); the push carries the word. S03 ends f192: f193 belongs to S04 (shared boundary, no duplicate).
 
@@ -88,9 +117,14 @@
   - f240: loc (600.25, 0.05, 1.32), look (599.45, 0.00, 1.35), 50 mm
 - **Camera moves:** push f193–f208, 0.08 fw/s, ease 15 f; hold f208–f240, 0.02 fw/s, ease 15 f
 - **Contents / acting:**
-  - f193 `head` = still — head stops turning; ECU face
-  - f205 `eye_lock` = True — EYE-LOCK f205-219 («اتسمرت»): eyes frozen wide, look frozen, NO blink — rig.eyes.lock(205, 219) re-asserts eo/look after Toon.solve(); breath and sway keep moving, only the gaze stops
+  - f193 `gL` = 1.0 — left hand stays on the wheel through the eye-lock
+  - f193 `gR` = 1.0 — right hand stays on the wheel through the eye-lock
+  - f193 `look` = 0.0 — head held still: look 0, tilt 0 - the stillness is keyed, breath and sway continue via the rig's auto-life
+  - f193 `wheel_deg` = -120 — wheel held hard left from the S03 yank (continuous across the cut)
+  - f205 `eye_lock` = True — EYE-LOCK f205-219 («اتسمرت»): eyes frozen wide, look frozen, NO blink - rig.eyes.lock(205, 219) re-asserts eo/look after Toon.solve(); breath and sway keep moving, only the gaze stops
   - f220 `eye_lock` = False — blink suspension restored after f219
+  - f240 `look` = 0.0 — head still held at the cut
+  - f240 `wheel_deg` = -90 — wheel eases back toward straight as the lock ends (-120 -> -90 over the beat)
 - **Car:** [0.63, 10.08] at f193 → [0.9, 14.0] at f240 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — below the chin, clear of the face. NEVER over the eyes
 - **Slice:** `final-s04` (final-s04.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
@@ -106,10 +140,18 @@
   - f316: loc (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 50 mm
 - **Camera moves:** travel f241–f268, 0.06 fw/s, ease 15 f; travel f268–f291, 0.06 fw/s, ease 15 f; settle f291–f316, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
+  - f241 `gL` = 1.0 — left hand on the wheel (toon.grab L, full blend)
+  - f241 `gR` = 1.0 — right hand on the wheel (toon.grab R, full blend)
+  - f241 `look` = 0.0 — eyes on the tree at the cut in; the look-away starts f252
+  - f241 `wheel_deg` = -90 — wheel at the S04 end value (continuous across the cut)
   - f252 `look` = -0.5 — driver looks away from the tree (head turn left)
-  - f273 `look` = 0.2 — SNAP BACK to the tree; wheel twitches toward the tree
+  - f273 `look` = 0.2 — SNAP BACK to the tree; wheel twitches toward the tree (wheel_deg -90 -> -30)
+  - f273 `wheel_deg` = -30 — twitch toward the tree on the snap-back
   - f296 `look` = -0.4 — looks away again
-  - f305 `look` = 0.0 — snaps back again — repeat glance is the visual proof of the fixation
+  - f296 `wheel_deg` = -70 — wheel drifts back left as he looks away
+  - f305 `look` = 0.0 — snaps back again - repeat glance is the visual proof of the fixation
+  - f305 `wheel_deg` = -20 — twitch toward the tree on the second snap-back
+  - f316 `wheel_deg` = -20 — wheel held at -20 to the cut
 - **Car:** [0.9, 14.08] at f241 → [1.25, 20.0] at f316 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the dashboard, below the driver's face, clear of the wheel top
 - **Slice:** `final-s05` (final-s05.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
@@ -124,8 +166,8 @@
   - f376: loc (2.20, 80.00, 2.00), look (4.50, 93.00, 1.50), 35 mm
 - **Camera moves:** swoop f317–f342, 0.40 fw/s, ease 16 f; hold f342–f376, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f317 `car_tree` = closing — car grows in frame and the tree grows with it — the closing distance is the shot
-  - f317 `dust` = kick_up — dust kicks up behind the car
+  - f317 `wheel_deg` = -20 — wheel held at the S05 end value (continuous across the cut; the wheel is not visible in this road shot - the closing distance is the car_track plus the swoop, and dust is the driver's road-shot dust 1.0)
+  - f376 `wheel_deg` = -20 — wheel still -20 at the cut
 - **Car:** [1.26, 20.2] at f317 → [1.96, 32.0] at f376 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the road surface between camera and car, clear of car body and tree
 - **Slice:** `final-s06` (final-s06.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
@@ -139,12 +181,21 @@
   - f415: loc (600.45, 0.10, 1.30), look (599.45, 0.00, 1.35), 35 mm
 - **Camera moves:** pull-out f377–f415, 0.12 fw/s, ease 15 f
 - **Contents / acting:**
-  - f377 `eyes` = dart — eyes dart between tree and road
-  - f388 `brow` = furrow — brow furrows; hands stay still on the wheel — he is only looking, not steering, yet
+  - f377 `gL` = 1.0 — hands stay still on the wheel - he is only looking, not steering, yet (toon.grab L/R at full blend, wheel held)
+  - f377 `gR` = 1.0 — right hand still on the wheel
+  - f377 `look` = 0.0 — eyes start forward
+  - f377 `brow` = 0.0 — brow neutral at the cut in
+  - f377 `wheel_deg` = -20 — wheel held at the S06 end value
+  - f384 `look` = -0.6 — eyes dart to the road
+  - f388 `brow` = 0.3 — brow furrows (+0.3: inner brow ends slant down, drawer draw.py) - held to the cut
+  - f392 `look` = 0.5 — eyes dart back to the tree
+  - f400 `look` = -0.5 — eyes dart to the road again
+  - f412 `look` = 0.0 — eyes settle forward as the pull-out lands
+  - f418 `wheel_deg` = -20 — wheel still -20 at the cut
 - **Car:** [1.96, 32.1] at f377 → [2.23, 36.0] at f418 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** ECU phase: below the eyes (lower frame, below the chin line). As the camera pulls out, captions settle over the dashboard, clear of the face
 - **Slice:** `final-s07` (final-s07.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** Pull-out 39 f (whole beat). The pull-out IS the reveal: it crosses «الشجرة» (f403) and lands MS f415 — the late land is intentional (beat sheet).
+- **Notes:** Pull-out 38 f (f377–415; the shot runs to f418). The pull-out IS the reveal: it crosses «الشجرة» (f403) and lands MS f415 — the late land is intentional (beat sheet).
 
 ## Shot 08 — Beat 8 — `final-s08` — f419–f522 (104 f) — interior
 
@@ -155,9 +206,16 @@
   - f522: loc (599.65, 0.50, 1.20), look (599.45, 0.82, 1.05), 50 mm
 - **Camera moves:** push f419–f456, 0.06 fw/s, ease 18 f; drift f456–f522, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f419 `wheel_deg` = 40 — hands drift the wheel toward the tree BY THEMSELVES, slow continuous drift f419-513
-  - f419 `face` = unaware — driver's face (edge of frame) stays unaware — eyes forward, mouth slightly open
-  - f464 `wheel_deg` = 55 — drift deepens on «بيوجه» (f464); cause (gaze) -> effect (steering) shown in motion
+  - f419 `gL` = 1.0 — hands on the wheel (toon.grab L/R, full blend) - the drift is the hands turning the wheel by themselves
+  - f419 `gR` = 1.0 — right hand on the wheel
+  - f419 `wheel_deg` = -20 — wheel at the S07 end value; slow involuntary drift toward the tree starts here
+  - f419 `mo_open` = 0.15 — face unaware: mouth slightly open, eyes forward (edge of frame) - mo_open 0.15, eo 0.8 held for the beat
+  - f419 `eo` = 0.8 — eyes forward, unaware
+  - f432 `wheel_deg` = -10 — turn on «المرعب» (f432-446): wheel starts across toward the tree
+  - f446 `wheel_deg` = 0 — turn completes f446 - wheel back to straight, still drifting right
+  - f464 `wheel_deg` = 5 — drift deepens on «بيوجه» (f464); cause (gaze) -> effect (steering) shown in motion
+  - f513 `wheel_deg` = 20 — drift reaches +20 by the end of the sentence
+  - f522 `wheel_deg` = 20 — wheel held at +20 to the cut
 - **Car:** [2.23, 36.06] at f419 → [2.67, 42.0] at f522 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the lower windshield/dashboard, ABOVE the wheel rim and BELOW the tree line in the windshield (hands are centre-low)
 - **Slice:** `final-s08` (final-s08.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
@@ -172,11 +230,12 @@
   - f587: loc (5.00, 70.00, 4.50), look (3.00, 96.00, 1.50), 28 mm
 - **Camera moves:** pull-out f523–f543, 0.10 fw/s, ease 16 f; pull-out f543–f587, 0.10 fw/s, ease 16 f
 - **Contents / acting:**
-  - f523 `car` = continues — car continues toward the tree while the empty road stretches open beside it — the choice he is NOT making is visible in the same frame
+  - f523 `wheel_deg` = 20 — wheel held at the S08 end value (continuous across the cut; the car continues toward the tree while the empty road stretches open beside it - the choice he is NOT making is visible in the same frame)
+  - f592 `wheel_deg` = 20 — wheel still +20 at the cut
 - **Car:** [2.68, 42.17] at f523 → [3.36, 54.0] at f592 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the road surface in the lower third, clear of the car (centre) and the tree (upper-left). The name words («تثبيت النظر على الهدف») pop over empty road, not over the car
 - **Slice:** `final-s09` (final-s09.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** Pull-out 65 f (f523-587): WS framing first reads at f543 (8 f before «تثبيت», f551) and keeps opening to full WS at f587. The pull-out is the naming beat: the whole phenomenon visible at once.
+- **Notes:** Pull-out 64 f (f523-587): WS framing first reads at f543 (8 f before «تثبيت», f551) and keeps opening to full WS at f587. The pull-out is the naming beat: the whole phenomenon visible at once.
 
 ## Shot 10 — Beat 10 — `final-s10` — f593–f665 (73 f) — interior
 
@@ -188,9 +247,21 @@
   - f665: loc (600.35, -0.05, 1.30), look (599.45, 0.40, 1.20), 50 mm
 - **Camera moves:** push f593–f614, 0.09 fw/s, ease 15 f; widen f614–f635, 0.05 fw/s, ease 15 f; hold f635–f665, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f614 `eyes` = widen_start — eyes widen into «يتخطف» (f614)
-  - f645 `eyes` = widen — eyes widen on «خايف» (f645)
-  - f645 `hands` = tighten — hands tighten on the wheel in the same instant — fear lands in eyes and grip together
+  - f593 `gL` = 0.85 — grip at 0.85 as the beat opens - it tightens to full blend on «خايف»
+  - f593 `gR` = 0.85 — grip at 0.85 as the beat opens
+  - f593 `eo` = 0.8 — eyes neutral at the cut in
+  - f593 `brow` = 0.0 — brow neutral at the cut in
+  - f593 `wheel_deg` = 20 — wheel held at the S09 end value
+  - f614 `eo` = 0.9 — eyes widen into «يتخطف» (f614)
+  - f645 `eo` = 1.0 — eyes widen on «خايف» (f645)
+  - f645 `brow` = 0.3 — brow furrows with the fear widen (+0.3)
+  - f645 `gL` = 1.0 — hands tighten on the wheel in the same instant - grip reaches full grab blend; fear lands in eyes and grip together
+  - f645 `gR` = 1.0 — right hand tightens with the left
+  - f665 `eo` = 1.0 — eyes held wide to the cut
+  - f665 `brow` = 0.3 — brow held furrowed to the cut
+  - f665 `gL` = 1.0 — grip held tight to the cut
+  - f665 `gR` = 1.0 — grip held tight to the cut
+  - f665 `wheel_deg` = 20 — wheel still +20 at the cut
 - **Car:** [3.36, 54.05] at f593 → [3.62, 58.0] at f665 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** ECU: below the chin, never over the eyes. After the micro-widen (f635), captions stay above the hands (dashboard band)
 - **Slice:** `final-s10` (final-s10.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
@@ -201,15 +272,21 @@
 - **Sentence (verbatim):** فجسمك وإيدك بيوجهوك ليها غصب عنك
 - **Set + anchors:** interior (origin (600,0)). Camera keys (frame, loc, look, lens mm):
   - f666: loc (600.00, -0.60, 1.45), look (599.45, 0.40, 1.20), 35 mm
-  - f691: loc (599.60, 0.40, 1.20), look (599.45, 0.82, 1.05), 50 mm
-  - f759: loc (599.65, 0.40, 1.20), look (599.45, 0.82, 1.05), 50 mm
+  - f691: loc (599.70, 0.00, 1.35), look (599.45, 0.60, 1.30), 35 mm
+  - f759: loc (599.70, 0.00, 1.35), look (599.45, 0.60, 1.30), 35 mm
 - **Camera moves:** swoop f666–f691, 0.35 fw/s, ease 15 f; drift f691–f759, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f680 `arms` = pull — arms pull the wheel toward the tree; shoulders follow the arms
-  - f695 `lean` = 8.0 — body leans into the turn against his will on «بيوجهوك» (f695) — show the lean, not just the hands
-  - f712 `wheel_deg` = 70 — wheel turned toward the tree by f712
+  - f666 `gL` = 1.0 — hands on the wheel (toon.grab L/R, full blend) - arms follow the grab targets as the wheel turns; the pull reads in the hands plus the lean, no separate arm channel exists
+  - f666 `gR` = 1.0 — right hand on the wheel
+  - f666 `lean` = 0.0 — body upright at the cut in
+  - f666 `wheel_deg` = 20 — wheel at the S10 end value
+  - f695 `lean` = 8.0 — body leans into the turn against his will on «بيوجهوك» (f695) - show the lean, not just the hands
+  - f695 `wheel_deg` = 45 — turn toward the tree starts f695
+  - f712 `wheel_deg` = 70 — wheel turned toward the tree by f712 (turn f695-712)
+  - f759 `lean` = 8.0 — lean held to the cut
+  - f759 `wheel_deg` = 70 — wheel held at +70 to the cut
 - **Car:** [3.62, 58.09] at f666 → [4.02, 66.0] at f759 (world x,y; y along the road, x = road_x(y) + offset).
-- **Caption collision:** UPPER-DASHBOARD band (highest of any beat): hands and wheel fill centre-low — captions sit below the windshield tree line and above the wheel
+- **Caption collision:** 70% - REFRAMED for the fixed 70% burn: camera pulled back (y 0.0) with look raised to the windshield line, lens 35 - hands ride the upper rim above the 70% band, wheel centre sits near the bottom edge, captions burn at 70% over the dashboard gap. Verify in Phase 5 stills.
 - **Slice:** `final-s11` (final-s11.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
 - **Notes:** Swoop lands f691, 4 f before «بيوجهوك» (f695). Longest silence in the film follows (0.52 s gap to S12).
 
@@ -222,28 +299,41 @@
   - f815: loc (5.00, 72.00, 3.50), look (3.00, 96.00, 1.50), 28 mm
 - **Camera moves:** pull-out f760–f778, 0.11 fw/s, ease 16 f; pull-out f778–f815, 0.11 fw/s, ease 16 f
 - **Contents / acting:**
-  - f780 `car` = swerve_past — red car swerves past a roadside marker with CLEAR DAYLIGHT between car and object — no contact, no hit; smooth and controlled
-  - f780 `gap` = clear — gate: gap/contact check must show daylight between car and marker every frame
+  - f760 `wheel_deg` = 70 — wheel held at the S11 end value (continuous across the cut; the red car swerves past a roadside marker with CLEAR DAYLIGHT between car and object - no contact, no hit; the swerve is the car_track, and the daylight gap is a per-frame gate, not an acting key)
+  - f823 `wheel_deg` = 70 — wheel still +70 at the cut
 - **Car:** [4.03, 66.12] at f760 → [4.43, 74.0] at f823 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the empty road surface, clear of the car and the roadside object (object frame-right; captions frame-left/centre on the road)
 - **Slice:** `final-s12` (final-s12.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** Pull-out 56 f (f760-815): WS first reads f778 (8 f before «بيبص», f780), full WS f815. The counter-example to fixation, shown not told.
+- **Notes:** Pull-out 55 f (f760-815): WS first reads f778 (2 f before «بيبص», f780), full WS f815. The counter-example to fixation, shown not told.
 
 ## Shot 13 — Beat 13 — `final-s13` — f824–f941 (118 f) — interior
 
 - **Sentence (verbatim):** بس في لحظات الخطر والسرعة عينك وإيدك بيبقوا حتة واحدة
 - **Set + anchors:** interior (origin (600,0)). Camera keys (frame, loc, look, lens mm):
   - f824: loc (599.80, 0.50, 1.25), look (599.45, 0.82, 1.05), 50 mm
-  - f849: loc (599.70, 0.30, 1.28), look (599.45, 0.40, 1.20), 50 mm
-  - f941: loc (599.75, 0.30, 1.28), look (599.45, 0.40, 1.20), 50 mm
+  - f849: loc (599.75, -0.10, 1.35), look (599.45, 0.50, 1.30), 35 mm
+  - f941: loc (599.75, -0.10, 1.35), look (599.45, 0.50, 1.30), 35 mm
 - **Camera moves:** swoop f824–f849, 0.45 fw/s, ease 15 f; drift f849–f941, 0.04 fw/s, ease 15 f
 - **Contents / acting:**
-  - f856 `eyes_hands` = one_unit — eyes and hands move as one unit: eyes flick to the tree, hands answer in the same frames
-  - f913 `eyes_hands` = lock — on «حتة واحدة» (f913) both lock together — eyes fixed, hands fixed, one motion
+  - f824 `gL` = 1.0 — hands on the wheel (toon.grab L/R, full blend) - eyes and hands move as one unit
+  - f824 `gR` = 1.0 — right hand on the wheel
+  - f824 `look` = 0.0 — eyes start on the tree
+  - f824 `eo` = 0.8 — eyes neutral at the cut in
+  - f824 `wheel_deg` = 70 — wheel at the S12 end value
+  - f856 `look` = -0.5 — eyes flick to the road on «الخطر» (f846-856); hands answer in the same frames (wheel_deg 70 -> 75)
+  - f856 `wheel_deg` = 75 — hands answer the flick - wheel creeps toward the tree
+  - f880 `look` = 0.3 — eyes flick back to the tree
+  - f900 `look` = -0.3 — eyes flick to the road again
+  - f913 `look` = 0.0 — on «حتة واحدة» (f913) both lock together - eyes fixed, hands fixed, one motion
+  - f913 `eo` = 1.0 — eyes lock wide on «حتة واحدة»
+  - f913 `wheel_deg` = 80 — wheel locks at +80 on «حتة واحدة»
+  - f941 `look` = 0.0 — look held locked to the cut
+  - f941 `eo` = 1.0 — eyes held wide to the cut
+  - f941 `wheel_deg` = 80 — wheel held at +80 to the cut
 - **Car:** [4.43, 74.07] at f824 → [4.52, 82.0] at f941 (world x,y; y along the road, x = road_x(y) + offset).
-- **Caption collision:** MID-FRAME band (this beat only): split composition (eyes upper, hands lower) — captions ride in the gap between eyes and hands, over the dashboard shadow, clear of both. 70% would land on the hands
+- **Caption collision:** 70% - REFRAMED for the fixed 70% burn: camera pulled back (y -0.1) with look raised, lens 35 - the 70% band falls in the gap between eyes (upper) and hands (upper rim), clear of both. Verify in Phase 5 stills.
 - **Slice:** `final-s13` (final-s13.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** Longest beat (118 f, 3.54 s): swoop up front plus continuous drift keeps it moving. This cut opens the last-10-seconds section.
+- **Notes:** Longest beat (118 f = 3.93 s; word span 3.54 s): swoop up front plus continuous drift keeps it moving. This cut opens the last-10-seconds section.
 
 ## Shot 14 — Beat 14 — `final-s14` — f942–f1014 (73 f) — road
 
@@ -255,13 +345,12 @@
   - f1014: loc (4.80, 130.00, 2.30), look (1.69, 40.00, 1.20), 28 mm
 - **Camera moves:** pull-out f942–f957, 0.14 fw/s, ease 15 f; pull-out f957–f972, 0.14 fw/s, ease 15 f; drift f972–f1014, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f942 `car_note` = turn_away — fixation drift reverses: lateral offset falls from +1.2 (f941) toward the empty left lane — the car track in shots.json (not this note) drives the position
-  - f962 `car_nose` = turn_away — car's nose turns away from the tree and onto the empty lane on «شيل» (f962)
-  - f975 `tree` = exits_right — tree slides out of frame right as the open road takes the centre
+  - f942 `wheel_deg` = 80 — wheel at the S13 end value; fixation drift reverses - the wheel unwinds as the car's nose turns away from the tree onto the empty lane (car_track x_off +1.2 -> +0.6; the tree slides out of frame right as the open road takes the centre)
+  - f1014 `wheel_deg` = 40 — wheel unwound to +40 by the cut
 - **Car:** [4.51, 82.05] at f942 → [4.06, 86.0] at f1014 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the open road surface in the lower third, clear of the car (exiting centre toward the open lane)
 - **Slice:** `final-s14` (final-s14.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** PHASE 5 CORRECTION: beat sheet lands WS ~f954, 8 f before «شيل» (f962) — a 12 f segment breaks the >=15 f ease rule. WS first reads f957 (15 f segment), 5 f before the word. Pull-out 31 f (f942-972), then drift-hold WS. The pull-out is the lesson visualised.
+- **Notes:** PHASE 5 CORRECTION: beat sheet lands WS ~f954, 8 f before «شيل» (f962) — a 12 f segment breaks the >=15 f ease rule. WS first reads f957 (15 f segment), 5 f before the word. Pull-out 30 f (f942-972), then drift-hold WS. The pull-out is the lesson visualised.
 
 ## Shot 15 — Beat 15 — `final-s15` — f1015–f1079 (65 f) — road
 
@@ -272,7 +361,8 @@
   - f1079: loc (4.80, 130.00, 3.10), look (1.69, 40.00, 1.20), 28 mm
 - **Camera moves:** swoop f1015–f1040, 0.38 fw/s, ease 16 f; hold f1040–f1079, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
-  - f1015 `car` = cruise_centred — car cruises centred on the empty road, steady and calm — visual rhyme with beat 1, same road, same car, now on the open lane instead of toward the tree
+  - f1015 `wheel_deg` = 40 — wheel at the S14 end value; car cruises centred on the empty road, steady and calm - visual rhyme with beat 1
+  - f1079 `wheel_deg` = 10 — wheel nearly straight by the cut
 - **Car:** [4.04, 86.06] at f1015 → [3.1, 90.0] at f1079 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — same as beat 1: on the road surface ahead of the car, clear of the car body. The callback framing is chosen so the caption band is identical to beat 1
 - **Slice:** `final-s15` (final-s15.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
@@ -287,8 +377,10 @@
   - f1192: loc (4.80, 130.00, 2.60), look (1.69, 40.00, 1.20), 28 mm
 - **Camera moves:** pull-out f1080–f1102, 0.10 fw/s, ease 15 f; hold f1102–f1192, 0.02 fw/s, ease 15 f
 - **Contents / acting:**
-  - f1080 `car` = steady_open_road — car steady on the open road, dust settling behind it; driver relaxed, one hand on the wheel
-  - f1102 `car` = held_final — HELD FINAL: f1102-1192 (91 f = 3.03 s) with only 0.02 fw/s drift. Car shrinks slightly into the distance; the road holds the frame. No outro, no CTA, no title
+  - f1080 `gL` = 0.0 — driver relaxed, ONE hand on the wheel - left hand off (grab blend 0, hand hangs at its rest target)
+  - f1080 `gR` = 1.0 — right hand stays on the wheel
+  - f1080 `wheel_deg` = 10 — wheel at the S15 end value; car steady on the open road, dust settling behind it (driver dust 0.2 from f1102)
+  - f1192 `wheel_deg` = 0 — wheel straight at the tail frame; HELD FINAL f1102-1192 (91 f = 3.03 s) with only 0.02 fw/s drift. No outro, no CTA, no title
 - **Car:** [3.1, 90.04] at f1080 → [2.73, 94.0] at f1192 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the road surface in the lower third, clear of the car (small in the wide) and the horizon. Final caption words («متعلقة بيه») clear before the tail frame f1192
 - **Slice:** `final-s16` (final-s16.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
