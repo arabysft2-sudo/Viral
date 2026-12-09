@@ -25,3 +25,7 @@ tex:weathered_planks
 tex:hessian_230
 # Fence / dressing:
 tex:pine_bark
+# Road dressing (ground_litter — straw, sticks, pebbles):
+tex:reed_roof_04
+model:dry_branches_medium_01
+model:stone_01
