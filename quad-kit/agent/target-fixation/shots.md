@@ -13,7 +13,7 @@
 - **Last 10 s (f893–f1192):** fast montage — beat-13 tail (eyes + hands locked as one) → S14 pull-out to WS, car turns onto the empty lane → S15 visual callback to the opening car-on-empty-road image → S16 slow pull-out to final WS, then HELD ~3.0 s (f1102–f1192) on the red car driving down the empty road. No outro, no CTA.
 - **Sets:** road beats 1, 2, 6, 9, 12, 14, 15, 16 (origin (0,0)); interior beats 3, 4, 5, 7, 8, 10, 11, 13 (origin (600,0)). Car track: y −20 → 94 along `road_x(y) = 6·sin(y/140)`, lateral drift +1.4 m max (f823) toward the tree, then turning away to −1.0 m (empty left lane) by f1192. The car passes the planted tree (5.6, 93) at x ≈ 2.8 — ~2.9 m of lateral gap at the car's end position (x 2.73 at f1192 vs tree x 5.6), no collision — and ends at y = 94, past the tree's y = 93.
 - **Tree:** TREE_SPOT (5.0, 96). Invisible (scale 0) until f80; pop f80–85 (scale 0 → 1.0, 0.15 m squash on landing f86, recovered by f88); lurch f86–96 (−3.0 m Y toward the car, +0.6 m X toward the centreline, canopy whips 12°); shudder f97–119 (2°, 8 f period — it ENDS at f119, it does not sway for the rest of the film); planted at (5.6, 93) for the rest of the film. Tree height 4.4 m (2.6 m trunk + 1.8 m canopy above the pivot).
-- **Eye-line continuity:** in every interior beat the driver looks screen-left toward the tree; in every road beat the tree sits screen-left of the car.
+- **Eye-line continuity:** in every interior beat the driver looks screen-left toward the tree; in every road beat where both are readable the tree sits screen-left of the car — verified fix round 3: S06 tree 0.8° left of the car centre, S09 17.3° left, S12 16.5° left. (S01's tree is 123 m away, a 2° speck behind the car; S02 frames the tree alone, the car out of frame behind the camera.)
 
 ## Phase 5 corrections to the beat sheet (land frames moved so every EaseCam segment stays ≥ 15 f)
 
@@ -31,6 +31,36 @@
 | S03 | UPPER-DASHBOARD caption band (not 70%) | **70% by reframe** (land look → windshield line, lens 35) | `assemble.py` burns every caption at 70% and takes no per-shot band; the framing clears the band instead. |
 | S11 | UPPER-DASHBOARD caption band (highest) | **70% by reframe** (camera back to y 0.0, look up, lens 35) | Same: hands ride the upper rim above 70%, wheel centre near the bottom edge. |
 | S13 | MID-FRAME caption band (this beat only) | **70% by reframe** (camera back to y −0.1, look up, lens 35) | Same: 70% falls in the gap between eyes and hands. |
+
+## Fix round 3 — camera-behind-car (S01/S06/S09/S12) and backdrop strip (§A/§B)
+
+The S01/S06/S09/S12 cameras sat down-road of the car looking further +Y at the
+tree, while the car was up-road behind them — recomputed with the kit's EaseCam
+smootherstep, the car was behind the camera for the whole of S01 (2.0–7.7 m,
+157–165° off-axis), S06 (38–51 m), S09 (15–45 m) and S12 (until ~f807). All four
+are now chase shots: the camera sits behind the car (smaller y) looking +Y at
+the car, tracking it through the shot; S09/S12 pull back and left (4.5–6.5 m
+left of the car) so the tree reads screen-left of the car instead of hiding
+behind it. R1/R3/R4/R6 are now car-relative chase stations (sets.md,
+composition.py). Recomputed per frame (EaseCam smootherstep, car_track, card
+corners vs the 35/28 mm half-FOVs):
+
+| Shot | Car distance ahead (min–max) | Car off-axis (min–max) | Tree at open |
+|---|---|---|---|
+| S01 | 7.41–11.00 m | 0.1–1.3° | 122.8 m ahead, 2.0° tall (distant speck) |
+| S06 | 7.60–12.58 m | 0.2–1.5° | 84.8 m ahead, 3.0° tall vs 37.8° VFOV |
+| S09 | 10.99–25.96 m | 0.2–0.9° | 58.4 m ahead, 4.1° tall vs 37.8° VFOV (was 5.1 m, 46.6°) |
+| S12 | 11.20–25.97 m | 0.2–0.7° | 35.8 m ahead, 6.7° tall vs 37.8° VFOV (was 5.1 m, 46.6°) |
+
+Frame 0 (S01 f1): the car is 10.0 m ahead of the camera, on-axis — the red car
+speeding, as the opening requires. The car never crosses the 70% caption band
+in any of the four shots (S01 38–68% height, S06 38–68%, S09 41–61%, S12 42–61%).
+The new camera moves are all shorter than the old ones, so no new motion-gate
+risk. §A in the same round: the interior backdrop strip no longer translates in
+−Y (it sat at y −3.1..−11.0 in S03, behind the cameras); it stays fixed 18 m
+ahead of the windshield (y = 19.0) with its scale keyed to the distance
+travelled (1 + (car_y+20)/80, cap 2×), and the driver now rotates it to face the
+camera every frame — verified for S03 in sets.md.
 
 ## Removed acting (fix round — no rig channel drives it)
 
@@ -51,9 +81,9 @@ The following string acting was removed from `shots.json`; the facts live in the
 
 - **Sentence (verbatim):** العربية طايرة على طريق فاضي
 - **Set + anchors:** road (origin (0,0)). Camera keys (frame, loc, look, lens mm):
-  - f1: loc (-0.77, -18.00, 1.70), look (0.00, 0.00, 1.20), 35 mm
-  - f36: loc (0.90, -2.00, 1.70), look (0.30, 4.00, 1.20), 35 mm
-  - f60: loc (1.10, 0.00, 1.70), look (0.50, 6.00, 1.20), 35 mm
+  - f1: loc (-1.28, -30.00, 1.70), look (-0.85, -20.00, 1.00), 35 mm
+  - f36: loc (-0.93, -21.88, 1.70), look (-0.55, -12.88, 1.00), 35 mm
+  - f60: loc (-0.68, -16.00, 1.70), look (-0.34, -8.00, 1.00), 35 mm
 - **Camera moves:** push f1–f36, 0.25 fw/s, ease 15 f; drift f36–f60, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
   - f1 `gL` = 1.0 — left hand on the wheel (toon.grab L at full blend) - hands on the wheel in every interior beat and in the S01 windshield silhouette
@@ -61,9 +91,9 @@ The following string acting was removed from `shots.json`; the facts live in the
   - f1 `wheel_deg` = 0 — wheel straight - car steady and fast down the empty road; speed is the car_track (y -20 -> -8 in 60 f), not an acting key
   - f60 `wheel_deg` = 0 — wheel still straight at the cut
 - **Car:** [-0.85, -20.0] at f1 → [-0.34, -8.0] at f60 (world x,y; y along the road, x = road_x(y) + offset).
-- **Caption collision:** 70% — on the road surface ahead of the car, clear of the car body
+- **Caption collision:** 70% — on the road surface in the foreground between camera and car, clear of the car body (car 38–68% height; verified — never crosses the 70% band)
 - **Slice:** `final-s01` (final-s01.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** Frame 0 opens mid-action: red car already speeding, ground track + dolly push-in. 2 shots before t=3.0s (S01, S02). Zero title card.
+- **Notes:** Frame 0 opens mid-action: red car already speeding, ground track + dolly push-in. 2 shots before t=3.0s (S01, S02). Zero title card. FIX ROUND 3: chase behind the car (10 → 8 m, looking +Y at the car) — the old keys sat down-road of the car looking at the tree, so the car was 2.0–7.7 m behind the camera for the whole shot. Verified: car 7.41–11.00 m ahead of the camera every frame, off-axis 0.1–1.3°; at f1 the car is 10.0 m ahead, on-axis.
 
 ## Shot 02 — Beat 2 — `final-s02` — f61–f126 (66 f) — road
 
@@ -161,17 +191,17 @@ The following string acting was removed from `shots.json`; the facts live in the
 
 - **Sentence (verbatim):** والعربية بتقرب أكتر وأكتر
 - **Set + anchors:** road (origin (0,0)). Camera keys (frame, loc, look, lens mm):
-  - f317: loc (-2.51, 60.00, 6.00), look (4.00, 96.00, 1.50), 50 mm
-  - f342: loc (2.00, 78.00, 2.00), look (4.50, 93.00, 1.50), 35 mm
-  - f376: loc (2.20, 80.00, 2.00), look (4.50, 93.00, 1.50), 35 mm
+  - f317: loc (0.35, 8.20, 1.70), look (1.27, 20.20, 1.00), 35 mm
+  - f342: loc (0.74, 17.20, 2.00), look (1.56, 25.20, 1.00), 35 mm
+  - f376: loc (0.98, 23.00, 2.00), look (1.96, 32.00, 1.00), 35 mm
 - **Camera moves:** swoop f317–f342, 0.40 fw/s, ease 16 f; hold f342–f376, 0.03 fw/s, ease 15 f
 - **Contents / acting:**
   - f317 `wheel_deg` = -20 — wheel held at the S05 end value (continuous across the cut; the wheel is not visible in this road shot - the closing distance is the car_track plus the swoop, and dust is the driver's road-shot dust 1.0)
   - f376 `wheel_deg` = -20 — wheel still -20 at the cut
 - **Car:** [1.26, 20.2] at f317 → [1.96, 32.0] at f376 (world x,y; y along the road, x = road_x(y) + offset).
-- **Caption collision:** 70% — over the road surface between camera and car, clear of car body and tree
+- **Caption collision:** 70% — over the road surface between camera and car, clear of car body and tree (car 38–68% height; verified — never crosses the 70% band)
 - **Slice:** `final-s06` (final-s06.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** PHASE 5 CORRECTION: beat sheet lands ~f326, 8 f before «بتقرب» (f334) — a 9 f segment breaks the >=15 f ease rule. 25 f swoop lands f342; the swoop carries the word. Ground track + fast dolly push-in.
+- **Notes:** PHASE 5 CORRECTION: beat sheet lands ~f326, 8 f before «بتقرب» (f334) — a 9 f segment breaks the >=15 f ease rule. 25 f swoop lands f342; the swoop carries the word. Ground track + fast dolly push-in. FIX ROUND 3: chase behind the car (12 → 9 m, looking +Y at the car; f317 eye level, not a 6 m crane) — the old keys sat 38–51 m down-road of the car looking at the tree. Verified: car 7.60–12.58 m ahead of the camera every frame, off-axis 0.2–1.5°; tree in the upper frame (27–44% height), canopy above the car roof.
 
 ## Shot 07 — Beat 7 — `final-s07` — f377–f418 (42 f) — interior
 
@@ -225,9 +255,9 @@ The following string acting was removed from `shots.json`; the facts live in the
 
 - **Sentence (verbatim):** دي ظاهرة اسمها تثبيت النظر على الهدف
 - **Set + anchors:** road (origin (0,0)). Camera keys (frame, loc, look, lens mm):
-  - f523: loc (6.30, 88.00, 1.60), look (5.00, 96.00, 1.80), 35 mm
-  - f543: loc (5.50, 70.00, 3.50), look (4.00, 96.00, 1.50), 28 mm
-  - f587: loc (5.00, 70.00, 4.50), look (3.00, 96.00, 1.50), 28 mm
+  - f523: loc (-1.82, 32.17, 1.60), look (2.68, 42.17, 1.00), 35 mm
+  - f543: loc (-2.62, 27.60, 3.50), look (2.88, 45.60, 1.00), 28 mm
+  - f587: loc (-3.19, 29.14, 4.50), look (3.31, 53.14, 1.00), 28 mm
 - **Camera moves:** pull-out f523–f543, 0.10 fw/s, ease 16 f; pull-out f543–f587, 0.10 fw/s, ease 16 f
 - **Contents / acting:**
   - f523 `wheel_deg` = 20 — wheel held at the S08 end value (continuous across the cut; the car continues toward the tree while the empty road stretches open beside it - the choice he is NOT making is visible in the same frame)
@@ -235,7 +265,7 @@ The following string acting was removed from `shots.json`; the facts live in the
 - **Car:** [2.68, 42.17] at f523 → [3.36, 54.0] at f592 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the road surface in the lower third, clear of the car (centre) and the tree (upper-left). The name words («تثبيت النظر على الهدف») pop over empty road, not over the car
 - **Slice:** `final-s09` (final-s09.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** Pull-out 64 f (f523-587): WS framing first reads at f543 (8 f before «تثبيت», f551) and keeps opening to full WS at f587. The pull-out is the naming beat: the whole phenomenon visible at once.
+- **Notes:** Pull-out 64 f (f523-587): WS framing first reads at f543 (8 f before «تثبيت», f551) and keeps opening to full WS at f587. The pull-out is the naming beat: the whole phenomenon visible at once. FIX ROUND 3: pull-out chase behind the car (11 → 26 m behind, 4.5–6.5 m left, rising 1.6 → 4.5 m, looking +Y at the car) — the old keys sat beside the tree 15–45 m down-road of the car. Verified: car 10.99–25.96 m ahead of the camera every frame, off-axis 0.2–0.9°; tree 58.4 m ahead at the open, 4.1° tall vs 37.8° VFOV (was 5.1 m away, 46.6° tall), 17.3° left of the car centre, clear of the car body.
 
 ## Shot 10 — Beat 10 — `final-s10` — f593–f665 (73 f) — interior
 
@@ -294,9 +324,9 @@ The following string acting was removed from `shots.json`; the facts live in the
 
 - **Sentence (verbatim):** طبعاً مش أي حد بيبص على حاجة بيخبط فيها
 - **Set + anchors:** road (origin (0,0)). Camera keys (frame, loc, look, lens mm):
-  - f760: loc (6.30, 88.00, 1.60), look (5.00, 96.00, 1.80), 35 mm
-  - f778: loc (5.80, 80.00, 2.50), look (4.00, 96.00, 1.50), 28 mm
-  - f815: loc (5.00, 72.00, 3.50), look (3.00, 96.00, 1.50), 28 mm
+  - f760: loc (-0.97, 56.13, 1.60), look (4.03, 66.13, 1.00), 35 mm
+  - f778: loc (-1.35, 50.38, 2.50), look (4.15, 68.38, 1.00), 28 mm
+  - f815: loc (-2.12, 49.00, 3.50), look (4.38, 73.00, 1.00), 28 mm
 - **Camera moves:** pull-out f760–f778, 0.11 fw/s, ease 16 f; pull-out f778–f815, 0.11 fw/s, ease 16 f
 - **Contents / acting:**
   - f760 `wheel_deg` = 70 — wheel held at the S11 end value (continuous across the cut; the red car swerves past a roadside marker with CLEAR DAYLIGHT between car and object - no contact, no hit; the swerve is the car_track, and the daylight gap is a per-frame gate, not an acting key)
@@ -304,7 +334,7 @@ The following string acting was removed from `shots.json`; the facts live in the
 - **Car:** [4.03, 66.12] at f760 → [4.43, 74.0] at f823 (world x,y; y along the road, x = road_x(y) + offset).
 - **Caption collision:** 70% — over the empty road surface, clear of the car and the roadside object (object frame-right; captions frame-left/centre on the road)
 - **Slice:** `final-s12` (final-s12.mp4). **Per-shot gates:** motion_check, freezedetect, shimmer, camera_gate, face_in_frame>=5%, gap_contact, one_shadow_check, contact_sheet.
-- **Notes:** Pull-out 55 f (f760-815): WS first reads f778 (2 f before «بيبص», f780), full WS f815. The counter-example to fixation, shown not told.
+- **Notes:** Pull-out 55 f (f760-815): WS first reads f778 (2 f before «بيبص», f780), full WS f815. The counter-example to fixation, shown not told. FIX ROUND 3: same pull-out chase fix as S09 (11 → 26 m behind, 5–6.5 m left, rising 1.6 → 3.5 m) — the old keys sat beside the tree with the car behind the camera until ~f807. Verified: car 11.20–25.97 m ahead of the camera every frame, off-axis 0.2–0.7°; tree 35.8 m ahead at the open, 6.7° tall vs 37.8° VFOV (was 5.1 m away, 46.6° tall), 16.5° left of the car centre, clear of the car body.
 
 ## Shot 13 — Beat 13 — `final-s13` — f824–f941 (118 f) — interior
 
